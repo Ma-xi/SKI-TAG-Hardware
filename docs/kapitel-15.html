@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kapitel 15 · Gehäuse · SkiTag Werkstattbuch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="werkbank.css">
+<script src="thema.js"></script>
+<script src="sprung.js" defer></script>
+<script src="begriffe.js" defer></script>
+
+<style>
+  .karten-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; }
+  .teil-karte h3 { font-size: 18px; margin: 0 0 6px; }
+  .teil-karte p { margin: 0 0 6px; }
+  .teil-karte img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--linie); margin-bottom: 10px; }
+  .teil-karte .mono { font-size: 12px; color: var(--tinte-3); }
+  .bauschritt { background: var(--karte); border: 1.5px solid var(--tinte); border-left: 6px solid var(--signal); padding: 14px 18px; display: grid; gap: 10px; max-width: 52em; margin-bottom: 16px; }
+  .bauschritt h3 { font-size: 21px; margin: 0; }
+  .bauschritt .s-nr { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--signal-tinte); margin: 0; }
+  .bauschritt ol, .bauschritt ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; }
+  .kasten { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; border-top: 1px dashed var(--linie); padding-top: 10px; }
+  .kasten dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--tinte-3); padding-top: 3px; }
+  .kasten dd { margin: 0; }
+  .kasten dt.achtung { color: var(--signal-tinte); }
+  .bild-breit { display: block; width: 100%; max-width: 760px; height: auto; background: #fff; border: 1px solid var(--linie); }
+  .abhaken td:last-child, .abhaken th:last-child { width: 3em; text-align: center; }
+  .abhaken input { width: 20px; height: 20px; accent-color: var(--signal); }
+  .download a { font-weight: 600; }
+  @media (max-width: 560px) { .kasten { grid-template-columns: minmax(0, 1fr); gap: 2px; } .kasten dd { margin-bottom: 6px; } }
+</style>
+
+<div class="blatt">
+
+  <div class="kopf">
+    <div class="leiste">
+      <a class="marke mono" href="index.html">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="var(--signal)"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#fff" stroke-width="2"/></svg>
+        SkiTag · Hardware-Buch
+      </a>
+      <button class="thema mono" type="button" hidden></button>
+    </div>
+    <div class="schriftfeld" aria-label="Angaben zu diesem Blatt">
+      <div>Blatt</div><div>15 · Gehäuse</div>
+      <div>Bereich</div><div>Gehäuse</div>
+      <div>Verfasser</div><div>Maximilian Joszt</div>
+      <div>Stand</div><div>04.12.2026</div>
+    </div>
+  </div>
+
+  <div class="kap-titel">
+    <div>
+      <p class="kap-nr">KAP. 15 · GEHÄUSE</p>
+      <h1>Gehäuse</h1>
+      <p class="einstieg">Das Gehäuse schützt die Elektronik vor Schnee, Kälte und Stürzen. Beim Prototyp drucken wir es selbst mit dem 3D-Drucker. Hier steht, aus welchen Teilen es besteht, aus welchem Material, wie man es druckt und wie man vorher mit kleinen Proben testet.</p>
+      <p class="lesezeit mono">Eilig? Die Kurzfassung steht unten unter <a href="#ergebnis">„Das Ergebnis“</a>.</p>
+    </div>
+    <figure class="zeichnung">
+      <svg viewBox="0 0 460 400" role="img" aria-labelledby="zt zd">
+        <title id="zt">Explosionszeichnung des Chips</title>
+        <desc id="zd">Die Schichten des Chips. Orange sind die gedruckten Gehäuseteile: Unterteil mit Hülle, Deckel und Kragen.</desc>
+        <line class="z-hilfe" x1="150" y1="18" x2="150" y2="372"/>
+        <g>
+          <rect class="z-modul" x="122" y="26" width="56" height="10" rx="5"/>
+          <rect class="z-weich" x="136" y="14" width="28" height="16" rx="4"/>
+          <path class="z-linie" d="M178 22 H 300"/>
+          <text class="z-nr aktiv" x="306" y="18">KAP. 11</text>
+          <text class="z-text" x="306" y="31">Knopf und Kragen</text>
+        </g>
+        <g>
+          <path class="z-weich" d="M48 66 H252 a10 10 0 0 1 10 10 V82 H38 V76 a10 10 0 0 1 10 -10 Z"/>
+          <rect class="z-weich" x="134" y="58" width="16" height="10" rx="2"/>
+          <circle cx="210" cy="74" r="4" fill="var(--signal-tinte)"/>
+          <path class="z-linie" d="M262 74 H 300"/>
+          <text class="z-nr aktiv" x="306" y="70">KAP. 12, 15</text>
+          <text class="z-text" x="306" y="83">Deckel mit LED</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="56" y="118" width="188" height="8" rx="1"/>
+          <rect class="z-flaeche" x="66" y="104" width="54" height="14"/>
+          <rect class="z-flaeche" x="130" y="98" width="46" height="20"/>
+          <rect class="z-flaeche" x="186" y="108" width="22" height="10"/>
+          <rect class="z-flaeche" x="214" y="108" width="22" height="10"/>
+          <path class="z-linie" d="M244 116 H 300"/>
+          <text class="z-nr" x="306" y="112">KAP. 4–8</text>
+          <text class="z-text" x="306" y="125">Platine mit Modulen</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="70" y="160" width="40" height="12"/>
+          <rect class="z-flaeche" x="196" y="158" width="38" height="14" rx="7"/>
+          <path class="z-linie" d="M234 165 H 300"/>
+          <text class="z-nr" x="306" y="161">KAP. 10, 12</text>
+          <text class="z-text" x="306" y="174">Lade-Modul, Motor</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="62" y="204" width="176" height="18" rx="3"/>
+          <path class="z-linie" d="M238 213 H 300"/>
+          <text class="z-nr" x="306" y="209">KAP. 9</text>
+          <text class="z-text" x="306" y="222">Akku</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="78" y="254" width="144" height="10" rx="2"/>
+          <ellipse cx="150" cy="259" rx="44" ry="3" fill="none" stroke="var(--tinte-3)" stroke-width="1.2"/>
+          <path class="z-linie" d="M222 259 H 300"/>
+          <text class="z-nr" x="306" y="255">KAP. 10</text>
+          <text class="z-text" x="306" y="268">Qi-Empfänger</text>
+        </g>
+        <g>
+          <path class="z-weich" d="M38 296 H262 V330 a12 12 0 0 1 -12 12 H50 a12 12 0 0 1 -12 -12 Z"/>
+          <path class="z-linie" d="M262 318 H 300"/>
+          <text class="z-nr aktiv" x="306" y="314">KAP. 15</text>
+          <text class="z-text" x="306" y="327">Unterteil und Hülle</text>
+        </g>
+        <path class="z-hilfe" d="M38 372 H262"/>
+        <path class="z-linie" d="M38 366 V378 M262 366 V378"/>
+        <text class="z-klein" x="118" y="392">100 mm mit Hülle</text>
+      </svg>
+      <figcaption><span>Orange: die gedruckten Teile</span><span>nicht maßstäblich</span></figcaption>
+    </figure>
+
+  </div>
+
+  <section class="abschnitt" aria-labelledby="h-teile">
+    <header>
+      <span class="mono">AUS FÜNF TEILEN</span>
+      <h2 id="h-teile">Die Teile</h2>
+    </header>
+    <div class="text">
+      <p>Das Gehäuse besteht aus fünf gedruckten Teilen: zwei harten in Schwarz und drei weichen in Orange. Dazu kommen Schrauben. Das Bild zeigt, wie alles zusammengehört: hinten das Unterteil, darin die Elektronik, vorne Dichtung, Deckel und Kragen, außen herum die Hülle. <span class="stempel s-entschieden">Entschieden</span></p>
+    </div>
+    <figure class="bild"><img class="bild-breit" src="bilder/k15_explosion.png" alt="Der Prototyp auseinandergezogen: Unterteil, Elektronik, Dichtung, Deckel, Knopf mit Kragen und Hülle" loading="lazy" width="808" height="583"><figcaption>Der Prototyp auseinandergezogen. Zum Drehen und Ansehen gibt es die <a href="3d.html">3D-Seite</a>.</figcaption></figure>
+    <div class="karten-raster">
+      <article class="teil-karte">
+        <img src="bilder/k15_unterteil.png" alt="Unterteil als 3D-Modell" loading="lazy" width="720" height="520">
+        <h3>Unterteil</h3>
+        <p class="mono"><span class="wort" data-wort="PETG" data-erklaerung="Ein Kunststoff für 3D-Drucker. Zäher als PLA und verträgt Kälte besser.">PETG</span> oder <span class="wort" data-wort="ASA" data-erklaerung="Ein Kunststoff für 3D-Drucker, der Sonne und Wetter gut aushält. Verzieht sich leichter beim Drucken.">ASA</span>, schwarz · 94 × 73 × 31 mm</p>
+        <p>Die Schale, in der alles liegt. Unten die dünne Rückwand (1,2 mm), durch die der Chip kabellos lädt. Innen Halter für Qi-Empfänger und Akku, vier Pfosten für die Platine und vier Säulen für die Deckelschrauben.</p>
+      </article>
+      <article class="teil-karte">
+        <img src="bilder/k15_deckel.png" alt="Deckel als 3D-Modell" loading="lazy" width="720" height="520">
+        <h3>Deckel</h3>
+        <p class="mono">PETG oder ASA, schwarz · 94 × 70 × 4,5 mm</p>
+        <p>Die Vorderseite. Ein großes Loch für den 25-mm-Knopf, ein kleines für die LED, vier Löcher für die Schrauben.</p>
+      </article>
+      <article class="teil-karte">
+        <img src="bilder/k15_dichtung.png" alt="Dichtung als 3D-Modell" loading="lazy" width="720" height="520">
+        <h3>Dichtung</h3>
+        <p class="mono"><span class="wort" data-wort="TPU" data-erklaerung="Ein gummiartiger, biegsamer Kunststoff für 3D-Drucker.">TPU</span> 95A · 93 × 69 × 1,8 mm</p>
+        <p>Ein weicher Ring. Er liegt in einer Rille oben am Unterteil und wird vom Deckel zusammengedrückt. So kommt kein Wasser zwischen Deckel und Unterteil.</p>
+      </article>
+      <article class="teil-karte">
+        <img src="bilder/k15_huelle.png" alt="Hülle als 3D-Modell" loading="lazy" width="720" height="520">
+        <h3>Hülle</h3>
+        <p class="mono">TPU 95A, orange · 100 × 76 × 36 mm</p>
+        <p>Eine weiche Haut wie eine Handyhülle. Sie wird über das zusammengeschraubte Gehäuse gestülpt, schützt die Ecken bei Stürzen und deckt vorne die Schrauben ab.</p>
+      </article>
+      <article class="teil-karte">
+        <img src="bilder/k15_kragen.png" alt="Kragen als 3D-Modell" loading="lazy" width="720" height="520">
+        <h3>Kragen</h3>
+        <p class="mono">TPU 95A, orange · Ø 36 mm, 3,5 mm hoch</p>
+        <p>Ein weicher Ring um den Knopf. Der Knopf klemmt ihn beim Festschrauben fest.</p>
+      </article>
+    </div>
+    <details class="genauer">
+      <summary>Was man außerdem kauft</summary>
+      <ul>
+        <li><strong>8 Schrauben M2 × 8, <span class="wort" data-wort="selbstschneidend" data-erklaerung="Eine Schraube, die sich ihr Gewinde beim Eindrehen selbst in den Kunststoff schneidet.">selbstschneidend</span></strong> je Chip: 4 für den Deckel, 4 für die Platine. Sie schneiden sich ihr Gewinde selbst in den Kunststoff.</li>
+        <li><strong>4 kleine Gummi-Unterlegscheiben M2</strong> je Chip, unter die Deckelschrauben. Die Schrauben gehen durch den Deckel ins Innere, ohne Scheibe könnte dort Wasser hinein.</li>
+        <li><strong>Der Knopf</strong> (25 mm, wasserdicht IP67) bringt seine eigene Mutter mit, die LED wird von innen eingeklebt.</li>
+      </ul>
+    </details>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-material">
+    <header>
+      <span class="mono">WARUM SO</span>
+      <h2 id="h-material">Welches Material und warum</h2>
+    </header>
+    <div class="text">
+      <p><strong>Hart: PETG oder ASA, kein <span class="wort" data-wort="PLA" data-erklaerung="Der häufigste Kunststoff für 3D-Drucker. Einfach zu drucken, wird aber in der Kälte spröde.">PLA</span>.</strong> PLA ist das häufigste Material für 3D-Drucker, wird aber in der Kälte spröde und kann bei einem Sturz brechen. PETG ist zäher und verträgt Kälte besser. ASA hält zusätzlich Sonne und Wetter gut aus, verzieht sich aber leichter beim Drucken und braucht einen geschlossenen Drucker. Für den Prototyp reicht PETG. <span class="stempel s-entschieden">Entschieden</span></p>
+      <p><strong>Weich: TPU 95A.</strong> TPU ist gummiartig. „95A“ sagt, wie hart: etwa wie ein Skateboard-Rad. Es fängt Stöße ab und dichtet. In der Kälte wird es etwas härter, bleibt aber biegsam. <span class="stempel s-geschaetzt">Geschätzt</span></p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Gefahr am Berg</th><th>Was hilft</th><th>Stand</th></tr></thead>
+      <tbody>
+        <tr><th>Kälte bis −20 °C</th><td data-label="WAS HILFT">PETG statt PLA, weiche TPU-Hülle bricht nicht</td><td data-label="STAND"><span class="stempel s-geschaetzt">Geschätzt</span></td></tr>
+        <tr><th>Schnee und Nässe</th><td data-label="WAS HILFT">Dichtung zwischen Deckel und Unterteil, wasserdichter Knopf (IP67), Gummischeiben unter den Schrauben, LED-Loch von innen verkleben</td><td data-label="STAND"><span class="stempel s-geschaetzt">Geschätzt</span></td></tr>
+        <tr><th>Sturz auf Eis</th><td data-label="WAS HILFT">dicke weiche Ecken der Hülle, Platine auf vier Pfosten verschraubt</td><td data-label="STAND"><span class="stempel s-geschaetzt">Geschätzt</span></td></tr>
+      </tbody>
+    </table>
+    <div class="text"><p>Ob das wirklich reicht, testen wir in Kapitel 19: Kältefach, Wassertest und Falltest. Ein gedrucktes Gehäuse ist nie ganz so dicht wie ein gespritztes. Für den Test an einem Tag sollte es reichen.</p></div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-druck">
+    <header>
+      <span class="mono">3D-DRUCK</span>
+      <h2 id="h-druck">So wird gedruckt</h2>
+    </header>
+    <div class="text">
+      <p>Die Druckdateien liegen schon so gedreht, wie sie auf dem Druckbett liegen sollen. Du musst sie nur in deinen <span class="wort" data-wort="Slicer" data-erklaerung="Ein Programm, das aus der 3D-Datei die Befehle für den Drucker macht, Schicht für Schicht.">Slicer</span> laden (das Programm, das aus der Datei Befehle für den Drucker macht). Stützen braucht keines der Teile. <span class="stempel s-entschieden">Entschieden</span></p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Einstellung</th><th>PETG (Unterteil, Deckel)</th><th>TPU 95A (Hülle, Dichtung, Kragen)</th></tr></thead>
+      <tbody>
+        <tr><th>Düse</th><td data-label="PETG">230–245 °C</td><td data-label="TPU">220–230 °C</td></tr>
+        <tr><th>Druckbett</th><td data-label="PETG">75–85 °C</td><td data-label="TPU">40–60 °C</td></tr>
+        <tr><th>Schichthöhe</th><td data-label="PETG">0,2 mm</td><td data-label="TPU">0,2 mm</td></tr>
+        <tr><th>Wände</th><td data-label="PETG">4 Wände (also fast massiv)</td><td data-label="TPU">3 Wände</td></tr>
+        <tr><th>Füllung</th><td data-label="PETG">30 %</td><td data-label="TPU">100 % bei Dichtung und Kragen</td></tr>
+        <tr><th>Tempo</th><td data-label="PETG">normal</td><td data-label="TPU">langsam, 20–25 mm/s</td></tr>
+        <tr><th>Sonst</th><td data-label="PETG">Lüfter 30–50 %</td><td data-label="TPU">wenig Rückzug (Retraction), trocken lagern</td></tr>
+      </tbody>
+    </table>
+    <div class="text"><p>Das sind übliche Werte. Was auf deiner Filament-Rolle steht, gilt immer zuerst. <span class="stempel s-geschaetzt">Geschätzt</span></p></div>
+    <details class="genauer">
+      <summary>Genauer: wie lange und wie viel Material</summary>
+      <p><strong>Ergebnis:</strong> Für einen Chip etwa 63 g PETG und 31 g TPU, zusammen etwa 10 bis 12 Stunden Druck. Für 6 Sätze (5 Chips und 1 Reserve) etwa 380 g PETG und 190 g TPU, also gut 60 Stunden. <span class="stempel s-geschaetzt">Geschätzt</span></p>
+      <ol class="rechnung">
+        <li>Das 3D-Modell sagt, wie viel Kunststoff in jedem Teil steckt: Unterteil 31,4 cm³, Deckel 18,5 cm³, Hülle 23,6 cm³, Dichtung und Kragen je etwa 1 cm³.</li>
+        <li>PETG wiegt etwa 1,27 g pro cm³: (31,4 + 18,5) × 1,27 ≈ 63 g.</li>
+        <li>TPU wiegt etwa 1,21 g pro cm³: (23,6 + 1,1 + 1,0) × 1,21 ≈ 31 g.</li>
+        <li>Zeit grob: PETG schafft etwa 12 cm³ pro Stunde, also etwa 4 h für Unterteil und Deckel. TPU muss langsam laufen, etwa 5 cm³ pro Stunde, also etwa 5 h für die Hülle.</li>
+        <li>Mal 6 Sätze. Weil die <span class="wort" data-wort="Füllung" data-erklaerung="Wie viel vom Inneren eines Teils der Drucker ausfüllt. 30 % heißt: innen ein lockeres Gitter.">Füllung</span> nur 30 % ist, wird es in echt etwas weniger. Die genaue Zeit zeigt dein Slicer.</li>
+      </ol>
+    </details>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-probe">
+    <header>
+      <span class="mono">ZUERST</span>
+      <h2 id="h-probe">Erst die Passproben</h2>
+    </header>
+    <div class="text">
+      <p>Bevor du stundenlang druckst, drucke drei kleine <span class="wort" data-wort="Passproben" data-erklaerung="Kleine Probestücke, mit denen man vor dem großen Druck prüft, ob die Maße passen.">Passproben</span> (zusammen etwa 1 Stunde). So merkst du früh, ob dein Drucker zu groß oder zu klein druckt. <span class="stempel s-entschieden">Entschieden</span></p>
+    </div>
+    <div class="karten-raster">
+      <article class="teil-karte"><img src="bilder/k15_passprobe_ecke.png" alt="Passprobe: eine Ecke des Unterteils mit Pfosten" loading="lazy" width="720" height="520"><h3>Probe 1: die Ecke</h3><p>Eine Ecke des Unterteils mit Rückwand, einem Pfosten und dem Halter für den Qi-Empfänger.</p><p><strong>Prüfen:</strong> Geht eine M2-Schraube gut in den Pfosten? Passt die Ecke des Qi-Empfängers in den Halter? Lädt der Chip durch die dünne Rückwand? (Qi-Empfänger dahinter halten, Handy-Ladegerät davor.)</p></article>
+      <article class="teil-karte"><h3>Probe 2 und 3: die Ränder</h3><p>Der untere Rand des Unterteils (8 mm hoch) und der passende Rand der Hülle.</p><p><strong>Prüfen:</strong> Die Hülle muss sich stramm über den Rand ziehen lassen, ohne zu reißen, und darf nicht locker sitzen. Sitzt sie zu locker, im Slicer die Hülle auf 98 % verkleinern. Geht sie nicht drüber, auf 102 % vergrößern.</p></article>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-dateien">
+    <header>
+      <span class="mono">ZUM HERUNTERLADEN</span>
+      <h2 id="h-dateien">Die Druckdateien</h2>
+    </header>
+    <div class="text">
+      <p>Antippen lädt die Datei herunter (Format <span class="wort" data-wort="STL" data-erklaerung="Ein Dateiformat für 3D-Modelle. Jeder Slicer kann es öffnen.">STL</span>, das versteht jeder Slicer). „Anzahl“ ist für 5 Chips und 1 Reserve. Die Häkchen sind nur zum Mitzählen.</p>
+    </div>
+    <table class="tabelle abhaken download">
+      <thead><tr><th>Datei</th><th>Material</th><th>Anzahl</th><th>✓</th></tr></thead>
+      <tbody><tr><th><a href="druck/passprobe_ecke.stl" download>Passprobe 1: Ecke</a></th><td data-label="MATERIAL">PETG</td><td data-label="ANZAHL">1</td><td><input type="checkbox" aria-label="Passprobe 1: Ecke gedruckt"></td></tr><tr><th><a href="druck/passprobe_rand_unterteil.stl" download>Passprobe 2: Rand Unterteil</a></th><td data-label="MATERIAL">PETG</td><td data-label="ANZAHL">1</td><td><input type="checkbox" aria-label="Passprobe 2: Rand Unterteil gedruckt"></td></tr><tr><th><a href="druck/passprobe_rand_huelle.stl" download>Passprobe 3: Rand Hülle</a></th><td data-label="MATERIAL">TPU</td><td data-label="ANZAHL">1</td><td><input type="checkbox" aria-label="Passprobe 3: Rand Hülle gedruckt"></td></tr><tr><th><a href="druck/unterteil.stl" download>Unterteil</a></th><td data-label="MATERIAL">PETG schwarz</td><td data-label="ANZAHL">6</td><td><input type="checkbox" aria-label="Unterteil gedruckt"></td></tr><tr><th><a href="druck/deckel.stl" download>Deckel</a></th><td data-label="MATERIAL">PETG schwarz</td><td data-label="ANZAHL">6</td><td><input type="checkbox" aria-label="Deckel gedruckt"></td></tr><tr><th><a href="druck/huelle.stl" download>Hülle</a></th><td data-label="MATERIAL">TPU orange</td><td data-label="ANZAHL">6</td><td><input type="checkbox" aria-label="Hülle gedruckt"></td></tr><tr><th><a href="druck/dichtung.stl" download>Dichtung</a></th><td data-label="MATERIAL">TPU</td><td data-label="ANZAHL">6</td><td><input type="checkbox" aria-label="Dichtung gedruckt"></td></tr><tr><th><a href="druck/kragen.stl" download>Kragen</a></th><td data-label="MATERIAL">TPU orange</td><td data-label="ANZAHL">6</td><td><input type="checkbox" aria-label="Kragen gedruckt"></td></tr></tbody>
+    </table>
+    <details class="genauer">
+      <summary>Was sich gegenüber der ersten Version geändert hat</summary>
+      <p>Das Unterteil und die Hülle sind 4 mm höher geworden (das Gehäuse ist jetzt etwa 36 statt 32 mm dick). Grund: Die Module stecken in Buchsen und sitzen dadurch höher, und darüber muss noch die GPS-Antenne Platz haben (Kapitel 8). Deckel, Dichtung und Kragen sind gleich geblieben.</p>
+    </details>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-woerter">
+    <header>
+      <span class="mono">NACHSCHLAGEN</span>
+      <h2 id="h-woerter">Wörter in diesem Kapitel</h2>
+    </header>
+    <div class="text"><p>Alle Fachwörter dieses Kapitels. Im Text kannst du auf ein orange gepunktetes Wort tippen, dann erscheint die Erklärung direkt dort.</p></div>
+    <dl class="woerter"><div><dt>ASA</dt><dd>Ein Kunststoff für 3D-Drucker, der Sonne und Wetter gut aushält. Verzieht sich leichter beim Drucken.</dd></div><div><dt>Füllung</dt><dd>Wie viel vom Inneren eines Teils der Drucker ausfüllt. 30 % heißt: innen ein lockeres Gitter.</dd></div><div><dt>Passproben</dt><dd>Kleine Probestücke, mit denen man vor dem großen Druck prüft, ob die Maße passen.</dd></div><div><dt>PETG</dt><dd>Ein Kunststoff für 3D-Drucker. Zäher als PLA und verträgt Kälte besser.</dd></div><div><dt>PLA</dt><dd>Der häufigste Kunststoff für 3D-Drucker. Einfach zu drucken, wird aber in der Kälte spröde.</dd></div><div><dt>selbstschneidend</dt><dd>Eine Schraube, die sich ihr Gewinde beim Eindrehen selbst in den Kunststoff schneidet.</dd></div><div><dt>Slicer</dt><dd>Ein Programm, das aus der 3D-Datei die Befehle für den Drucker macht, Schicht für Schicht.</dd></div><div><dt>STL</dt><dd>Ein Dateiformat für 3D-Modelle. Jeder Slicer kann es öffnen.</dd></div><div><dt>TPU</dt><dd>Ein gummiartiger, biegsamer Kunststoff für 3D-Drucker.</dd></div></dl>
+  </section>
+
+  <section class="abschnitt" id="ergebnis" aria-labelledby="h-ergebnis">
+    <header>
+      <span class="mono">KURZFASSUNG</span>
+      <h2 id="h-ergebnis">Das Ergebnis</h2>
+    </header>
+    <div class="ergebnis">
+      <ul><li>Fünf gedruckte Teile: Unterteil und Deckel aus PETG (schwarz), Hülle, Dichtung und Kragen aus TPU (orange).</li><li>Das Gehäuse ist jetzt etwa 100 × 76 × 36 mm groß, 4 mm dicker als vorher, damit die Module in Buchsen und die GPS-Antenne Platz haben.</li><li>Alle Druckdateien liegen fertig gedreht zum Herunterladen bereit, ohne Stützen.</li><li>Zuerst drei kleine Passproben drucken, dann die großen Teile.</li></ul>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-offen">
+    <header>
+      <span class="mono">NOCH NICHT GEKLÄRT</span>
+      <h2 id="h-offen">Was noch offen ist</h2>
+    </header>
+    <ul class="offen-liste"><li><strong>Dichtheit und Sturz.</strong> Ob Dichtung, Gummischeiben und Hülle reichen, zeigt erst der Test (Kapitel 19).</li><li><strong>Laden durch die Rückwand.</strong> Mit Passprobe 1 prüfen, ob der Qi-Empfänger durch 1,2 mm Kunststoff lädt.</li><li><strong>Tiefe des Knopfs.</strong> Am gekauften Knopf messen, ob er unter dem Deckel Platz hat (geplant: bis 20 mm tief).</li><li><strong>Fertiger Chip.</strong> Der fertige Chip bekommt ein gespritztes Gehäuse, viel kleiner (etwa 66 × 46 × 18 mm). Das ist ein eigenes Thema für später (Kapitel 23).</li></ul>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-quellen">
+    <header>
+      <span class="mono">NACHWEISE</span>
+      <h2 id="h-quellen">Quellen</h2>
+    </header>
+    <ol class="quellen"><li>3D-Modelle des Prototyps: <a href="3d.html">3D-Seite</a> und die Druckdateien oben</li><li>Kapitel 8 (Platine): Höhe der Module in den Buchsen und Platz für die GPS-Antenne</li><li>Druckwerte: übliche Herstellerangaben für PETG und TPU 95A; es gilt die Angabe auf der eigenen Filament-Rolle</li></ol>
+  </section>
+
+  <nav class="blaettern" aria-label="Blättern">
+    <a href="kapitel-08.html"><span class="mono">ZURÜCK</span><strong>08 Die Platine</strong></a>
+    <a class="weiter" href="kapitel-16.html"><span class="mono">WEITER</span><strong>16 Werkzeug und sicheres Löten</strong></a>
+  </nav>
+
+  <footer class="fuss">
+    <span>SkiTag · Werkstattbuch · Blatt 15</span>
+    <span>2026</span>
+  </footer>
+</div>

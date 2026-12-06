@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kapitel 17 · Bauanleitung Chip · SkiTag Werkstattbuch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="werkbank.css">
+<script src="thema.js"></script>
+<script src="sprung.js" defer></script>
+<script src="begriffe.js" defer></script>
+
+<style>
+  .karten-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; }
+  .teil-karte h3 { font-size: 18px; margin: 0 0 6px; }
+  .teil-karte p { margin: 0 0 6px; }
+  .teil-karte img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--linie); margin-bottom: 10px; }
+  .teil-karte .mono { font-size: 12px; color: var(--tinte-3); }
+  .bauschritt { background: var(--karte); border: 1.5px solid var(--tinte); border-left: 6px solid var(--signal); padding: 14px 18px; display: grid; gap: 10px; max-width: 52em; margin-bottom: 16px; }
+  .bauschritt h3 { font-size: 21px; margin: 0; }
+  .bauschritt .s-nr { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--signal-tinte); margin: 0; }
+  .bauschritt ol, .bauschritt ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; }
+  .kasten { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; border-top: 1px dashed var(--linie); padding-top: 10px; }
+  .kasten dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--tinte-3); padding-top: 3px; }
+  .kasten dd { margin: 0; }
+  .kasten dt.achtung { color: var(--signal-tinte); }
+  .bild-breit { display: block; width: 100%; max-width: 760px; height: auto; background: #fff; border: 1px solid var(--linie); }
+  .abhaken td:last-child, .abhaken th:last-child { width: 3em; text-align: center; }
+  .abhaken input { width: 20px; height: 20px; accent-color: var(--signal); }
+  .download a { font-weight: 600; }
+  @media (max-width: 560px) { .kasten { grid-template-columns: minmax(0, 1fr); gap: 2px; } .kasten dd { margin-bottom: 6px; } }
+  .phasen { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 10px; max-width: 60em; }
+  .phasen a { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 2px 10px; padding: 10px 12px; border: 1.5px solid var(--tinte); background: var(--karte); text-decoration: none; color: var(--tinte); }
+  .phasen a:hover { border-color: var(--signal); }
+  .phasen .bu { grid-row: span 2; font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--signal-tinte); line-height: 1; }
+  .phasen strong { font-size: 16px; }
+  .phasen span:last-child { font-size: 13px; color: var(--tinte-3); }
+  .mini { background: var(--karte); border: 1.5px solid var(--tinte); border-left: 6px solid var(--signal); padding: 14px 18px; margin: 0 0 16px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px 22px; align-items: start; max-width: 70em; }
+  .mini.ohne-bild { grid-template-columns: minmax(0, 1fr); max-width: 52em; }
+  .mini.breit { grid-template-columns: minmax(0, 1fr); }
+  .mini .m-kopf { grid-column: 1 / -1; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .mini .s-nr { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #fff; background: var(--signal); padding: 2px 8px; margin: 0; }
+  .mini h3 { font-size: 20px; margin: 0; }
+  .mini .m-bilder { display: grid; gap: 12px; min-width: 0; }
+  .mini figure { margin: 0; display: grid; gap: 6px; }
+  .mini figure img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--linie); }
+  .mini figcaption { font-size: 13px; color: var(--tinte-3); }
+  .mini .m-text { display: grid; gap: 10px; min-width: 0; }
+  .mini .m-text > p { margin: 0; }
+  .mini ol.tun { margin: 0; padding-left: 1.5em; display: grid; gap: 6px; }
+  .mini ol.tun li::marker { font-family: var(--mono); font-weight: 700; color: var(--signal-tinte); }
+  .mini .fertig { margin: 0; padding: 8px 10px; border-left: 3px solid var(--tinte-3); background: color-mix(in srgb, var(--tinte) 5%, transparent); }
+  .mini .fertig::before { content: "FERTIG, WENN: "; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--tinte-3); }
+  .mini .tabelle { margin: 0; }
+  @media (max-width: 820px) { .mini { grid-template-columns: minmax(0, 1fr); padding: 12px; } }
+</style>
+
+<div class="blatt">
+
+  <div class="kopf">
+    <div class="leiste">
+      <a class="marke mono" href="index.html">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="var(--signal)"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#fff" stroke-width="2"/></svg>
+        SkiTag · Hardware-Buch
+      </a>
+      <button class="thema mono" type="button" hidden></button>
+    </div>
+    <div class="schriftfeld" aria-label="Angaben zu diesem Blatt">
+      <div>Blatt</div><div>17 · Bauanleitung Chip</div>
+      <div>Bereich</div><div>Bauen</div>
+      <div>Verfasser</div><div>Maximilian Joszt</div>
+      <div>Stand</div><div>04.12.2026</div>
+    </div>
+  </div>
+
+  <div class="kap-titel">
+    <div>
+      <p class="kap-nr">KAP. 17 · BAUEN</p>
+      <h1>Bauanleitung Chip</h1>
+      <p class="einstieg">Hier wird der Chip gebaut. Jeder kleine Handgriff hat eine eigene Nummer, ein Bild und eine kurze Erklärung. Mach einen Schritt nach dem anderen und geh erst weiter, wenn „Fertig, wenn“ stimmt. Für den ersten Chip etwa einen ganzen Nachmittag einplanen.</p>
+      <p class="lesezeit mono">Eilig? Die Kurzfassung steht unten unter <a href="#ergebnis">„Das Ergebnis“</a>.</p>
+    </div>
+    <figure class="zeichnung">
+      <svg viewBox="0 0 460 400" role="img" aria-labelledby="zt zd">
+        <title id="zt">Explosionszeichnung des Chips</title>
+        <desc id="zd">Die Schichten des Chips. Alles ist orange, denn hier wird alles zusammengebaut.</desc>
+        <line class="z-hilfe" x1="150" y1="18" x2="150" y2="372"/>
+        <g>
+          <rect class="z-modul" x="122" y="26" width="56" height="10" rx="5"/>
+          <rect class="z-weich" x="136" y="14" width="28" height="16" rx="4"/>
+          <path class="z-linie" d="M178 22 H 300"/>
+          <text class="z-nr aktiv" x="306" y="18">KAP. 11</text>
+          <text class="z-text" x="306" y="31">Knopf und Kragen</text>
+        </g>
+        <g>
+          <path class="z-weich" d="M48 66 H252 a10 10 0 0 1 10 10 V82 H38 V76 a10 10 0 0 1 10 -10 Z"/>
+          <rect class="z-weich" x="134" y="58" width="16" height="10" rx="2"/>
+          <circle cx="210" cy="74" r="4" fill="var(--signal-tinte)"/>
+          <path class="z-linie" d="M262 74 H 300"/>
+          <text class="z-nr aktiv" x="306" y="70">KAP. 12, 15</text>
+          <text class="z-text" x="306" y="83">Deckel mit LED</text>
+        </g>
+        <g>
+          <rect class="z-signal" x="56" y="118" width="188" height="8" rx="1"/>
+          <rect class="z-weich" x="66" y="104" width="54" height="14"/>
+          <rect class="z-weich" x="130" y="98" width="46" height="20"/>
+          <rect class="z-weich" x="186" y="108" width="22" height="10"/>
+          <rect class="z-weich" x="214" y="108" width="22" height="10"/>
+          <path class="z-linie" d="M244 116 H 300"/>
+          <text class="z-nr aktiv" x="306" y="112">KAP. 4–8</text>
+          <text class="z-text" x="306" y="125">Platine mit Modulen</text>
+        </g>
+        <g>
+          <rect class="z-weich" x="70" y="160" width="40" height="12"/>
+          <rect class="z-weich" x="196" y="158" width="38" height="14" rx="7"/>
+          <path class="z-linie" d="M234 165 H 300"/>
+          <text class="z-nr aktiv" x="306" y="161">KAP. 10, 12</text>
+          <text class="z-text" x="306" y="174">Lade-Modul, Motor</text>
+        </g>
+        <g>
+          <rect class="z-weich" x="62" y="204" width="176" height="18" rx="3"/>
+          <path class="z-linie" d="M238 213 H 300"/>
+          <text class="z-nr aktiv" x="306" y="209">KAP. 9</text>
+          <text class="z-text" x="306" y="222">Akku</text>
+        </g>
+        <g>
+          <rect class="z-weich" x="78" y="254" width="144" height="10" rx="2"/>
+          <ellipse cx="150" cy="259" rx="44" ry="3" fill="none" stroke="var(--signal-tinte)" stroke-width="1.2"/>
+          <path class="z-linie" d="M222 259 H 300"/>
+          <text class="z-nr aktiv" x="306" y="255">KAP. 10</text>
+          <text class="z-text" x="306" y="268">Qi-Empfänger</text>
+        </g>
+        <g>
+          <path class="z-weich" d="M38 296 H262 V330 a12 12 0 0 1 -12 12 H50 a12 12 0 0 1 -12 -12 Z"/>
+          <path class="z-linie" d="M262 318 H 300"/>
+          <text class="z-nr aktiv" x="306" y="314">KAP. 15</text>
+          <text class="z-text" x="306" y="327">Unterteil und Hülle</text>
+        </g>
+        <path class="z-hilfe" d="M38 372 H262"/>
+        <path class="z-linie" d="M38 366 V378 M262 366 V378"/>
+        <text class="z-klein" x="118" y="392">100 mm mit Hülle</text>
+      </svg>
+      <figcaption><span>Orange: alles, was eingebaut wird</span><span>nicht maßstäblich</span></figcaption>
+    </figure>
+
+  </div>
+
+  <section class="abschnitt" aria-labelledby="h-ueberblick">
+    <header>
+      <span class="mono">ZUERST</span>
+      <h2 id="h-ueberblick">So ist die Anleitung aufgebaut</h2>
+    </header>
+    <div class="text">
+      <p>Der Bau hat neun Teile, von A bis I. Jeder Teil hat kleine Schritte (A1, A2, …). Jeder Schritt hat ein Bild. Daneben steht, was du tust, und am Ende „Fertig, wenn“: daran merkst du, dass der Schritt geklappt hat. Erst dann zum nächsten.</p>
+      <p>In allen Bildern ist <strong>orange</strong> das, worum es im Schritt gerade geht. Ein Bild antippen öffnet es groß, dann kann man hineinzoomen. <span class="stempel s-entschieden">Entschieden</span></p>
+    </div>
+    <ul class="phasen"><li><a href="#h-besorgen"><span class="bu">A</span><strong>Besorgen und drucken</strong><span>3 Schritte</span></a></li><li><a href="#h-lade"><span class="bu">B</span><strong>Lade-Modul einstellen</strong><span>7 Schritte</span></a></li><li><a href="#h-stifte"><span class="bu">C</span><strong>Stifte an die Module</strong><span>2 Schritte</span></a></li><li><a href="#h-platine"><span class="bu">D</span><strong>Platine bauen</strong><span>9 Schritte</span></a></li><li><a href="#h-kabel"><span class="bu">E</span><strong>Kabel anschließen</strong><span>10 Schritte</span></a></li><li><a href="#h-firmware"><span class="bu">F</span><strong>Firmware aufspielen</strong><span>1 Schritt</span></a></li><li><a href="#h-test"><span class="bu">G</span><strong>Erster Test, Gehäuse offen</strong><span>3 Schritte</span></a></li><li><a href="#h-einbau"><span class="bu">H</span><strong>Einbauen und zuschrauben</strong><span>14 Schritte</span></a></li><li><a href="#h-endtest"><span class="bu">I</span><strong>Endtest</strong><span>1 Schritt</span></a></li></ul>
+    <figure class="bild"><img class="bild-breit" src="bilder/k15_explosion.png" alt="Der Prototyp auseinandergezogen" loading="lazy" width="808" height="583"><figcaption>So gehört am Ende alles zusammen, von hinten nach vorne: Qi-Empfänger, Akku, Platine, Deckel, Hülle. Zum Drehen: die <a href="3d.html">3D-Seite</a>.</figcaption></figure>
+    <div class="text"><p>Vorher <a href="kapitel-16.html">Kapitel 16</a> lesen: Werkzeug, sicheres Löten und wie man mit dem Multimeter misst.</p>
+      <p><strong>Lieber zuschauen?</strong> Alle 50 Schritte gibt es auch als <a href="bau.html"><strong>Bauplan in 3D</strong></a>: wie ein Film am Werktisch, Handgriff für Handgriff zum Weiterklicken, mit demselben Text daneben.</p></div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-besorgen">
+    <header>
+      <span class="mono">TEIL A</span>
+      <h2 id="h-besorgen">Besorgen und drucken</h2>
+    </header>
+    <article class="mini ohne-bild" id="s-a1">
+      <div class="m-kopf"><p class="s-nr">A1</p><h3>Alle Teile hinlegen und abhaken</h3></div>
+      
+      <div class="m-text">
+        
+        <p>Die Liste gilt für <strong>einen</strong> Chip. Lege jedes Teil auf den Tisch und hake es ab. Was fehlt, zuerst bestellen.</p>
+      <table class="tabelle abhaken"><thead><tr><th>Teil</th><th>Anzahl</th><th>Hinweis</th><th>✓</th></tr></thead><tbody><tr><th>Funkmodul RAK3272S</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS">mit 868-MHz-Antenne (<span class="wort" data-wort="IPEX" data-erklaerung="Ein sehr kleiner Antennenstecker, den man nur aufdrückt.">IPEX</span>-Stecker)</td><td><input type="checkbox" aria-label="Funkmodul RAK3272S da"></td></tr><tr><th>GPS-Modul Seeed L76K für XIAO</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS">mit aktiver GPS-Antenne</td><td><input type="checkbox" aria-label="GPS-Modul Seeed L76K für XIAO da"></td></tr><tr><th>Bewegungssensor Adafruit LIS3DH</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS"><strong>Nr. 2809, Version mit 2 × 6 Stiften</strong> (die alte mit 8 Stiften passt nicht)</td><td><input type="checkbox" aria-label="Bewegungssensor Adafruit LIS3DH da"></td></tr><tr><th>Akku-Messer Adafruit MAX17048</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS"></td><td><input type="checkbox" aria-label="Akku-Messer Adafruit MAX17048 da"></td></tr><tr><th>Lade-Modul Adafruit BQ24074</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS"></td><td><input type="checkbox" aria-label="Lade-Modul Adafruit BQ24074 da"></td></tr><tr><th>Qi-Empfänger Adafruit 1901</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS">5 V, 500 mA</td><td><input type="checkbox" aria-label="Qi-Empfänger Adafruit 1901 da"></td></tr><tr><th>Akku LiPo 1000 mAh (503450)</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS">mit Schutzschaltung und JST-PH-Stecker</td><td><input type="checkbox" aria-label="Akku LiPo 1000 mAh (503450) da"></td></tr><tr><th>Akku-Kabel JST-PH 2-polig</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS">kurz, Stecker an beiden Enden, verbindet Akku-Messer und Lade-Modul</td><td><input type="checkbox" aria-label="Akku-Kabel JST-PH 2-polig da"></td></tr><tr><th>Temperaturfühler NTC 10 kΩ, Typ 103AT-2</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS">B = 3435 K</td><td><input type="checkbox" aria-label="Temperaturfühler NTC 10 kΩ, Typ 103AT-2 da"></td></tr><tr><th>Knopf 25 mm, IP67, tastend</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS">Schließer (NO)</td><td><input type="checkbox" aria-label="Knopf 25 mm, IP67, tastend da"></td></tr><tr><th>Duo-LED rot/grün, 5 mm</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS">gemeinsame Kathode</td><td><input type="checkbox" aria-label="Duo-LED rot/grün, 5 mm da"></td></tr><tr><th>Vibrationsmotor 10 × 2,7 mm</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS">erst anschließen, wenn das Datenblatt geklärt ist</td><td><input type="checkbox" aria-label="Vibrationsmotor 10 × 2,7 mm da"></td></tr><tr><th>Regler MCP1700-3302E</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS"></td><td><input type="checkbox" aria-label="Regler MCP1700-3302E da"></td></tr><tr><th>Transistor BC337</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS"></td><td><input type="checkbox" aria-label="Transistor BC337 da"></td></tr><tr><th>Diode 1N4148</th><td data-label="ANZAHL">1</td><td data-label="HINWEIS"></td><td><input type="checkbox" aria-label="Diode 1N4148 da"></td></tr><tr><th>Keramik-Kondensator 1 µF</th><td data-label="ANZAHL">2</td><td data-label="HINWEIS"></td><td><input type="checkbox" aria-label="Keramik-Kondensator 1 µF da"></td></tr><tr><th>Widerstand 150 Ω / 1 kΩ / 10 kΩ</th><td data-label="ANZAHL">2 / 3 / 1</td><td data-label="HINWEIS">klein, 0,25 W</td><td><input type="checkbox" aria-label="Widerstand 150 Ω / 1 kΩ / 10 kΩ da"></td></tr><tr><th>Streifenraster</th><td data-label="ANZAHL">1 Stück</td><td data-label="HINWEIS">64 × 48 mm (25 × 19 Löcher)</td><td><input type="checkbox" aria-label="Streifenraster da"></td></tr><tr><th>Präzisions-Buchsenleisten</th><td data-label="ANZAHL">7 + 1</td><td data-label="HINWEIS">2 × 9, 2 × 7, 3 × 6 Kontakte, + 1 Stück mit 2 Kontakten (Stütze beim Löten, C2)</td><td><input type="checkbox" aria-label="Präzisions-Buchsenleisten da"></td></tr><tr><th>Präzisions-Stiftleisten</th><td data-label="ANZAHL">7 + 1</td><td data-label="HINWEIS">gleiche Längen, für die Module, + 1 Stück mit 2 Stiften (Stütze)</td><td><input type="checkbox" aria-label="Präzisions-Stiftleisten da"></td></tr><tr><th>Schrauben M2 × 8, selbstschneidend</th><td data-label="ANZAHL">8</td><td data-label="HINWEIS">+ 4 kleine Gummi-Unterlegscheiben</td><td><input type="checkbox" aria-label="Schrauben M2 × 8, selbstschneidend da"></td></tr><tr><th>Draht und Kleinkram</th><td data-label="ANZAHL"></td><td data-label="HINWEIS">Schaltdraht, Litze rot/schwarz/bunt, Schrumpfschlauch, <span class="wort" data-wort="Kapton-Band" data-erklaerung="Hitzefestes, dünnes Klebeband, das keinen Strom leitet.">Kapton-Band</span>, doppelseitiges <span class="wort" data-wort="Schaumklebeband" data-erklaerung="Doppelseitiges Klebeband mit Schaum in der Mitte. Es hält Teile fest und dämpft.">Schaumklebeband</span>, Silikon oder Heißkleber</td><td><input type="checkbox" aria-label="Draht und Kleinkram da"></td></tr><tr><th>Gedruckte Teile</th><td data-label="ANZAHL">5</td><td data-label="HINWEIS">Unterteil, Deckel, Dichtung, Hülle, Kragen (Kapitel 15)</td><td><input type="checkbox" aria-label="Gedruckte Teile da"></td></tr></tbody></table>
+        <p class="fertig">alle Häkchen gesetzt sind.</p>
+        <dl class="kasten"><dt class="achtung">ACHTUNG</dt><dd>Beim Bewegungssensor auf die Version mit zwei Stiftreihen achten. Beim Akku prüfen, ob eine Schutzschaltung eingebaut ist (steht beim Händler).</dd><dt>KLAPPT NICHT?</dt><dd>Ein Teil ist nicht lieferbar: nicht einfach ein anderes nehmen, sondern vorher fragen. Viele Maße und Anschlüsse hängen genau an diesen Teilen.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-a2">
+      <div class="m-kopf"><p class="s-nr">A2</p><h3>Passprobe drucken und prüfen</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k15_passprobe_ecke.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k15_passprobe_ecke.png" alt="Passprobe: Ecke des Unterteils mit Rahmen und Pfosten" loading="lazy" width="720" height="520"></a><figcaption>Passprobe Ecke</figcaption></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Die Passproben drucken (Dateien in Kapitel 15).</li><li>Den Qi-Empfänger in den Rahmen der Ecke legen: Er muss leicht hineinfallen.</li><li>Eine Schraube M2 × 8 in den Pfosten drehen: Sie muss greifen, aber ohne Gewalt.</li></ol>
+        <p class="fertig">der Qi-Empfänger passt und die Schraube hält.</p>
+        <dl class="kasten"><dt>KLAPPT NICHT?</dt><dd>Zu eng: in Kapitel 15 nachsehen, was man ändert. Nicht das ganze Gehäuse mit der Feile nacharbeiten.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-a3">
+      <div class="m-kopf"><p class="s-nr">A3</p><h3>Gehäuse drucken</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k15_unterteil.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k15_unterteil.png" alt="Unterteil des Gehäuses" loading="lazy" width="720" height="520"></a><figcaption>Das Unterteil, das größte Teil</figcaption></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Unterteil und Deckel in schwarzem PETG drucken.</li><li>Dichtung, Hülle und Kragen in orangem TPU drucken.</li><li>Das dauert viele Stunden. Inzwischen mit Teil B weitermachen.</li></ol>
+        <p class="fertig">alle fünf Teile gedruckt und sauber sind.</p>
+        <dl class="kasten"><dt>MATERIAL</dt><dd>PETG schwarz, TPU 95A orange. Einstellungen in <a href="kapitel-15.html">Kapitel 15</a>.</dd></dl>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-lade">
+    <header>
+      <span class="mono">TEIL B</span>
+      <h2 id="h-lade">Lade-Modul einstellen</h2>
+    </header>
+    <article class="mini" id="s-b1">
+      <div class="m-kopf"><p class="s-nr">B1</p><h3>Das Lade-Modul kennenlernen</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_lade_uebersicht.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_lade_uebersicht.svg" alt="Lade-Modul von oben, alle Teile beschriftet" loading="lazy" width="1100" height="650"></a><figcaption>Gezeichnet nach der Original-Platinendatei von Adafruit</figcaption></figure></div>
+      <div class="m-text">
+        <p>Am Lade-Modul stellen wir zwei Dinge um: den Ladestrom und den Temperaturschutz. Dafür gibt es <span class="wort" data-wort="Lötbrücken" data-erklaerung="Je zwei kleine Lötflächen nebeneinander auf einer Platine. Mit Zinn verbunden oder durchtrennt stellt man damit etwas ein.">Lötbrücken</span>: zwei goldene Flächen nebeneinander. Manche sind ab Werk mit einer ganz feinen Bahn verbunden, andere nicht.</p>
+        <ol class="tun"><li>Leg das Lade-Modul so hin wie im Bild: die Reihe mit den 11 Löchern unten.</li><li>Such die drei Lötbrücken mit der Aufschrift <strong>0.5A</strong>, <strong>1.0A</strong> und <strong>1.5A</strong>.</li><li>Such links daneben die Lötbrücke mit der Aufschrift <strong>THM</strong> (steht senkrecht). In der Anleitung von Adafruit heißt sie „THERM“.</li></ol>
+        <p class="fertig">du alle vier Lötbrücken auf deinem Modul gefunden hast.</p>
+        
+      </div>
+    </article>
+    <article class="mini" id="s-b2">
+      <div class="m-kopf"><p class="s-nr">B2</p><h3>Bahn bei 1.0A durchtrennen</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_lade_schneiden.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_lade_schneiden.svg" alt="Cutter schneidet die feine Bahn der Lötbrücke 1.0A" loading="lazy" width="640" height="738"></a></figure></div>
+      <div class="m-text">
+        <p>Warum? Ab Werk lädt das Modul mit 1 A. Der Qi-Empfänger liefert aber nur 0,5 A (Kapitel 5). Darum lösen wir die 1-A-Verbindung.</p>
+        <ol class="tun"><li>Lupe nehmen. Bei <strong>1.0A</strong> sieht man zwischen den zwei goldenen Flächen eine ganz feine Bahn.</li><li>Die Cutter-Spitze genau in die Lücke zwischen den Flächen setzen.</li><li>Zwei- bis dreimal mit wenig Druck ritzen. Lieber oft und leicht als einmal mit Kraft.</li><li>Mit der Lupe schauen: Ist in der Mitte ein dunkler Strich, wo vorher Gold war?</li></ol>
+        <p class="fertig">die feine Bahn sichtbar getrennt ist.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Cutter mit frischer Klinge, Lupe</dd><dt class="achtung">ACHTUNG</dt><dd>Nur in der Lücke schneiden, nicht in die Flächen und nicht daneben. Immer vom Körper weg schneiden.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-b3">
+      <div class="m-kopf"><p class="s-nr">B3</p><h3>Prüfen: Ist die Bahn wirklich getrennt?</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_lade_pruefen.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_lade_pruefen.svg" alt="Multimeter-Spitzen auf den zwei Flächen von 1.0A" loading="lazy" width="640" height="738"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Das Multimeter auf <strong><span class="wort" data-wort="Durchgang" data-erklaerung="Eine Einstellung am Multimeter: Es piept, wenn zwei Punkte elektrisch verbunden sind.">Durchgang</span></strong> stellen (Piep-Zeichen).</li><li>Die zwei Spitzen kurz aneinander halten: Es piept. So weißt du, dass das Gerät geht.</li><li>Die rote Spitze auf die linke Fläche bei 1.0A, die schwarze auf die rechte.</li></ol>
+        <p class="fertig">es <strong>nicht</strong> piept.</p>
+        <dl class="kasten"><dt>KLAPPT NICHT?</dt><dd>Es piept noch: noch einmal vorsichtig ritzen und wieder messen.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-b4">
+      <div class="m-kopf"><p class="s-nr">B4</p><h3>Brücke 0.5A mit Zinn schließen</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_lade_05.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_lade_05.svg" alt="Lötkolben setzt einen Zinntropfen auf die Brücke 0.5A" loading="lazy" width="640" height="738"></a></figure></div>
+      <div class="m-text">
+        <p>Damit lädt das Modul mit 0,5 A, genau so viel, wie der Qi-Empfänger liefert.</p>
+        <ol class="tun"><li>Den Lötkolben auf etwa 330 °C stellen.</li><li>Die Lötspitze so auflegen, dass sie <strong>beide</strong> Flächen bei 0.5A berührt.</li><li>Ein kleines Stück Zinn an die Spitze halten. Das Zinn fließt über beide Flächen und verbindet sie.</li><li>Kolben weg, nicht pusten, ein paar Sekunden warten.</li></ol>
+        <p class="fertig">ein glänzender Tropfen beide Flächen bedeckt. Zur Kontrolle Durchgang messen: Jetzt muss es piepen.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Lötkolben, dünnes Lötzinn</dd><dt>KLAPPT NICHT?</dt><dd>Das Zinn bleibt nur auf einer Fläche: Spitze sauber machen, etwas mehr Zinn, beide Flächen gleichzeitig heiß machen.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-b5">
+      <div class="m-kopf"><p class="s-nr">B5</p><h3>Brücke THM durchtrennen</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_lade_therm.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_lade_therm.svg" alt="Cutter trennt die Brücke THM" loading="lazy" width="640" height="738"></a></figure></div>
+      <div class="m-text">
+        <p>Warum? Solange diese Brücke zu ist, ist der Temperaturschutz aus. Wir wollen ihn aber: Ein Akku darf bei Frost und bei großer Hitze nicht geladen werden (Kapitel 9). Darum trennen und in B7 den Fühler anlöten.</p>
+        <ol class="tun"><li>Genau wie in B2: bei <strong>THM</strong> die feine Bahn zwischen den Flächen durchtrennen.</li><li>Wie in B3 messen: Es darf nicht mehr piepen.</li></ol>
+        <p class="fertig">THM getrennt ist und nicht mehr piept.</p>
+        <dl class="kasten"><dt class="achtung">ACHTUNG</dt><dd>Ab jetzt lädt das Modul <strong>gar nicht</strong>, bis der Fühler in B7 dran ist. Das ist richtig so.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-b6">
+      <div class="m-kopf"><p class="s-nr">B6</p><h3>Kontrolle: Alle Brücken richtig?</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_lade_fertig.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_lade_fertig.svg" alt="Lade-Modul mit fertig eingestellten Brücken" loading="lazy" width="640" height="738"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li><strong>1.0A</strong>: getrennt, piept nicht.</li><li><strong>0.5A</strong>: mit Zinn verbunden, piept.</li><li><strong>1.5A</strong>: nicht anfassen, bleibt offen.</li><li><strong>THM</strong>: getrennt, piept nicht.</li></ol>
+        <p class="fertig">alle vier Punkte stimmen.</p>
+        
+      </div>
+    </article>
+    <article class="mini" id="s-b7">
+      <div class="m-kopf"><p class="s-nr">B7</p><h3>Temperaturfühler anlöten</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_lade_ntc.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_lade_ntc.svg" alt="Temperaturfühler mit zwei Litzen an THERM und GND" loading="lazy" width="940" height="600"></a></figure></div>
+      <div class="m-text">
+        <p>Der Fühler ist ein Widerstand, der sich mit der Wärme ändert. Später klebt er am Akku. So weiß das Lade-Modul, wie warm der Akku ist. Zwei Litzen braucht es, weil Strom wie Wasser einen Weg hinein und einen hinaus braucht.</p>
+        <ol class="tun"><li>Zwei Stücke Litze abschneiden, je etwa 4 cm. An beiden Enden 5 mm <span class="wort" data-wort="abisolieren" data-erklaerung="Die Kunststoff-Hülle am Ende eines Kabels entfernen, damit das Metall frei liegt.">abisolieren</span>, die feinen Drähte verdrillen und dünn <span class="wort" data-wort="verzinnen" data-erklaerung="Die blanken Drähte mit ein wenig Lötzinn überziehen. Dann lassen sie sich leichter anlöten.">verzinnen</span> (das machst du später bei allen Kabeln so, E1).</li><li>Die Beine des Fühlers auf etwa 1 cm kürzen und ein wenig auseinanderbiegen. Über jede Litze ein Stück Schrumpfschlauch schieben.</li><li>Jede Litze an ein Bein löten. Den Schrumpfschlauch bis an den schwarzen Tropfen schieben und mit Heißluft schrumpfen.</li><li>Nur die <strong>blanken Enden</strong> von oben in die Löcher <strong>THERM</strong> und <strong>GND</strong> (das GND gleich links daneben) stecken. Das Modul umdrehen, in die dritte Hand klemmen und von unten löten.</li></ol>
+        <p class="fertig">beide Litzen fest sind und an den Beinen des Fühlers kein blankes Metall mehr zu sehen ist.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Lötkolben, Seitenschneider, Heißluft, dritte Hand</dd><dt>MATERIAL</dt><dd>Temperaturfühler NTC 103AT-2, Litze, Schrumpfschlauch</dd><dt class="achtung">ACHTUNG</dt><dd>Die Löcher sind nur 1 mm groß. Die Litze mit Hülle passt nicht hinein, nur das blanke Ende.</dd><dt>KLAPPT NICHT?</dt><dd>Lädt der Akku später nicht: zuerst diesen Fühler und die Lötstellen an THERM und GND prüfen.</dd></dl>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-stifte">
+    <header>
+      <span class="mono">TEIL C</span>
+      <h2 id="h-stifte">Stifte an die Module</h2>
+    </header>
+    <article class="mini" id="s-c1">
+      <div class="m-kopf"><p class="s-nr">C1</p><h3>Stifte gerade anlöten, mit dem Steckbrett-Trick</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_stift_trick.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_stift_trick.svg" alt="Vier Bilder: Buchse ins Steckbrett, Stifte hinein, Modul darauf, löten" loading="lazy" width="920" height="430"></a></figure></div>
+      <div class="m-text">
+        <p>Die Module stecken später in Buchsen auf der Platine. Dafür brauchen sie Stifte. Damit die Stifte genau gerade sitzen, lötet man sie gleich in der Buchse an.</p>
+        <ol class="tun"><li>Eine Buchsenleiste in ein <span class="wort" data-wort="Steckbrett" data-erklaerung="Ein Brett mit vielen Löchern, in die man Teile ohne Löten steckt. Hier dient es nur als Halter.">Steckbrett</span> drücken. Das Steckbrett hält alles gerade.</li><li>Die Stiftleiste in die Buchse stecken: die <strong>lange</strong> Seite nach unten in die Buchse, die kurze schaut oben heraus.</li><li>Das Modul von oben auf die kurzen Stifte setzen, die Schrift nach oben.</li><li>Zuerst nur die zwei äußersten Stifte löten. Schauen: Liegt das Modul flach? Dann alle anderen Stifte löten, je 2 bis 3 Sekunden.</li></ol>
+        <p class="fertig">jede Lötstelle wie ein kleiner glänzender Berg aussieht und das Modul flach liegt.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Lötkolben, Steckbrett</dd><dt>KLAPPT NICHT?</dt><dd>Das Modul steht schief: einen der zwei Ecken-Stifte nochmal heiß machen und das Modul dabei mit einem Holzstäbchen sanft andrücken. Nie mit dem Finger, der Stift wird heiß.</dd></dl>
+      </div>
+    </article>
+    <article class="mini ohne-bild" id="s-c2">
+      <div class="m-kopf"><p class="s-nr">C2</p><h3>Das für alle vier Module machen</h3></div>
+      
+      <div class="m-text">
+        
+        <table class="tabelle abhaken"><thead><tr><th>Modul</th><th>Stifte</th><th>✓</th></tr></thead><tbody>
+        <tr><th>Funkmodul RAK3272S</th><td data-label="STIFTE">2 Leisten × 9</td><td><input type="checkbox" aria-label="Funkmodul"></td></tr>
+        <tr><th>GPS-Modul L76K</th><td data-label="STIFTE">2 Leisten × 7</td><td><input type="checkbox" aria-label="GPS"></td></tr>
+        <tr><th>Bewegungssensor LIS3DH</th><td data-label="STIFTE">2 Leisten × 6</td><td><input type="checkbox" aria-label="Bewegungssensor"></td></tr>
+        <tr><th>Akku-Messer MAX17048</th><td data-label="STIFTE">1 Leiste × 6 + Stütze</td><td><input type="checkbox" aria-label="Akku-Messer"></td></tr>
+      </tbody></table>
+      <p>Bei Modulen mit zwei Leisten: beide Buchsen gleichzeitig ins Steckbrett stecken, im richtigen Abstand. Den Abstand misst du am Modul ab.</p>
+      <p><strong>Der Akku-Messer hat nur eine Leiste.</strong> Er liegt dann wie ein Brett auf einem einzigen Stuhlbein und kippt beim Löten nach hinten. Darum kommt unter die freie Kante eine <strong>Stütze</strong>: ein Reststück Buchse mit 2 Kontakten und ein Stück Stiftleiste mit 2 Stiften.</p>
+      <ol class="tun"><li>Bei der Stütze die <strong>kurzen</strong> Stifte mit dem Seitenschneider ganz kurz abzwicken, bündig mit dem Kunststoff. Sonst drücken sie von unten gegen das Modul.</li><li>Die Stütze etwa 1,5 cm von der Leiste entfernt ins Steckbrett stecken (6 Löcher weiter), genau unter die freie Kante.</li><li>Jetzt ist die Stütze genau so hoch wie die echte Leiste. Das Modul liegt flach. Die Stütze wird <strong>nicht</strong> gelötet.</li></ol>
+        <p class="fertig">alle vier Module Stifte haben und alle flach liegen.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Lötkolben, Steckbrett, Seitenschneider</dd></dl>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-platine">
+    <header>
+      <span class="mono">TEIL D</span>
+      <h2 id="h-platine">Platine bauen</h2>
+    </header>
+    <article class="mini" id="s-d1">
+      <div class="m-kopf"><p class="s-nr">D1</p><h3>Druckvorlage ausdrucken und Module auflegen</h3></div>
+      <div class="m-bilder"><figure><a href="platine-1zu1.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="platine-1zu1.svg" alt="Druckvorlage der Platine im Maßstab 1 zu 1" loading="lazy" width="774" height="630"></a><figcaption><a href="platine-1zu1.svg">Druckvorlage 1:1 öffnen</a></figcaption></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Die Druckvorlage in <strong>100 %</strong> drucken, nicht „an Seite anpassen“.</li><li>Mit dem Lineal prüfen: Die Platine auf dem Papier muss 64 mm breit sein.</li><li>Die Module mit ihren neuen Stiften auf das Papier legen. Passen die Stifte auf die Punkte?</li></ol>
+        <p class="fertig">alle Module auf ihre Punkte passen.</p>
+        
+      </div>
+    </article>
+    <article class="mini ohne-bild" id="s-d2">
+      <div class="m-kopf"><p class="s-nr">D2</p><h3>Platine zuschneiden</h3></div>
+      
+      <div class="m-text">
+        <p>Ab hier baust du die Platine aus <a href="kapitel-08.html">Kapitel 8</a>. Jeder Schritt von dort ist hier ein eigener Schritt.</p>
+        <ol class="tun"><li>Auf dem Streifenraster <strong>25 × 19 Löcher</strong> abzählen. Die Kupferstreifen müssen im Bild von oben nach unten laufen.</li><li>Das Lineal an die Linie legen und entlang einer Lochreihe mehrmals mit dem Cutter ritzen.</li><li>Über die Tischkante abbrechen, mit Schutzbrille. Jetzt ist die Platine 64 × 48 mm groß. Mit einer Feinsäge geht es auch. Die Kanten danach mit Schleifpapier glätten.</li><li>Die Platine ins leere Gehäuse auf die vier Pfosten legen und die Pfosten von unten mit dem Folienstift anzeichnen. Kontrolle: Jeder Punkt liegt etwa 3,5 mm vom linken oder rechten Rand und 4 mm vom oberen oder unteren Rand.</li><li>An den vier Punkten Löcher mit <strong>2,2 mm</strong> für die Schrauben bohren.</li></ol>
+        <p class="fertig">die Platine 25 × 19 Löcher hat und in jeder Ecke ein Schraubenloch.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Cutter, Lineal, Folienstift, Bohrer 2,2 mm</dd><dt>MATERIAL</dt><dd>Streifenraster</dd><dt class="achtung">ACHTUNG</dt><dd>Beim Ritzen das Lineal gut festhalten. Die Finger bleiben hinter der Klinge. Beim Abbrechen und Bohren Schutzbrille tragen: Es können kleine Splitter wegfliegen.</dd></dl>
+      </div>
+    </article>
+    <article class="mini ohne-bild" id="s-d3">
+      <div class="m-kopf"><p class="s-nr">D3</p><h3>Spalten, Zeilen und Leisten</h3></div>
+      
+      <div class="m-text">
+        <p>Eine Leiste ist wie eine Hauptleitung im Dorf: Alle Module holen sich dort Strom, Minus oder Daten.</p>
+        <ol class="tun"><li>Spalten heißen <strong>A bis Y</strong>, Zeilen <strong>1 bis 19</strong>, wie bei „Schiffe versenken“. So hat jedes Loch einen Namen, zum Beispiel D5.</li><li>Fünf Kupferstreifen laufen fast ganz durch: <strong>D</strong> = 3,3 V, <strong>P</strong> = GND, <strong>Q</strong> = OUT, <strong>B</strong> = SDA, <strong>O</strong> = SCL.</li><li>Dazu zwei kürzere Stücke: GND unten in Spalte L und 3,3 V in der Mitte von Spalte N.</li><li>Hier musst du nichts tun. Die Leisten sind schon da, solange du sie nicht durchtrennst.</li></ol>
+        <p class="fertig">du jedes Loch mit Buchstabe und Zahl findest.</p>
+        
+      </div>
+    </article>
+    <article class="mini ohne-bild" id="s-d4">
+      <div class="m-kopf"><p class="s-nr">D4</p><h3>40 Schnitte</h3></div>
+      
+      <div class="m-text">
+        <p>Ein Schnitt ist wie eine Straßensperre: Oberhalb und unterhalb davon ist der Kupferstreifen dann getrennt.</p>
+        <table class="tabelle abhaken"><thead><tr><th>Spalte</th><th>Schnitt bei</th><th>✓</th></tr></thead><tbody>
+        <tr><th>E</th><td>E7, E14, E17</td><td><input type="checkbox" aria-label="E"></td></tr>
+        <tr><th>F</th><td>F9, F14</td><td><input type="checkbox" aria-label="F"></td></tr>
+        <tr><th>G</th><td>G3, G13</td><td><input type="checkbox" aria-label="G"></td></tr>
+        <tr><th>H</th><td>H5, H17</td><td><input type="checkbox" aria-label="H"></td></tr>
+        <tr><th>I</th><td>I2, I9, I16</td><td><input type="checkbox" aria-label="I"></td></tr>
+        <tr><th>J</th><td>J6, J12</td><td><input type="checkbox" aria-label="J"></td></tr>
+        <tr><th>K</th><td>K7</td><td><input type="checkbox" aria-label="K"></td></tr>
+        <tr><th>L</th><td>L9</td><td><input type="checkbox" aria-label="L"></td></tr>
+        <tr><th>M</th><td>M4, M14</td><td><input type="checkbox" aria-label="M"></td></tr>
+        <tr><th>N</th><td>N2, N13</td><td><input type="checkbox" aria-label="N"></td></tr>
+        <tr><th>R</th><td>R3, R8, R12, R16</td><td><input type="checkbox" aria-label="R"></td></tr>
+        <tr><th>S</th><td>S6, S11, S17</td><td><input type="checkbox" aria-label="S"></td></tr>
+        <tr><th>T</th><td>T7, T11, T15</td><td><input type="checkbox" aria-label="T"></td></tr>
+        <tr><th>U</th><td>U8, U11, U16</td><td><input type="checkbox" aria-label="U"></td></tr>
+        <tr><th>V</th><td>V9, V11, V17</td><td><input type="checkbox" aria-label="V"></td></tr>
+        <tr><th>W</th><td>W9, W11, W17</td><td><input type="checkbox" aria-label="W"></td></tr>
+        <tr><th>X</th><td>X9</td><td><input type="checkbox" aria-label="X"></td></tr>
+      </tbody></table>
+      <ol class="tun"><li>Platine umdrehen: Die Kupferseite schaut nach oben. Jetzt sind <strong>links und rechts vertauscht</strong>, A ist rechts.</li><li>Die 40 Löcher aus der Liste mit dem Folienstift markieren und zweimal nachzählen.</li><li>Den Unterbrecher ins Loch setzen und nur 2 bis 3 Mal leicht drehen, bis rund um das Loch kein Kupfer mehr ist.</li><li>Mit dem Multimeter auf Durchgang prüfen: oberhalb und unterhalb des Schnitts darf es nicht mehr piepen.</li></ol>
+        <p class="fertig">alle 40 Schnitte kleine Krater ohne glänzendes Kupfer sind.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Streifenraster-Unterbrecher, Folienstift, Multimeter</dd><dt class="achtung">ACHTUNG</dt><dd>Nicht durch die Platine bohren, nur das Kupfer am Loch wegnehmen. Zuerst an einem Reststück üben.</dd><dt>KLAPPT NICHT?</dt><dd>Es piept noch: Da ist ein dünner Kupfersteg übrig. Noch einmal drehen.</dd></dl>
+      </div>
+    </article>
+    <article class="mini ohne-bild" id="s-d5">
+      <div class="m-kopf"><p class="s-nr">D5</p><h3>Die Buchsen für die Module</h3></div>
+      
+      <div class="m-text">
+        <p>Tipp: Das Modul zum Löten in die Buchsen stecken. Dann sitzen die Buchsen gerade und genau im richtigen Abstand.</p>
+        <ol class="tun"><li>Das Funkmodul in seine zwei Buchsen (je 9) stecken und auf die Platine setzen: <strong>F1 bis N1</strong> und <strong>F10 bis N10</strong>.</li><li>Das GPS-Modul mit zwei Buchsen (je 7): <strong>R4 bis X4</strong> und <strong>R10 bis X10</strong>.</li><li>Den Bewegungssensor mit zwei Buchsen (je 6): <strong>R13 bis W13</strong> und <strong>R18 bis W18</strong>.</li><li>Die Buchse für den Akku-Messer (6) ohne Modul einsetzen: <strong>D18 bis I18</strong>.</li><li>Platine umdrehen und alle 50 Beinchen unten anlöten. Bei der Akku-Messer-Buchse erst ein Beinchen löten und prüfen, ob sie gerade steht.</li><li>Die Module wieder abziehen. Sie kommen erst in Teil G dazu.</li></ol>
+        <p class="fertig">alle 7 Buchsen flach und gerade auf der Platine sitzen.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Lötkolben, dritte Hand</dd><dt>MATERIAL</dt><dd>7 Präzisions-Buchsenleisten</dd><dt class="achtung">ACHTUNG</dt><dd>Beim Bewegungssensor nur die aktuelle Version (Nr. 2809, zwei Reihen mit je 6 Stiften). Die alte mit 8 Stiften in einer Reihe passt nicht.</dd></dl>
+      </div>
+    </article>
+    <article class="mini ohne-bild" id="s-d6">
+      <div class="m-kopf"><p class="s-nr">D6</p><h3>6 Widerstände</h3></div>
+      
+      <div class="m-text">
+        <p>Kleine Widerstände (0,25 W) flach und waagrecht auflegen, denn darüber kommt noch ein Modul. Die Richtung ist egal. Farbringe bei 4 Ringen: 1 kΩ braun-schwarz-rot, 150 Ω braun-grün-braun, 10 kΩ braun-schwarz-orange. Hat dein Widerstand 5 Ringe, stimmen diese Farben nicht. Am sichersten: jeden Widerstand vorher mit dem Multimeter (Ω) messen.</p>
+        <ol class="tun"><li><strong>1 kΩ</strong> (Motor) von F13 nach J13.</li><li><strong>150 Ω</strong> (LED grün) von G7 nach C7.</li><li><strong>150 Ω</strong> (LED rot) von H15 nach E15.</li><li><strong>1 kΩ</strong> (PGOOD) von E6 nach A6.</li><li><strong>1 kΩ</strong> (CHG) von I8 nach E8.</li><li><strong>10 kΩ</strong> (BOOT0) von M13 nach P13.</li><li>Platine umdrehen, unten löten und die Beinchen kurz abzwicken.</li></ol>
+        <p class="fertig">alle 6 Widerstände flach liegen und unten gelötet sind.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Lötkolben, Seitenschneider</dd><dt>MATERIAL</dt><dd>3 × 1 kΩ, 2 × 150 Ω, 1 × 10 kΩ</dd></dl>
+      </div>
+    </article>
+    <article class="mini ohne-bild" id="s-d7">
+      <div class="m-kopf"><p class="s-nr">D7</p><h3>Regler, Transistor, Diode, Kondensatoren</h3></div>
+      
+      <div class="m-text">
+        <p>Regler und Transistor sind etwa 5 mm hoch. Darum stehen sie dort, wo kein Modul darüber liegt.</p>
+        <ol class="tun"><li><strong>Regler</strong> MCP1700 in P2, Q2, R2. Flache Seite zu dir (im Bild nach unten). Von links: GND, IN, OUT.</li><li><strong>Transistor</strong> BC337 in L15, M15, N15. Flache Seite von dir weg (im Bild nach oben). Von links: Emitter, Basis, Kollektor.</li><li><strong>Diode</strong> 1N4148 von N19 nach Q19. Der Ring zeigt nach rechts, zur OUT-Leiste.</li><li><strong>Kondensator</strong> 1 µF (Eingang) in P3 und Q3, flach umbiegen.</li><li><strong>Kondensator</strong> 1 µF (Ausgang) in V8 und W8, flach umbiegen.</li><li>Platine umdrehen und unten löten.</li></ol>
+        <p class="fertig">alle fünf Teile richtig herum sitzen und unten gelötet sind.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Lötkolben, Seitenschneider</dd><dt class="achtung">ACHTUNG</dt><dd>Hier ist die Richtung wichtig. Falsch herum eingelötet funktionieren Regler, Transistor und Diode nicht.</dd></dl>
+      </div>
+    </article>
+    <article class="mini ohne-bild" id="s-d8">
+      <div class="m-kopf"><p class="s-nr">D8</p><h3>19 Drahtbrücken, alle waagrecht</h3></div>
+      
+      <div class="m-text">
+        <p>Eine Drahtbrücke verbindet zwei Streifen, wie eine Sprosse an einer Leiter. Im Bild haben die Brücken Farben: rot 3,3 V, schwarz GND, blau SDA, gelb SCL, grün Signale. So prüfst du sie leichter.</p>
+        <table class="tabelle abhaken"><thead><tr><th>Verbindung</th><th>von – bis</th><th>Länge</th><th>✓</th></tr></thead><tbody>
+        <tr><th>3,3 V</th><td>R1 – V1</td><td>10 mm</td><td><input type="checkbox" aria-label="R1 V1"></td></tr>
+        <tr><th>SCL</th><td>G2 – O2</td><td>20 mm</td><td><input type="checkbox" aria-label="G2 O2"></td></tr>
+        <tr><th>3,3 V</th><td>D3 – N3</td><td>25 mm</td><td><input type="checkbox" aria-label="D3 N3"></td></tr>
+        <tr><th>SDA</th><td>B4 – F4</td><td>10 mm</td><td><input type="checkbox" aria-label="B4 F4"></td></tr>
+        <tr><th>PA14 (CHG)</th><td>I4 – K4</td><td>5 mm</td><td><input type="checkbox" aria-label="I4 K4"></td></tr>
+        <tr><th>PA13 (PGOOD)</th><td>E5 – J5</td><td>13 mm</td><td><input type="checkbox" aria-label="E5 J5"></td></tr>
+        <tr><th>3,3 V</th><td>N5 – V5</td><td>20 mm</td><td><input type="checkbox" aria-label="N5 V5"></td></tr>
+        <tr><th>GND</th><td>P6 – W6</td><td>18 mm</td><td><input type="checkbox" aria-label="P6 W6"></td></tr>
+        <tr><th>GPS → Funkmodul</th><td>J7 – R7</td><td>20 mm</td><td><input type="checkbox" aria-label="J7 R7"></td></tr>
+        <tr><th>Funkmodul → GPS</th><td>K9 – R9</td><td>18 mm</td><td><input type="checkbox" aria-label="K9 R9"></td></tr>
+        <tr><th>GND</th><td>L11 – P11</td><td>10 mm</td><td><input type="checkbox" aria-label="L11 P11"></td></tr>
+        <tr><th>3,3 V</th><td>N12 – W12</td><td>23 mm</td><td><input type="checkbox" aria-label="N12 W12"></td></tr>
+        <tr><th>SDA</th><td>B14 – G14</td><td>13 mm</td><td><input type="checkbox" aria-label="B14 G14"></td></tr>
+        <tr><th>SCL</th><td>O14 – T14</td><td>13 mm</td><td><input type="checkbox" aria-label="O14 T14"></td></tr>
+        <tr><th>GND</th><td>P15 – U15</td><td>13 mm</td><td><input type="checkbox" aria-label="P15 U15"></td></tr>
+        <tr><th>SDA</th><td>G16 – S16</td><td>30 mm</td><td><input type="checkbox" aria-label="G16 S16"></td></tr>
+        <tr><th>SCL</th><td>F17 – O17</td><td>23 mm</td><td><input type="checkbox" aria-label="F17 O17"></td></tr>
+        <tr><th>Basis Transistor</th><td>J18 – M18</td><td>8 mm</td><td><input type="checkbox" aria-label="J18 M18"></td></tr>
+        <tr><th>GND</th><td>E19 – L19</td><td>18 mm</td><td><input type="checkbox" aria-label="E19 L19"></td></tr>
+      </tbody></table>
+      <ol class="tun"><li>Isolierten Draht auf Länge schneiden und an beiden Enden kurz abisolieren.</li><li>Von oben durch die zwei Löcher stecken. Alle Brücken liegen waagrecht, keine kreuzt eine andere.</li><li>Flach auf die Platine drücken, denn darüber kommen die Module.</li><li>Platine umdrehen und unten löten.</li></ol>
+        <p class="fertig">alle 19 Brücken flach liegen und unten gelötet sind.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Abisolierzange, Seitenschneider, Lötkolben</dd><dt>MATERIAL</dt><dd>isolierter Draht (Schaltdraht)</dd></dl>
+      </div>
+    </article>
+    <article class="mini ohne-bild" id="s-d9">
+      <div class="m-kopf"><p class="s-nr">D9</p><h3>Platine prüfen, bevor ein Modul steckt</h3></div>
+      
+      <div class="m-text">
+        <p>Ein ganz kurzes Piepen am Anfang ist normal: Dann laden sich die Kondensatoren auf.</p>
+        <ol class="tun"><li>Das Multimeter auf Durchgang stellen.</li><li>3,3-V-Leiste (Spalte D) gegen GND (Spalte P) messen: darf nicht dauerhaft piepen.</li><li>OUT (Spalte Q) gegen GND (P): darf nicht dauerhaft piepen.</li><li>OUT (Q) gegen 3,3 V (D): darf nicht dauerhaft piepen.</li></ol>
+        <p class="fertig">keines der drei Paare dauerhaft piept.</p>
+        <dl class="kasten"><dt>KLAPPT NICHT?</dt><dd>Es piept dauerhaft: mit der Lupe nach Zinnbrücken zwischen zwei Streifen suchen, besonders bei den Buchsen. Mit Entlötlitze entfernen.</dd></dl>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-kabel">
+    <header>
+      <span class="mono">TEIL E</span>
+      <h2 id="h-kabel">Kabel anschließen</h2>
+    </header>
+    <article class="mini" id="s-e1">
+      <div class="m-kopf"><p class="s-nr">E1</p><h3>So bereitest du jedes Kabel vor</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_kabel_vorbereiten.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_kabel_vorbereiten.svg" alt="Ein Kabel in fünf Schritten: abschneiden, abisolieren, verzinnen, Schrumpfschlauch, anlöten" loading="lazy" width="920" height="620"></a></figure></div>
+      <div class="m-text">
+        <p>Das machst du bei allen Kabeln gleich. Hier steht es einmal genau.</p>
+        <ol class="tun"><li>Abschneiden: etwa 8 cm.</li><li>An beiden Enden 5 mm abisolieren.</li><li>Die feinen Drähte verdrillen und dünn verzinnen.</li><li>Schrumpfschlauch auf das Kabel schieben, <strong>bevor</strong> du lötest, und weit weg von der Lötstelle parken.</li><li>Anlöten, dann den Schlauch über die Lötstelle schieben und mit Heißluft schrumpfen.</li></ol>
+        <p class="fertig">an der Lötstelle kein blankes Metall mehr zu sehen ist und das Kabel beim leichten Ziehen hält.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Abisolierzange, Seitenschneider, Lötkolben, Heißluftfön</dd><dt>MATERIAL</dt><dd>Litze rot, schwarz und bunt, Schrumpfschlauch</dd><dt class="achtung">ACHTUNG</dt><dd>Der häufigste Fehler: Schrumpfschlauch vergessen. Dann muss man das Kabel wieder ablöten.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-e2">
+      <div class="m-kopf"><p class="s-nr">E2</p><h3>Wo die Kabel an der Platine hinkommen</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_platine_kabel.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_platine_kabel.png" alt="Platine mit den 11 nummerierten Kabel-Löchern" loading="lazy" width="1904" height="1552"></a><figcaption>Orange Kreise 1 bis 11: die Kabel-Löcher</figcaption></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Die Platine so hinlegen wie im Bild: Buchstaben A bis Y oben, Zahlen 1 bis 19 links.</li><li>Die 11 orangen Kreise sind die Kabel-Löcher. Alle liegen in der unteren Hälfte.</li><li>Jedes Kabel kommt von oben in sein Loch und wird unten gelötet.</li><li>Die Kabel flach zum unteren Rand führen, nie über eine Buchse.</li></ol>
+        <p class="fertig">du jedes Loch auf deiner Platine gefunden hast. Tipp: mit einem Stift auf der Unterseite markieren.</p>
+        
+      </div>
+    </article>
+    <article class="mini breit" id="s-e3">
+      <div class="m-kopf"><p class="s-nr">E3</p><h3>Der Kabelplan: welches Loch zu welchem Anschluss</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_kabelplan.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_kabelplan.svg" alt="Kabelplan: Loch auf der Platine, Kabelnummer, Anschluss am Teil" loading="lazy" width="940" height="680"></a></figure></div>
+      <div class="m-text">
+        <p>Hier siehst du alle 11 Kabel auf einen Blick.</p>
+        <ol class="tun"><li>Links steht das Loch auf der Platine, in der Mitte die Kabelnummer, rechts der Anschluss am Teil.</li><li>Rot ist immer Plus, Schwarz ist immer Minus (GND), andere Farben sind Signale.</li><li>Die nächsten Schritte E4 bis E7 gehen die Kabel einzeln durch.</li></ol>
+        <p class="fertig">du für jedes der 11 Kabel weißt, in welches Loch es kommt und wohin es geht.</p>
+        
+      </div>
+    </article>
+    <article class="mini" id="s-e4">
+      <div class="m-kopf"><p class="s-nr">E4</p><h3>Kabel 1 bis 4 und den Qi-Empfänger an das Lade-Modul</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_lade_kabel.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_lade_kabel.svg" alt="Lade-Modul mit sechs Kabeln an VBUS, PGOOD, CHG, OUT, GND und GND" loading="lazy" width="900" height="640"></a></figure></div>
+      <div class="m-text">
+        <p>Alle GND-Löcher am Lade-Modul sind innen verbunden. Wir nehmen für jedes Kabel ein eigenes GND-Loch, damit nie zwei Kabel in einem Loch stecken.</p>
+        <ol class="tun"><li>Kabel 1 (rot): Platine Q17 an <strong>OUT</strong>.</li><li>Kabel 2 (schwarz): Platine P18 an <strong>GND</strong>, das GND rechts neben OUT.</li><li>Kabel 3: Platine A16 an <strong>PGOOD</strong>.</li><li>Kabel 4: Platine E13 an <strong>CHG</strong>.</li><li>Qi-Empfänger: sein Plus (5V) an <strong>VBUS</strong>, sein GND an das <strong>GND ganz rechts</strong>.</li></ol>
+        <p class="fertig">6 Kabel und die 2 Fühler-Litzen am Lade-Modul sind.</p>
+        <dl class="kasten"><dt class="achtung">ACHTUNG</dt><dd>Nichts an <strong>ISET</strong>, <strong>CE</strong> und <strong>LIPO</strong> löten. Der Akku kommt über die Buchse BATT (Schritt E8). Plus und Minus vom Qi-Empfänger nie vertauschen: Plus nur an VBUS.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-e5">
+      <div class="m-kopf"><p class="s-nr">E5</p><h3>Knopf in den Deckel, dann Kabel 5 und 6 anlöten</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_d01_knopf.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_d01_knopf.png" alt="Kragen und Knopf von außen auf dem Deckel" loading="lazy" width="640" height="700"></a><figcaption>Von außen: Kragen und Knopf</figcaption></figure><figure><a href="bilder/k17_d02_mutter.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_d02_mutter.png" alt="Mutter von innen auf dem Knopf" loading="lazy" width="640" height="700"></a><figcaption>Von innen: die Mutter hält den Knopf (seitenverkehrt)</figcaption></figure><figure><a href="bilder/k17_g_knopf.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_knopf.svg" alt="Knopf mit den Anschlüssen C, NO und NC" loading="lazy" width="900" height="260"></a></figure></div>
+      <div class="m-text">
+        <p>Warum in dieser Reihenfolge? Der Knopf wird von außen durch den Deckel gesteckt. Wären die Kabel schon dran, müsstest du die ganze Platine durch das Knopfloch fädeln. Das geht nicht.</p>
+        <ol class="tun"><li>Die Mutter vom Knopf abdrehen.</li><li>Den orangen Kragen außen auf das große Loch im Deckel legen.</li><li>Den Knopf von außen durch Kragen und Deckel stecken.</li><li>Von innen die Mutter aufdrehen und mit der Hand fest anziehen.</li><li>Erst <strong>jetzt</strong> löten: Kabel 5 (Platine I15) an <strong>C</strong>, Kabel 6 (Platine L14) an <strong>NO</strong>. Ein dritter Anschluss <strong>NC</strong> bleibt frei.</li></ol>
+        <p class="fertig">der Knopf fest im Deckel sitzt und Durchgang zwischen C und NO nur piept, wenn du drückst.</p>
+        
+      </div>
+    </article>
+    <article class="mini" id="s-e6">
+      <div class="m-kopf"><p class="s-nr">E6</p><h3>Kabel 7, 8 und 9 an die LED</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_led.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_led.svg" alt="Duo-LED mit drei Beinen: rot, Minus und grün" loading="lazy" width="900" height="410"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Im Datenblatt der gekauften LED nachsehen: Welches Bein ist rot, welches grün, welches das gemeinsame Minus?</li><li>Die Beine auf etwa 1 cm kürzen.</li><li>Kabel 7 (Platine C16) an das <strong>grüne</strong> Bein.</li><li>Kabel 8 (Platine E16) an das <strong>rote</strong> Bein.</li><li>Kabel 9 (Platine U14) an das <strong>Minus</strong>-Bein.</li><li>Jedes Bein einzeln mit Schrumpfschlauch isolieren. Sie dürfen sich nie berühren.</li></ol>
+        <p class="fertig">jedes Bein an seinem Kabel hängt und kein blankes Metall mehr zu sehen ist.</p>
+        <dl class="kasten"><dt class="achtung">ACHTUNG</dt><dd>Nicht raten, welches Bein was ist. Das steht erst fest, wenn die LED gekauft ist (Kapitel 12).</dd><dt>KLAPPT NICHT?</dt><dd>Leuchtet später die falsche Farbe: Kabel 7 und 8 sind vertauscht.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-e7">
+      <div class="m-kopf"><p class="s-nr">E7</p><h3>Kabel 10 und 11 für den Motor vorbereiten</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_e07_motor.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_e07_motor.png" alt="Motor an der Seitenwand im oberen Teil des Gehäuses" loading="lazy" width="640" height="700"></a><figcaption>Der Motor sitzt später hier an der Seitenwand.</figcaption></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Kabel 10 (rot) in Q18 und Kabel 11 (schwarz) in N14 einlöten.</li><li>Die freien Enden vorbereiten (E1), aber <strong>noch nicht</strong> an den Motor löten.</li><li>Die blanken Enden einzeln mit Kapton-Band abkleben, damit sie nichts berühren.</li></ol>
+        <p class="fertig">beide Kabel an der Platine sind und die Enden abgeklebt sind.</p>
+        <dl class="kasten"><dt class="achtung">ACHTUNG</dt><dd>Der Motor ist für etwa 3 V gebaut, bekommt aber bis 4,2 V. Erst wenn sein Datenblatt geklärt ist (Kapitel 7): rotes Motorkabel an Kabel 10, schwarzes an Kabel 11.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-e8">
+      <div class="m-kopf"><p class="s-nr">E8</p><h3>Akku-Weg: diese Verbindungen gehen nicht über die Platine</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_strom_weg.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_strom_weg.svg" alt="Qi-Empfänger zum Lade-Modul, Akku zum Akku-Messer, kurzes Kabel zum Lade-Modul" loading="lazy" width="940" height="400"></a></figure></div>
+      <div class="m-text">
+        <p>Der Akku-Messer hat zwei gleiche Buchsen, die innen verbunden sind. In eine kommt der Akku, aus der anderen geht ein kurzes Kabel zum Lade-Modul.</p>
+        <ol class="tun"><li>Qi-Empfänger an das Lade-Modul: schon in E4 erledigt.</li><li>Das kurze Akku-Kabel in eine Buchse des Akku-Messers stecken.</li><li>Das andere Ende in die Buchse <strong>BATT</strong> am Lade-Modul.</li><li>Der Akku selbst kommt in die zweite Buchse des Akku-Messers, aber erst nach dem Messen in E9.</li></ol>
+        <p class="fertig">das kurze Kabel Akku-Messer und Lade-Modul verbindet und eine Buchse am Akku-Messer noch frei ist.</p>
+        <dl class="kasten"><dt class="achtung">ACHTUNG</dt><dd>Das kurze Kabel muss an beiden Enden in die Buchsen passen. Beim Kauf vergleichen.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-e9">
+      <div class="m-kopf"><p class="s-nr">E9</p><h3>Akku-Polung messen, bevor er eingesteckt wird</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_polung.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_polung.svg" alt="Multimeter misst den Akku-Stecker: ohne Minus-Zeichen richtig, mit Minus-Zeichen falsch" loading="lazy" width="920" height="420"></a></figure></div>
+      <div class="m-text">
+        <p>Bei billigen Akkus sind die Kabel im Stecker manchmal vertauscht. Falsch herum eingesteckt geht der Akku-Messer sofort kaputt.</p>
+        <ol class="tun"><li>Das Multimeter auf Gleichspannung (V⎓) stellen.</li><li>Neben der Buchse am Akku-Messer stehen <strong>+</strong> und <strong>−</strong>. Merk dir, auf welcher Seite das + ist.</li><li>Den Akku-Stecker so halten, wie er in die Buchse kommt. Die rote Spitze an den Kontakt auf der +-Seite, die schwarze an den anderen. Jede Spitze berührt nur <strong>ihren</strong> Kontakt: Die Kontakte liegen nur 2 mm auseinander. Rutscht eine Spitze über beide, ist der Akku kurzgeschlossen.</li><li>Zeigt das Multimeter eine Zahl <strong>ohne</strong> Minus-Zeichen: richtig gepolt. Die Zahl selbst sagt, wie voll der Akku ist: 3,0 bis 4,2 ist in Ordnung.</li><li>Zeigt es ein <strong>Minus</strong>-Zeichen: falsch gepolt. <strong>Nicht einstecken!</strong></li></ol>
+        <p class="fertig">das Multimeter kein Minus-Zeichen zeigt (richtig gepolt) und die Zahl zwischen 3,0 und 4,2 liegt.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Multimeter</dd><dt>KLAPPT NICHT?</dt><dd>Minus-Zeichen: diesen Akku nicht verwenden, beim Händler tauschen. Nicht selbst am Stecker umbauen. Zeigt es 0 oder fast 0: Spitzen richtig auf den Kontakten? Wenn ja, oder wenn die Zahl unter 3,0 liegt: Der Akku ist tiefentladen oder kaputt. Nicht verwenden, fragen.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-e10">
+      <div class="m-kopf"><p class="s-nr">E10</p><h3>Antennen aufstecken</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_ipex.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_ipex.svg" alt="IPEX-Stecker wird gerade von oben auf die Buchse gedrückt" loading="lazy" width="900" height="300"></a></figure></div>
+      <div class="m-text">
+        <p>Die Antennen haben winzige Stecker (IPEX). Sie gehen leicht kaputt, wenn man schräg drückt.</p>
+        <ol class="tun"><li>LoRa-Antenne: ihren kleinen Stecker auf die Buchse am Funkmodul setzen.</li><li>Gerade von oben mit dem Fingernagel drücken, bis es leise klickt.</li><li>Die GPS-Antenne genauso auf die Buchse am GPS-Modul.</li></ol>
+        <p class="fertig">beide Stecker fest sitzen und nicht von allein abgehen.</p>
+        
+      </div>
+    </article>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-firmware">
+    <header>
+      <span class="mono">TEIL F</span>
+      <h2 id="h-firmware">Firmware aufspielen</h2>
+    </header>
+    <article class="mini ohne-bild" id="s-f1">
+      <div class="m-kopf"><p class="s-nr">F1</p><h3>Firmware aufspielen</h3></div>
+      
+      <div class="m-text">
+        <p>Später, wenn der Chip schon zusammengebaut ist, geht es genauso: das Funkmodul aus der Platine ziehen (vorher ein Foto machen, wie herum es steckt) und auf das Programmier-Brett stecken.</p>
+        <ol class="tun"><li>Das Funkmodul nehmen. Es steckt noch nicht in der Platine, die LoRa-Antenne hängt schon dran (E10).</li><li>Auf das Programmier-Brett stecken und mit dem USB-Adapter verbinden.</li><li>Die Firmware aufspielen. Wie das genau geht, kommt in Kapitel 14.</li><li>Gleich danach den Chip <strong>einrichten</strong>: Chip-Nummer und geheimen Schlüssel über dasselbe Kabel eingeben. Das geht nur in den ersten 2 Minuten nach einem Neustart. Wie genau, kommt in Kapitel 14.</li><li>Das Funkmodul wieder abziehen. In G1 kommt es in die Platine.</li></ol>
+        <p class="fertig">das Programm „fertig“ meldet und der Chip nach einem Neustart „bereit“ schreibt (nicht „NICHT eingerichtet“).</p>
+        <dl class="kasten"><dt class="achtung">ACHTUNG</dt><dd>Der USB-Adapter muss auf 3,3 V stehen, nie auf 5 V. Das gilt auch für die Datenleitungen, nicht nur für den Strom: nur einen Adapter nehmen, der 3,3-V-Signale hat (Kapitel 14). Ohne Einrichten leuchtet die LED später dauernd rot, und der Knopf schickt nichts. Den Schlüssel nie abfotografieren und nie in einen Chat schreiben.</dd></dl>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-test">
+    <header>
+      <span class="mono">TEIL G</span>
+      <h2 id="h-test">Erster Test, Gehäuse offen</h2>
+    </header>
+    <article class="mini ohne-bild" id="s-g1">
+      <div class="m-kopf"><p class="s-nr">G1</p><h3>Erst 3,3 V messen, dann alles zusammenstecken</h3></div>
+      
+      <div class="m-text">
+        <p>Warum zuerst messen? Sitzt der Regler falsch herum, kämen an die Module bis zu 4,2 V statt 3,3 V. Das hält kein Modul aus. Ohne Module kostet so ein Fehler nichts. Und: Der Akku-Messer steckt nur mit einer Leiste in der Platine. Ohne Polster wippt er wie eine Wippe auf dem Spielplatz: beim Einstecken des Akku-Steckers, beim Skifahren, bei jedem Sturz. Das Polster hält die freie Kante fest, ohne Strom zu leiten.</p>
+        <ol class="tun"><li>Zuerst ein Polster für den Akku-Messer: Schaumklebeband in Lagen übereinander kleben, bis der Stapel etwa 6 mm hoch ist. Auf die Platine kleben, auf die freien Löcher B11 bis D12. Die oberste Schutzfolie bleibt drauf, damit das Modul nicht festklebt.</li><li>Den Aufbau auf eine hitzefeste Unterlage legen, die keinen Strom leitet, zum Beispiel eine Silikon-Lötmatte. Nichts aus Metall in der Nähe: Unten an der Platine liegt blankes Kupfer. Der Deckel hängt an seinen Kabeln daneben.</li><li><strong>Erst messen, dann Module:</strong> Den Akku (<span class="wort" data-wort="Polung" data-erklaerung="Welche Seite Plus und welche Minus ist.">Polung</span> gemessen, E9) in die freie Buchse des Akku-Messers stecken. Der Akku-Messer liegt dabei noch lose neben der Platine. Multimeter auf Gleichspannung (V⎓), rote Spitze an D (3,3 V), schwarze an P (GND): Es müssen etwa <strong>3,3 V</strong> sein (3,2 bis 3,4). Dann den Akku-Stecker wieder abziehen.</li><li>Alle vier Module in ihre Buchsen stecken. Auf die Richtung achten (Kapitel 8, letzter Schritt). Der Akku-Messer liegt mit seiner freien Kante auf dem Polster.</li><li>Den Akku wieder in dieselbe Buchse des Akku-Messers stecken.</li></ol>
+        <p class="fertig">du an D gegen P etwa 3,3 V gemessen hast, alle vier Module stecken, der Akku-Messer flach auf dem Polster liegt und die LED angeht.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Multimeter</dd><dt class="achtung">ACHTUNG</dt><dd>Wird etwas warm oder riecht es: sofort den Akku abziehen. Für das Polster keinen schwarzen Schaumstoff aus Bauteil-Verpackungen nehmen: der leitet Strom.</dd><dt>KLAPPT NICHT?</dt><dd>Nicht etwa 3,3 V: <strong>keine Module einstecken!</strong> Akku abziehen. Ungefähr so viel wie der Akku (3,5 bis 4,2 V): Regler und seine Richtung prüfen (D7). 0 V: Akku-Weg (E8) und Kabel 1 und 2 (E4) prüfen, dann D9 noch einmal messen.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-g2">
+      <div class="m-kopf"><p class="s-nr">G2</p><h3>Was die LED zeigt</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_led_zeichen.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_led_zeichen.svg" alt="Blinkmuster der LED: alles in Ordnung, sucht GPS, lädt, voll, Akku fast leer, Fehler" loading="lazy" width="920" height="470"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Nach dem Einstecken kurz warten.</li><li>Die LED blinkt <strong>zweimal grün</strong>, alle 4 Sekunden: Der Chip läuft und sucht GPS.</li><li>Den Aufbau ans Fenster legen. Nach ein paar Minuten blinkt sie nur noch <strong>einmal grün</strong>: GPS gefunden. Blinkt sie nach 15 Minuten immer noch zweimal: Manche Fenster lassen GPS kaum durch. Dann kurz nach draußen unter freien Himmel.</li><li>Den Qi-Empfänger mit der Spulen-Seite nach unten auf ein Qi-Ladegerät legen: Die LED blinkt <strong>langsam grün</strong> (1 Sekunde an, 1 Sekunde aus) = lädt. Leuchtet sie dauernd grün, ist der Akku schon voll. Danach wieder vom Ladegerät nehmen.</li></ol>
+        <p class="fertig">du alle drei Zeichen gesehen hast: sucht GPS, alles in Ordnung, lädt (oder voll).</p>
+        <dl class="kasten"><dt>KLAPPT NICHT?</dt><dd>LED leuchtet dauernd rot, auch ohne Ladegerät: Der Chip ist nicht eingerichtet, zurück zu F1. Dauernd rot nur auf dem Ladegerät: Er lädt nicht, Fühler (B7) und Brücken (B6) prüfen. Alle 4 Sekunden kurz rot: Akku fast leer, zuerst laden. Gar nichts leuchtet: an der 3,3-V-Leiste (D) gegen GND (P) messen. Keine 3,3 V: Fehler bei Akku, Lade-Modul oder Regler. Lädt nicht: Fühler (B7) und Brücken (B6) prüfen.</dd></dl>
+      </div>
+    </article>
+    <article class="mini ohne-bild" id="s-g3">
+      <div class="m-kopf"><p class="s-nr">G3</p><h3>Knopf testen, mit nur einem Chip</h3></div>
+      
+      <div class="m-text">
+        <p>Für diesen Test brauchst du keinen zweiten Chip und keinen Empfänger: Du schaust nur, was der Chip selbst zeigt. Ob ein anderer den Ruf wirklich bekommt, prüft ihr am Testtag (Kapitel 19), wenn mehrere Chips und der Empfänger da sind. Der Motor ist noch nicht angelötet (E7), darum brummt es hier noch nicht. <strong>Wichtig:</strong> Der Chip darf <strong>nicht</strong> auf dem Qi-Ladegerät liegen. Am Ladegerät denkt er, er steht in der Ladebox, und der kurze Druck tut nichts.</p>
+        <ol class="tun"><li>Den Knopf kurz drücken: Die LED leuchtet 3 Sekunden grün. Der Chip hat den Gruppenruf losgeschickt.</li><li>Den Knopf 3 Sekunden halten, dann loslassen: Die LED blinkt schnell rot. Jetzt laufen 5 Sekunden zum Abbrechen (Kapitel 11).</li><li>Sofort noch einmal kurz drücken: Die LED leuchtet 1 Sekunde grün. Der Notruf ist abgebrochen, nichts wurde gesendet.</li></ol>
+        <p class="fertig">du grün (Gruppenruf), rot blinkend und danach grün (abgebrochen) gesehen hast.</p>
+        <dl class="kasten"><dt class="achtung">ACHTUNG</dt><dd>Den Notruf beim Testen immer abbrechen (Punkt 3). Sonst geht nach 5 Sekunden ein Notruf hinaus. Nie einen Notruf an die Bergbahn schicken.</dd></dl>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-einbau">
+    <header>
+      <span class="mono">TEIL H</span>
+      <h2 id="h-einbau">Einbauen und zuschrauben</h2>
+    </header>
+    <div class="text"><p>Jetzt kommt alles ins Gehäuse, von hinten nach vorne. In den Bildern ist orange, was in diesem Schritt dazukommt. Das Gehäuse liegt mit der Rückwand nach unten auf dem Tisch.</p></div>
+    <article class="mini" id="s-h1">
+      <div class="m-kopf"><p class="s-nr">H1</p><h3>Qi-Empfänger auf die Rückwand legen</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_e01_qi.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_e01_qi.png" alt="Qi-Empfänger liegt im Rahmen auf der Rückwand" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Die Seite mit der runden Spule zur Rückwand, also nach unten.</li><li>In den Rahmen am Boden legen, im unteren Teil des Gehäuses.</li><li>Das Kabel zeigt zum oberen Teil, wo das Lade-Modul hinkommt.</li></ol>
+        <p class="fertig">der Empfänger flach im Rahmen liegt und nicht wackelt.</p>
+        
+      </div>
+    </article>
+    <article class="mini" id="s-h2">
+      <div class="m-kopf"><p class="s-nr">H2</p><h3>Kapton-Band, dann der Akku</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_e02_akku.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_e02_akku.png" alt="Akku liegt zwischen den zwei Leisten über dem Qi-Empfänger" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Ein Stück Kapton-Band über den Qi-Empfänger kleben.</li><li>Den Akku darauflegen, zwischen die zwei Leisten.</li><li>Das Akku-Kabel zeigt zum Akku-Messer.</li></ol>
+        <p class="fertig">der Akku flach zwischen den Leisten liegt und sein Kabel zum Akku-Messer zeigt.</p>
+        <dl class="kasten"><dt class="achtung">ACHTUNG</dt><dd>Den Akku nie knicken, drücken oder einklemmen. Er muss locker liegen.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-h3">
+      <div class="m-kopf"><p class="s-nr">H3</p><h3>Lade-Modul in den oberen Teil kleben</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_e04_lade.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_e04_lade.png" alt="Lade-Modul liegt im oberen Teil des Gehäuses" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Ein Stück Schaumklebeband auf die Unterseite des Lade-Moduls.</li><li>Im oberen Teil auf den Boden kleben, an den Steg anlegen.</li></ol>
+        <p class="fertig">das Modul fest klebt und kein Kabel gespannt ist.</p>
+        
+      </div>
+    </article>
+    <article class="mini" id="s-h4">
+      <div class="m-kopf"><p class="s-nr">H4</p><h3>Temperaturfühler an den Akku kleben</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_e03_ntc.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_e03_ntc.png" alt="Kleiner Temperaturfühler an der kurzen Seite des Akkus, mit Kapton-Band darüber" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        <p>Erst jetzt, weil das Lade-Modul schon liegt: Die Litzen sind nur etwa 4 cm lang.</p>
+        <ol class="tun"><li>Den Fühler an seinen zwei Litzen zur kurzen Seite des Akkus legen, die <strong>ohne</strong> Kabel (zur Wand hin).</li><li>Die schwarze Perle liegt flach an der Seite des Akkus an.</li><li>Mit einem Streifen Kapton-Band festkleben.</li></ol>
+        <p class="fertig">der Fühler an der kurzen Seite des Akkus anliegt und die Litzen nicht gespannt sind.</p>
+        <dl class="kasten"><dt class="achtung">ACHTUNG</dt><dd>Nicht oben auf den Akku: Darüber hängen die Lötstellen der Platine, dazwischen ist nur etwa 1 mm Platz. Die Perle ist fast 2 mm dick.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-h5">
+      <div class="m-kopf"><p class="s-nr">H5</p><h3>Module abziehen, Platine auf die Pfosten legen</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_e05_platine.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_e05_platine.png" alt="Platine auf den vier Pfosten (im Bild schon mit den Modulen, wie nach H6)" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        <p>Drei der vier Schraubenlöcher liegen unter einem Modul: oben links unter dem Funkmodul, unten links unter dem Akku-Messer, unten rechts unter dem Bewegungssensor. Mit den Modulen kommt der Schraubenzieher nicht an die Schrauben. Darum kommen die Module kurz heraus.</p>
+        <ol class="tun"><li>Den Akku-Stecker aus dem Akku-Messer ziehen. Der Chip liegt nicht auf einem Qi-Ladegerät. Erst dann ist kein Strom mehr drauf.</li><li>Alle vier Module aus ihren Buchsen ziehen und neben das Gehäuse legen. Die Antennen bleiben an ihren Modulen stecken.</li><li>Die leere Platine auf die vier Pfosten legen.</li><li>Die Kabel laufen nach oben zu Lade-Modul, Knopf und LED.</li><li>Kein Kabel zwischen Pfosten und Platine einklemmen.</li></ol>
+        <p class="fertig">alle vier Löcher der Platine frei und genau über den Pfosten liegen.</p>
+        
+      </div>
+    </article>
+    <article class="mini" id="s-h6">
+      <div class="m-kopf"><p class="s-nr">H6</p><h3>Platine festschrauben, Module wieder einstecken</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_e06_schrauben.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_e06_schrauben.png" alt="Vier Schrauben in den Ecken der Platine" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Vier Schrauben M2 × 8 in die Ecken.</li><li>Erst alle locker eindrehen, dann über Kreuz festziehen.</li><li>Nicht zu fest: Sobald es spürbar schwer geht, aufhören.</li><li>Die vier Module wieder in ihre Buchsen stecken, genau wie in G1. Der Akku-Messer liegt wieder auf dem Polster.</li><li>Den Akku-Stecker wieder in den Akku-Messer stecken.</li></ol>
+        <p class="fertig">die Platine nicht mehr wackelt und alle Module wieder fest in ihren Buchsen sitzen.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>kleiner Kreuzschlitz-Schraubenzieher</dd><dt class="achtung">ACHTUNG</dt><dd>Nur M2 × 8, nie längere Schrauben: Sie könnten den Akku treffen.</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-h7">
+      <div class="m-kopf"><p class="s-nr">H7</p><h3>Motor an die Seitenwand kleben</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_e07_motor.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_e07_motor.png" alt="Runder Motor an der Seitenwand im oberen Teil" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Ein Stück Schaumklebeband auf die flache Seite des Motors.</li><li>Oben an die Seitenwand kleben, wie im Bild.</li><li>Nur wenn das Motor-Datenblatt geklärt ist: jetzt an Kabel 10 und 11 löten (E7). <strong>Vorher den Akku-Stecker ziehen</strong> und den Chip von jedem Qi-Ladegerät fernhalten. Nie mit Strom drauf löten. Danach wieder einstecken.</li></ol>
+        <p class="fertig">der Motor fest klebt.</p>
+        
+      </div>
+    </article>
+    <article class="mini" id="s-h8">
+      <div class="m-kopf"><p class="s-nr">H8</p><h3>LoRa-Antenne an die andere Seitenwand</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_e08_lora.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_e08_lora.png" alt="Flache LoRa-Antenne an der Seitenwand" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Die flache Antenne mit Schaumklebeband innen an die andere Seitenwand kleben.</li><li>Möglichst weit weg vom Akku.</li><li>Das dünne Antennenkabel ohne Knick zum Funkmodul führen.</li></ol>
+        <p class="fertig">die Antenne fest klebt und ihr Kabel locker zum Funkmodul läuft.</p>
+        <dl class="kasten"><dt class="achtung">ACHTUNG</dt><dd>Das Antennenkabel nie scharf knicken.</dd></dl>
+      </div>
+    </article>
+    <div class="text"><p><strong>Jetzt der Deckel.</strong> Der Knopf steckt schon (E5). In den nächsten zwei Bildern schaust du von <strong>innen</strong> auf den Deckel. Darum ist alles seitenverkehrt, wie in einem Spiegel.</p></div>
+    <article class="mini" id="s-h9">
+      <div class="m-kopf"><p class="s-nr">H9</p><h3>LED von innen in den Deckel</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_d03_led.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_d03_led.png" alt="LED steckt von innen im kleinen Loch des Deckels" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Die LED von innen in das kleine Loch stecken.</li><li>Von innen rundherum mit etwas Silikon oder Heißkleber abdichten.</li><li>Trocknen lassen, bevor du weitermachst.</li></ol>
+        <p class="fertig">die LED fest sitzt und rundum dicht ist.</p>
+        
+      </div>
+    </article>
+    <article class="mini" id="s-h10">
+      <div class="m-kopf"><p class="s-nr">H10</p><h3>GPS-Antenne unter den Deckel kleben</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_d04_antenne.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_d04_antenne.png" alt="Quadratische GPS-Antenne innen am Deckel" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Ein dünnes Stück doppelseitiges Klebeband auf die helle Keramik-Seite kleben, ohne Luftblasen.</li><li>Mit der Keramik zum Deckel innen ankleben, an die Stelle im Bild. Die Keramik muss zum Himmel zeigen, wenn man den Chip trägt.</li><li>Ihr Stecker steckt schon am GPS-Modul (E10). Das Kabel locker legen.</li></ol>
+        <p class="fertig">die Antenne fest klebt und ihr Kabel nicht gespannt ist.</p>
+        
+      </div>
+    </article>
+    <article class="mini" id="s-h11">
+      <div class="m-kopf"><p class="s-nr">H11</p><h3>Dichtung einlegen</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_e12_dichtung.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_e12_dichtung.png" alt="Blaue Dichtung liegt in der Rille oben am Unterteil" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Die Dichtung rundum in die Rille oben am Unterteil drücken.</li><li>In den Ecken besonders gut hineindrücken.</li><li>Alle Kabel nach innen legen. Kein Kabel darf auf der Dichtung liegen.</li></ol>
+        <p class="fertig">die Dichtung überall gleich tief in der Rille liegt.</p>
+        
+      </div>
+    </article>
+    <article class="mini" id="s-h12">
+      <div class="m-kopf"><p class="s-nr">H12</p><h3>Deckel aufsetzen und zuschrauben</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_e13_deckel.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_e13_deckel.png" alt="Deckel mit Knopf und LED liegt auf dem Unterteil" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Den Deckel vorsichtig aufsetzen. Kein Kabel einklemmen.</li><li>Vier Schrauben mit Gummischeiben in die Ecken.</li><li>Über Kreuz festziehen, gleichmäßig und nicht zu fest.</li></ol>
+        <p class="fertig">der Deckel überall flach aufliegt, kein Spalt zu sehen ist und keine Schraube mehr locker ist.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>kleiner Kreuzschlitz-Schraubenzieher</dd><dt>MATERIAL</dt><dd>4 Schrauben M2 × 8, 4 Gummischeiben</dd><dt>KLAPPT NICHT?</dt><dd>Der Deckel geht nicht zu: Liegt ein Kabel auf der Dichtung, oder drückt der Knopf auf ein Modul? Die Tiefe des Knopfes ist noch nicht gemessen (Kapitel 15).</dd></dl>
+      </div>
+    </article>
+    <article class="mini" id="s-h13">
+      <div class="m-kopf"><p class="s-nr">H13</p><h3>Hülle darüberziehen</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_e14_huelle.png" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_e14_huelle.png" alt="Fertiger Chip mit oranger Hülle" loading="lazy" width="640" height="700"></a></figure></div>
+      <div class="m-text">
+        
+        <ol class="tun"><li>Die Hülle zuerst über eine Ecke ziehen.</li><li>Dann rundherum dehnen, bis sie über allen Ecken sitzt.</li><li>Prüfen: Die Hülle deckt vorne die Deckel-Schrauben ab.</li></ol>
+        <p class="fertig">die Hülle überall glatt anliegt.</p>
+        
+      </div>
+    </article>
+    <article class="mini ohne-bild" id="s-h14">
+      <div class="m-kopf"><p class="s-nr">H14</p><h3>Nummer auf den Chip schreiben</h3></div>
+      
+      <div class="m-text">
+        
+        <ol class="tun"><li>Mit Lackstift die Nummer des Chips (1 bis 5) in das Feld auf der Rückwand schreiben.</li><li>Die Nummer auch in eure Liste eintragen, damit ihr wisst, welcher Chip welcher ist.</li></ol>
+        <p class="fertig">der Chip eine Nummer hat.</p>
+        
+      </div>
+    </article>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-endtest">
+    <header>
+      <span class="mono">TEIL I</span>
+      <h2 id="h-endtest">Endtest</h2>
+    </header>
+    <article class="mini ohne-bild" id="s-i1">
+      <div class="m-kopf"><p class="s-nr">I1</p><h3>Endtest</h3></div>
+      
+      <div class="m-text">
+        <p>Jeder Chip muss diese Prüfung bestehen, bevor er verliehen wird. Die genaue Liste mit Messwerten kommt in Kapitel 19.</p>
+        <ol class="tun"><li>In die Ladebox legen: Die LED blinkt langsam grün (lädt) oder leuchtet grün (voll).</li><li>Aus der Ladebox nehmen: Die LED blinkt alle 4 Sekunden zweimal grün (sucht GPS).</li><li>Kurz drücken (nicht in der Ladebox): 3 Sekunden grün, und es brummt kurz. Damit weißt du, dass der Motor geht.</li><li>Draußen findet das GPS eine Position: Die LED blinkt nur noch einmal grün.</li><li>Test-Notruf: nur, wenn euer eigener Empfänger schon läuft (Kapitel 20). Gibt es ihn noch nicht, diesen Punkt am Testtag nachholen (Kapitel 19).</li><li>Gehäuse ist zu, die Hülle sitzt.</li></ol>
+        <p class="fertig">alle Punkte stimmen. Der Notruf-Test darf bis zum Testtag warten. Dann ist der Chip fertig.</p>
+        
+      </div>
+    </article>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-zeit">
+    <header>
+      <span class="mono">PLANEN</span>
+      <h2 id="h-zeit">Wie lange das dauert</h2>
+    </header>
+    <div class="text">
+      <p>Grob geschätzt für einen Chip: Gehäuse drucken etwa 10 bis 12 Stunden (läuft nebenbei), Lade-Modul und Stifte etwa 1 Stunde, Platine etwa 2 bis 3 Stunden, Kabel und Einbau etwa 1 bis 2 Stunden. Ab dem zweiten Chip geht es deutlich schneller. <span class="stempel s-geschaetzt">Geschätzt</span></p>
+      <p>Tipp: Nicht alle 5 auf einmal bauen. Zuerst einen ganz fertig bauen und testen. Fehler im Plan findet man so nur einmal statt fünfmal.</p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-woerter">
+    <header>
+      <span class="mono">NACHSCHLAGEN</span>
+      <h2 id="h-woerter">Wörter in diesem Kapitel</h2>
+    </header>
+    <div class="text"><p>Alle Fachwörter dieses Kapitels. Im Text kannst du auf ein orange gepunktetes Wort tippen, dann erscheint die Erklärung direkt dort.</p></div>
+    <dl class="woerter"><div><dt>abisolieren</dt><dd>Die Kunststoff-Hülle am Ende eines Kabels entfernen, damit das Metall frei liegt.</dd></div><div><dt>Durchgang</dt><dd>Eine Einstellung am Multimeter: Es piept, wenn zwei Punkte elektrisch verbunden sind.</dd></div><div><dt>IPEX</dt><dd>Ein sehr kleiner Antennenstecker, den man nur aufdrückt.</dd></div><div><dt>Kapton-Band</dt><dd>Hitzefestes, dünnes Klebeband, das keinen Strom leitet.</dd></div><div><dt>Lötbrücken</dt><dd>Je zwei kleine Lötflächen nebeneinander auf einer Platine. Mit Zinn verbunden oder durchtrennt stellt man damit etwas ein.</dd></div><div><dt>Polung</dt><dd>Welche Seite Plus und welche Minus ist.</dd></div><div><dt>Schaumklebeband</dt><dd>Doppelseitiges Klebeband mit Schaum in der Mitte. Es hält Teile fest und dämpft.</dd></div><div><dt>Steckbrett</dt><dd>Ein Brett mit vielen Löchern, in die man Teile ohne Löten steckt. Hier dient es nur als Halter.</dd></div><div><dt>verzinnen</dt><dd>Die blanken Drähte mit ein wenig Lötzinn überziehen. Dann lassen sie sich leichter anlöten.</dd></div></dl>
+  </section>
+
+  <section class="abschnitt" id="ergebnis" aria-labelledby="h-ergebnis">
+    <header>
+      <span class="mono">KURZFASSUNG</span>
+      <h2 id="h-ergebnis">Das Ergebnis</h2>
+    </header>
+    <div class="ergebnis">
+      <ul><li>Neun Teile von A bis I, zusammen 50 kleine Schritte. Jeder hat eine Erklärung und ein „Fertig, wenn“, fast jeder ein Bild.</li><li>Lade-Modul: Bahn bei 1.0A trennen, 0.5A mit Zinn schließen, THM trennen, Fühler an THERM und GND.</li><li>Alle 11 Kabel nach dem Kabelplan. Den Knopf zuerst in den Deckel, dann anlöten. Den Akku vorher auf Polung messen.</li><li>Erst testen bei offenem Gehäuse, dann von hinten nach vorne einbauen.</li></ul>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-offen">
+    <header>
+      <span class="mono">NOCH NICHT GEKLÄRT</span>
+      <h2 id="h-offen">Was noch offen ist</h2>
+    </header>
+    <ul class="offen-liste"><li><strong>Motor.</strong> Erst anschließen, wenn sein Datenblatt geklärt ist (bekommt bis 4,2 V, gebaut für etwa 3 V).</li><li><strong>LED-Beine.</strong> Welches Bein was ist, steht erst im Datenblatt der gekauften LED.</li><li><strong>Knopf.</strong> Ob er Lötfahnen oder Schraub-Anschlüsse hat und wie tief er ist, sieht man erst am gekauften Teil.</li><li><strong>Akku-Kabel.</strong> Das kurze JST-PH-Kabel zwischen Akku-Messer und Lade-Modul beim Kauf mit beiden Buchsen vergleichen.</li><li><strong>Kapitel 11, 14 und 19.</strong> Notruf abbrechen, Firmware aufspielen und Endtest werden dort genau beschrieben.</li><li><strong>Fotos.</strong> Im Jänner kommen eure eigenen Fotos von jedem Schritt dazu.</li></ul>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-quellen">
+    <header>
+      <span class="mono">NACHWEISE</span>
+      <h2 id="h-quellen">Quellen</h2>
+    </header>
+    <ol class="quellen"><li><a href="https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout/pinouts">Adafruit Anleitung BQ24074</a>: Lötbrücken 0.5/1.0/1.5A, THERM-Brücke und Temperaturfühler</li><li><a href="https://github.com/adafruit/Adafruit-BQ24074-Charger-PCB">Adafruit Platinendatei BQ24074</a>: Lage und Aufschrift der Lötbrücken (THM, 0.5A, 1.0A, 1.5A) für die Zeichnungen</li><li><a href="https://learn.adafruit.com/adafruit-max17048-lipoly-liion-fuel-gauge-and-battery-monitor/pinouts">Adafruit Anleitung MAX17048</a>: zwei gleichwertige Akku-Buchsen</li><li>Kapitel 7 (Schaltplan), Kapitel 8 (Platine, Kabel-Nummern), Kapitel 15 (Gehäuse), Kapitel 16 (Werkzeug)</li></ol>
+  </section>
+
+  <nav class="blaettern" aria-label="Blättern">
+    <a href="kapitel-16.html"><span class="mono">ZURÜCK</span><strong>16 Werkzeug und sicheres Löten</strong></a>
+    <div class="weiter"><span class="mono">WEITER · KOMMT NOCH</span><strong>18 Bauanleitung Ladebox</strong></div>
+  </nav>
+
+  <footer class="fuss">
+    <span>SkiTag · Werkstattbuch · Blatt 17</span>
+    <span>2026</span>
+  </footer>
+</div>

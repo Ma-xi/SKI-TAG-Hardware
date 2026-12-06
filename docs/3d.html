@@ -99,7 +99,7 @@
     <div class="schriftfeld" aria-label="Angaben zu diesem Blatt">
       <div>Blatt</div><div>3D · Gehäuse</div>
       <div>Verfasser</div><div>Maximilian Joszt</div>
-      <div>Stand</div><div>09.11.2026</div>
+      <div>Stand</div><div>04.12.2026</div>
     </div>
   </header>
 
@@ -217,16 +217,16 @@ const M = {
 };
 
 // ---------- Modelle (Koordinaten wie in OpenSCAD: z = Dicke, x = Höhe hochkant, y = Breite) ----------
-const P = { wand: 2, hoehe: 27.2, gesamt: 30.8 };
+const P = { wand: 2, hoehe: 31.2, gesamt: 34.8 };
 const MODELLE = {
   proto: {
     titel: "Prototyp",
-    mass: "100 × 76 × 32 mm",
-    groesse: [100, 76, 32.3],
-    mitte: [47, 35, 16],
+    mass: "100 × 76 × 36 mm",
+    groesse: [100, 76, 36.3],
+    mitte: [47, 35, 18],
     info: `<h2>Prototyp für den Test</h2>
-      <p>So bauen wir die 5 Chips für den Test. Fertige Module auf einer Lochraster-Platine, gedrucktes Gehäuse.</p>
-      <div class="zahlen"><span>Außen</span><span>ca. 100 × 76 × 32 mm mit Hülle</span><span>Innen</span><span>90 × 66 × 26 mm</span><span>Rückwand</span><span>1,2 mm (dort lädt er)</span><span>Schrauben</span><span>4 × M2, unter den Stoßecken</span><span>Knopf</span><span>25 mm, wasserdicht (IP67)</span></div>
+      <p>So bauen wir die 5 Chips für den Test. Fertige Module stecken in Buchsen auf einer Streifenraster-Platine, das Gehäuse ist gedruckt.</p>
+      <div class="zahlen"><span>Außen</span><span>ca. 100 × 76 × 36 mm mit Hülle</span><span>Innen</span><span>90 × 66 × 30 mm</span><span>Rückwand</span><span>1,2 mm (dort lädt er)</span><span>Schrauben</span><span>4 × M2, unter den Stoßecken</span><span>Knopf</span><span>25 mm, wasserdicht (IP67)</span></div>
       <p>Gleiches Design wie der fertige Chip: Stoßecken, schmales Band in der Mitte, schwarze Griffstücke an den Seiten.</p>
       <p><span class="stempel">Entschieden</span> Form und Farbe, Maxus am 09.11.2026</p>`,
     teile: [
@@ -235,9 +235,9 @@ const MODELLE = {
       ["#1f1f1f", "Griffstücke", "am Unterteil, mit schrägen Rippen"],
       ["#c8461a", "Dichtung", "TPU, zwischen Unterteil und Deckel"],
       ["#3b6fd4", "Funkmodul", "RAK3272S"],
-      ["#111111", "GPS", "L76K, Antenne unter dem Deckel (beige)"],
+      ["#111111", "GPS", "L76K, Antenne unter dem Deckel über GPS und Bewegungssensor (beige)"],
       ["#8a8a8a", "Sensoren", "Bewegung und Akku-Messer"],
-      ["#2f7d4f", "Lochraster-Platine", "48 × 64 mm"],
+      ["#2f7d4f", "Streifenraster-Platine", "48 × 64 mm, Module in Buchsen (Kapitel 8)"],
       ["#c7c9cc", "Akku", "1000 mAh, liegt auf dem Qi-Empfänger"],
       ["#d98b2b", "Qi-Empfänger", "an der Rückwand"],
       ["#7a3d8f", "Lade-Modul", "BQ24074, unter dem Knopf"],
@@ -257,16 +257,17 @@ const MODELLE = {
       box(26 - 16, 33 - 24, 1.2, 32, 48, 2, 0xd98b2b, 0.5, 0, "Qi-Empfänger (Adafruit 1901)");
       box(26 - 17, 33 - 25, 3.2, 34, 50, 5.5, 0xc7c9cc, 0.35, 0.5, "Akku 1000 mAh");
       box(2, 1, 11.2, 48, 64, 1.6, 0x2f7d4f, 0.6, 0, "Lochraster-Platine");
-      box(4, 4, 15.2, 25.4, 32.3, 1.6, 0x3b6fd4, 0.5, 0, "Funkmodul RAK3272S");
-      box(31, 4, 15.2, 18, 21, 3, 0x111111, 0.4, 0, "GPS-Modul L76K");
-      box(4, 41, 15.2, 17.8, 21, 1.6, 0x8a8a8a, 0.5, 0, "Bewegungssensor LIS3DH");
-      box(25, 41, 15.2, 23, 18, 1.6, 0x8a8a8a, 0.5, 0, "Akku-Messer MAX17048");
+      // Lage wie in Kapitel 8 (Module stecken in Buchsen, Unterseite der Module bei z 18,3)
+      box(2, 4.7, 18.3, 25.4, 32.3, 1.6, 0x3b6fd4, 0.5, 0, "Funkmodul RAK3272S");
+      box(9.5, 42.6, 18.3, 18, 21, 3, 0x111111, 0.4, 0, "GPS-Modul L76K");
+      box(31.2, 39.1, 18.3, 17.8, 25.4, 1.6, 0x8a8a8a, 0.5, 0, "Bewegungssensor LIS3DH");
+      box(28.7, 3.5, 18.3, 20.3, 25.4, 1.6, 0x8a8a8a, 0.5, 0, "Akku-Messer MAX17048");
       box(55, 15, 1.2, 24, 36, 7, 0x7a3d8f, 0.6, 0, "Lade-Modul BQ24074");
-      box(27, 40, 21.2, 22, 22, 5, 0xcdb48a, 0.7, 0, "GPS-Antenne");
+      box(16, 39, 23.8, 25, 25, 8, 0xcdb48a, 0.7, 0, "GPS-Antenne");
       g.push(["zyl", [w + 82, w + 0.2 + 1.35, 13.2], 5, 2.7, 0x9a9a9a, "Vibrationsmotor"]);
       return g;
     },
-    knopf: { pos: [P.wand + 65, P.wand + 33], z: P.gesamt - 1, d: 25, h: 3.2, koerper: { z: 10.2, h: 20, d: 28 } },
+    knopf: { pos: [P.wand + 65, P.wand + 33], z: P.gesamt - 1, d: 25, h: 3.2, koerper: { z: 14.2, h: 20, d: 28 } },
     led: { pos: [P.wand + 86, P.wand + 33], z: P.hoehe - 6, d: 5, h: P.gesamt - (P.hoehe - 6) + 0.3 },
     blick: { vorne: [0, 0.04, 1], schraeg: [0.85, 0.45, 1], seite: [1, 0.12, 0.04], hinten: [0, 0.04, -1] },
   },

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kapitel 16 · Werkzeug und sicheres Löten · SkiTag Werkstattbuch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="werkbank.css">
+<script src="thema.js"></script>
+<script src="sprung.js" defer></script>
+<script src="begriffe.js" defer></script>
+
+<style>
+  .karten-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; }
+  .teil-karte h3 { font-size: 18px; margin: 0 0 6px; }
+  .teil-karte p { margin: 0 0 6px; }
+  .teil-karte img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--linie); margin-bottom: 10px; }
+  .teil-karte .mono { font-size: 12px; color: var(--tinte-3); }
+  .bauschritt { background: var(--karte); border: 1.5px solid var(--tinte); border-left: 6px solid var(--signal); padding: 14px 18px; display: grid; gap: 10px; max-width: 52em; margin-bottom: 16px; }
+  .bauschritt h3 { font-size: 21px; margin: 0; }
+  .bauschritt .s-nr { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--signal-tinte); margin: 0; }
+  .bauschritt ol, .bauschritt ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; }
+  .kasten { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; border-top: 1px dashed var(--linie); padding-top: 10px; }
+  .kasten dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--tinte-3); padding-top: 3px; }
+  .kasten dd { margin: 0; }
+  .kasten dt.achtung { color: var(--signal-tinte); }
+  .bild-breit { display: block; width: 100%; max-width: 760px; height: auto; background: #fff; border: 1px solid var(--linie); }
+  .abhaken td:last-child, .abhaken th:last-child { width: 3em; text-align: center; }
+  .abhaken input { width: 20px; height: 20px; accent-color: var(--signal); }
+  .download a { font-weight: 600; }
+  @media (max-width: 560px) { .kasten { grid-template-columns: minmax(0, 1fr); gap: 2px; } .kasten dd { margin-bottom: 6px; } }
+</style>
+
+<div class="blatt">
+
+  <div class="kopf">
+    <div class="leiste">
+      <a class="marke mono" href="index.html">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="var(--signal)"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#fff" stroke-width="2"/></svg>
+        SkiTag · Hardware-Buch
+      </a>
+      <button class="thema mono" type="button" hidden></button>
+    </div>
+    <div class="schriftfeld" aria-label="Angaben zu diesem Blatt">
+      <div>Blatt</div><div>16 · Werkzeug und sicheres Löten</div>
+      <div>Bereich</div><div>Bauen</div>
+      <div>Verfasser</div><div>Maximilian Joszt</div>
+      <div>Stand</div><div>04.12.2026</div>
+    </div>
+  </div>
+
+  <div class="kap-titel">
+    <div>
+      <p class="kap-nr">KAP. 16 · BAUEN</p>
+      <h1>Werkzeug und sicheres Löten</h1>
+      <p class="einstieg">Bevor gelötet wird: welches Werkzeug man braucht, wie man sicher arbeitet und wie eine gute Lötstelle aussieht. Wer schon einmal gelötet hat, kann das hier als Erinnerung lesen und vorher an einem Reststück üben.</p>
+      <p class="lesezeit mono">Eilig? Die Kurzfassung steht unten unter <a href="#ergebnis">„Das Ergebnis“</a>.</p>
+    </div>
+    <figure class="zeichnung">
+      <svg viewBox="0 0 460 400" role="img" aria-labelledby="zt zd">
+        <title id="zt">Explosionszeichnung des Chips</title>
+        <desc id="zd">Die Schichten des Chips. Orange ist die Platine, an der am meisten gelötet wird.</desc>
+        <line class="z-hilfe" x1="150" y1="18" x2="150" y2="372"/>
+        <g class="z-blass">
+          <rect class="z-modul" x="122" y="26" width="56" height="10" rx="5"/>
+          <rect class="z-flaeche" x="136" y="14" width="28" height="16" rx="4"/>
+          <path class="z-linie" d="M178 22 H 300"/>
+          <text class="z-nr" x="306" y="18">KAP. 11</text>
+          <text class="z-text" x="306" y="31">Knopf und Kragen</text>
+        </g>
+        <g class="z-blass">
+          <path class="z-flaeche" d="M48 66 H252 a10 10 0 0 1 10 10 V82 H38 V76 a10 10 0 0 1 10 -10 Z"/>
+          <rect class="z-flaeche" x="134" y="58" width="16" height="10" rx="2"/>
+          <circle cx="210" cy="74" r="4" fill="var(--tinte-3)"/>
+          <path class="z-linie" d="M262 74 H 300"/>
+          <text class="z-nr" x="306" y="70">KAP. 12, 15</text>
+          <text class="z-text" x="306" y="83">Deckel mit LED</text>
+        </g>
+        <g>
+          <rect class="z-signal" x="56" y="118" width="188" height="8" rx="1"/>
+          <rect class="z-weich" x="66" y="104" width="54" height="14"/>
+          <rect class="z-weich" x="130" y="98" width="46" height="20"/>
+          <rect class="z-weich" x="186" y="108" width="22" height="10"/>
+          <rect class="z-weich" x="214" y="108" width="22" height="10"/>
+          <path class="z-linie" d="M244 116 H 300"/>
+          <text class="z-nr aktiv" x="306" y="112">KAP. 4–8</text>
+          <text class="z-text" x="306" y="125">Platine mit Modulen</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="70" y="160" width="40" height="12"/>
+          <rect class="z-flaeche" x="196" y="158" width="38" height="14" rx="7"/>
+          <path class="z-linie" d="M234 165 H 300"/>
+          <text class="z-nr" x="306" y="161">KAP. 10, 12</text>
+          <text class="z-text" x="306" y="174">Lade-Modul, Motor</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="62" y="204" width="176" height="18" rx="3"/>
+          <path class="z-linie" d="M238 213 H 300"/>
+          <text class="z-nr" x="306" y="209">KAP. 9</text>
+          <text class="z-text" x="306" y="222">Akku</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="78" y="254" width="144" height="10" rx="2"/>
+          <ellipse cx="150" cy="259" rx="44" ry="3" fill="none" stroke="var(--tinte-3)" stroke-width="1.2"/>
+          <path class="z-linie" d="M222 259 H 300"/>
+          <text class="z-nr" x="306" y="255">KAP. 10</text>
+          <text class="z-text" x="306" y="268">Qi-Empfänger</text>
+        </g>
+        <g class="z-blass">
+          <path class="z-flaeche" d="M38 296 H262 V330 a12 12 0 0 1 -12 12 H50 a12 12 0 0 1 -12 -12 Z"/>
+          <path class="z-linie" d="M262 318 H 300"/>
+          <text class="z-nr" x="306" y="314">KAP. 15</text>
+          <text class="z-text" x="306" y="327">Unterteil und Hülle</text>
+        </g>
+        <path class="z-hilfe" d="M38 372 H262"/>
+        <path class="z-linie" d="M38 366 V378 M262 366 V378"/>
+        <text class="z-klein" x="118" y="392">100 mm mit Hülle</text>
+      </svg>
+      <figcaption><span>Orange: hier wird gelötet</span><span>nicht maßstäblich</span></figcaption>
+    </figure>
+
+  </div>
+
+  <section class="abschnitt" aria-labelledby="h-werkzeug">
+    <header>
+      <span class="mono">DAS BRAUCHST DU</span>
+      <h2 id="h-werkzeug">Werkzeug</h2>
+    </header>
+    <div class="text"><p>Das meiste gibt es in der Schulwerkstatt. Fehlt etwas, kostet es zusammen etwa 60 bis 100 € (Kapitel 22). <span class="stempel s-geschaetzt">Geschätzt</span></p></div>
+    <table class="tabelle">
+      <thead><tr><th>Werkzeug</th><th>Wofür</th><th>Tipp</th></tr></thead>
+      <tbody><tr><th>Lötstation mit Temperaturregler</th><td data-label="WOFÜR">zum Löten</td><td data-label="TIPP">Etwa 330–350 °C für bleifreies Zinn. Eine dünne Spitze (Bleistift- oder kleine Meißelform).</td></tr><tr><th>Lötzinn, 0,5–0,8 mm</th><td data-label="WOFÜR">verbindet die Teile</td><td data-label="TIPP">Mit <span class="wort" data-wort="Flussmittel" data-erklaerung="Ein Mittel, das Schmutz auf dem Metall löst, damit das Zinn gut fließt. Es steckt meist schon im Lötzinn.">Flussmittel</span> im Inneren. Bleifrei ist gesünder, verbleites fließt leichter. In der Schule meist bleifrei.</td></tr><tr><th>Flussmittel-Stift</th><td data-label="WOFÜR">hilft dem Zinn zu fließen</td><td data-label="TIPP">Bei zähen Lötstellen und beim Entlöten.</td></tr><tr><th>Entlötlitze</th><td data-label="WOFÜR">Zinn wieder wegsaugen</td><td data-label="TIPP">Ein Kupfergeflecht, das flüssiges Zinn aufsaugt. Gegen Zinnbrücken.</td></tr><tr><th>Seitenschneider</th><td data-label="WOFÜR">Beine und Drähte abknipsen</td><td data-label="TIPP">Klein und scharf.</td></tr><tr><th>Abisolierzange</th><td data-label="WOFÜR">Isolierung vom Draht ziehen</td><td data-label="TIPP">Für Drähte 0,14 bis 0,5 mm².</td></tr><tr><th>Pinzette und „dritte Hand“</th><td data-label="WOFÜR">Teile halten</td><td data-label="TIPP">Eine dritte Hand ist ein Halter mit Krokodilklemmen.</td></tr><tr><th>Multimeter mit Durchgangsprüfer</th><td data-label="WOFÜR">messen und prüfen</td><td data-label="TIPP">Piept, wenn zwei Stellen verbunden sind. Misst Spannung und Widerstand.</td></tr><tr><th>Streifenraster-Unterbrecher</th><td data-label="WOFÜR">Schnitte machen</td><td data-label="TIPP">Siehe Kapitel 8, Schritt 3.</td></tr><tr><th>Feinsäge oder Cutter mit Lineal</th><td data-label="WOFÜR">Platine zuschneiden</td><td data-label="TIPP">Streifenraster entlang einer Lochreihe ritzen und brechen geht auch.</td></tr><tr><th>Bohrer 2,2 mm mit Handgriff</th><td data-label="WOFÜR">Schraubenlöcher in die Platine</td><td data-label="TIPP">Für die vier Löcher in den Ecken (Kapitel 17, D2). Mit der Hand drehen, ohne Bohrmaschine.</td></tr><tr><th>Folienstift</th><td data-label="WOFÜR">Löcher markieren</td><td data-label="TIPP">Wasserfester, dünner Stift. Markiert Schnitte und Schraubenlöcher auf der Platine.</td></tr><tr><th>Lupe</th><td data-label="WOFÜR">genau hinschauen</td><td data-label="TIPP">Für die feinen Lötbrücken am Lade-Modul und zum Suchen von Zinnbrücken.</td></tr><tr><th>Steckbrett</th><td data-label="WOFÜR">Stifte gerade anlöten</td><td data-label="TIPP">Hält Buchse, Stifte und Modul beim Löten gerade (Kapitel 17, C1).</td></tr><tr><th>Heißluftfön</th><td data-label="WOFÜR"><span class="wort" data-wort="Schrumpfschlauch" data-erklaerung="Ein Schlauch, der sich bei Wärme zusammenzieht und so eine Lötstelle isoliert.">Schrumpfschlauch</span> schrumpfen</td><td data-label="TIPP">Ein normaler Haartrockner wird nicht heiß genug.</td></tr><tr><th>Kleiner Kreuzschlitz-Schraubenzieher</th><td data-label="WOFÜR">Platine und Deckel festschrauben</td><td data-label="TIPP">Für die Schrauben M2 × 8.</td></tr><tr><th>Schutzbrille</th><td data-label="WOFÜR">Augen schützen</td><td data-label="TIPP">Abgeknipste Drahtenden fliegen weit, Zinn kann spritzen.</td></tr><tr><th>Absaugung oder offenes Fenster</th><td data-label="WOFÜR">Dämpfe weg</td><td data-label="TIPP">Der Rauch kommt vom Flussmittel, nicht vom Zinn. Trotzdem nicht einatmen.</td></tr><tr><th>Hitzefeste Unterlage</th><td data-label="WOFÜR">Tisch schützen</td><td data-label="TIPP">Zum Beispiel eine Silikon-Lötmatte. Sie leitet keinen Strom, darum kann die Platine auch beim Testen darauf liegen.</td></tr><tr><th>Schrumpfschlauch, Kapton-Band</th><td data-label="WOFÜR">isolieren</td><td data-label="TIPP">Schrumpfschlauch über Lötstellen an Kabeln, Kapton-Band ist hitzefestes Klebeband.</td></tr></tbody>
+    </table>
+    <div class="text"><p><strong>Draht:</strong> Für die Drahtbrücken auf der Platine eignet sich isolierter Schaltdraht mit festem Kern (etwa 0,5 mm). Er bleibt gerade liegen. Für die Kabel zu Knopf, LED, Motor und Lade-Modul nimmt man biegsame <span class="wort" data-wort="Litze" data-erklaerung="Biegsamer Draht aus vielen dünnen Kupferfäden.">Litze</span> (0,14 mm²), am besten in verschiedenen Farben: Rot für Plus, Schwarz für GND.</p></div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-sicher">
+    <header>
+      <span class="mono">ZUERST</span>
+      <h2 id="h-sicher">Sicher arbeiten</h2>
+    </header>
+    <div class="text">
+      <ul>
+        <li><strong>Die Spitze ist etwa 350 °C heiß.</strong> Den Lötkolben immer in den Ständer legen, nie auf den Tisch. Nie an die Spitze oder das heiße Bein eines Teils fassen.</li>
+        <li><strong>Schutzbrille tragen</strong>, besonders beim Abknipsen.</li>
+        <li><strong>Lüften.</strong> Den Rauch nicht einatmen. Nach dem Löten Hände waschen, vor allem bei verbleitem Zinn.</li>
+        <li><strong>Nie mit Strom löten.</strong> Akku und Ladegerät sind ab, solange gelötet wird.</li>
+        <li><strong>Der Akku ist gefährlich, wenn man ihn falsch behandelt.</strong> Einen LiPo-Akku nie kurzschließen, nicht stechen, nicht knicken, nicht in die Nähe des Lötkolbens legen. Wird er heiß oder bläht er sich auf: nicht mehr benutzen, nach draußen auf eine feuerfeste Fläche legen. <span class="stempel s-fest">Fest</span></li>
+        <li>Wer zum ersten Mal lötet, macht das mit einer erfahrenen Person daneben, zum Beispiel in der Werkstatt der Schule.</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-loeten">
+    <header>
+      <span class="mono">SO GEHT ES</span>
+      <h2 id="h-loeten">Eine gute Lötstelle in fünf Schritten</h2>
+    </header>
+    <div class="text">
+      <p>Beim Löten soll das Zinn das Bein und den Kupferstreifen fest verbinden. Der Trick: Nicht das Zinn auf das Bein tropfen, sondern Bein und Kupfer heiß machen, dann fließt das Zinn von selbst hin. Wie Butter auf einer warmen Pfanne. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <ol class="rechnung">
+      <li><strong>Spitze verzinnen:</strong> Ein bisschen Zinn an die saubere Spitze, sie soll glänzen.</li>
+      <li><strong>Erwärmen:</strong> Die Spitze so anlegen, dass sie das Bein <em>und</em> den Kupferstreifen gleichzeitig berührt. Etwa 1 Sekunde warten.</li>
+      <li><strong>Zinn zugeben:</strong> Das Zinn an die Stelle halten, nicht an die Spitze. Es schmilzt und läuft rund um das Bein. Etwa 1 Sekunde.</li>
+      <li><strong>Erst Zinn weg, dann Kolben weg.</strong></li>
+      <li><strong>Nicht wackeln</strong>, bis es fest ist (2 Sekunden). Dann das Bein knapp über der Lötstelle abknipsen.</li>
+    </ol>
+    <figure class="bild"><svg viewBox="0 0 560 190" role="img" aria-labelledby="lt ld"><title id="lt">Gute und schlechte Lötstellen</title><desc id="ld">Links eine gute Lötstelle wie ein kleiner glänzender Vulkan. In der Mitte eine kalte Lötstelle wie eine matte Kugel. Rechts eine Zinnbrücke zwischen zwei Kupferstreifen.</desc><rect class="z-flaeche" x="30" y="120" width="130" height="14"/><line x1="95" y1="40" x2="95" y2="140" style="stroke:var(--tinte);stroke-width:3"/><path d="M67 120 Q89 112 92 84 L98 84 Q101 112 123 120 Z" style="fill:var(--tinte-3)"/><path d="M81 112 q8 -10 10 -22" style="fill:none;stroke:#fff;stroke-width:2;opacity:.7"/><text class="z-text" x="95" y="166" text-anchor="middle" style="fill:var(--tinte)">gut: kleiner Vulkan, glänzt</text><rect class="z-flaeche" x="215" y="120" width="130" height="14"/><line x1="280" y1="40" x2="280" y2="140" style="stroke:var(--tinte);stroke-width:3"/><circle cx="280" cy="102" r="20" style="fill:var(--linie);stroke:var(--signal);stroke-width:2"/><text class="z-text" x="280" y="166" text-anchor="middle" style="fill:var(--signal-tinte)">schlecht: Kugel, matt</text><rect class="z-flaeche" x="400" y="120" width="130" height="14"/><rect x="400" y="120" width="56" height="14" style="fill:var(--linie)"/><rect x="474" y="120" width="56" height="14" style="fill:var(--linie)"/><line x1="428" y1="40" x2="428" y2="140" style="stroke:var(--tinte);stroke-width:3"/><path d="M410 120 Q428 92 446 120 Z" style="fill:var(--tinte-3)"/><line x1="502" y1="40" x2="502" y2="140" style="stroke:var(--tinte);stroke-width:3"/><path d="M484 120 Q502 92 520 120 Z" style="fill:var(--tinte-3)"/><path d="M428 112 Q465 98 502 112 L502 120 L428 120 Z" style="fill:var(--signal)"/><text class="z-text" x="465" y="166" text-anchor="middle" style="fill:var(--signal-tinte)">schlecht: Brücke</text><text class="z-klein" x="30" y="186">Kupferstreifen grau, Bein schwarz, Zinn dunkel</text></svg><figcaption>So sollte es aussehen: glänzend und wie ein kleiner Vulkan um das Bein.</figcaption></figure>
+    <details class="genauer">
+      <summary>Die drei häufigsten Fehler</summary>
+      <ul>
+        <li><strong><span class="wort" data-wort="Kalte Lötstelle" data-erklaerung="Eine Lötstelle, die nicht heiß genug war. Sie sieht matt aus und hält schlecht.">Kalte Lötstelle</span>:</strong> Das Zinn sieht aus wie eine matte Kugel und hält nicht richtig. Grund: Bein oder Kupfer waren nicht heiß genug. Lösung: noch einmal heiß machen, etwas Flussmittel dazu.</li>
+        <li><strong><span class="wort" data-wort="Zinnbrücke" data-erklaerung="Zu viel Zinn, das zwei Stellen verbindet, die getrennt sein sollen.">Zinnbrücke</span>:</strong> Zu viel Zinn verbindet zwei Kupferstreifen nebeneinander. Bei Streifenraster ist das der häufigste Fehler. Lösung: <span class="wort" data-wort="Entlötlitze" data-erklaerung="Ein Kupfergeflecht, das flüssiges Zinn aufsaugt.">Entlötlitze</span> drauflegen, Lötkolben drauf, das Zinn wird aufgesaugt.</li>
+        <li><strong>Zu lange geheizt:</strong> Mehr als etwa 5 Sekunden, und der Kupferstreifen kann sich lösen oder ein Teil wird kaputt. Lieber kurz absetzen und noch einmal ansetzen.</li>
+      </ul>
+    </details>
+    <div class="text"><p><strong>Üben:</strong> Vor der ersten echten Platine an einem Reststück Streifenraster fünf bis zehn Widerstände einlöten und wieder auslöten.</p></div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-messen">
+    <header>
+      <span class="mono">PRÜFEN</span>
+      <h2 id="h-messen">Mit dem Multimeter messen</h2>
+    </header>
+    <div class="text"><p>Das Multimeter hat einen Drehschalter. Für den Chip brauchst du drei Stellungen:</p></div>
+    <table class="tabelle">
+      <thead><tr><th>Stellung</th><th>Was es zeigt</th><th>Wofür beim Chip</th></tr></thead>
+      <tbody>
+        <tr><th>Durchgang (Symbol wie ein Lautsprecher)</th><td data-label="ZEIGT">Piept, wenn zwei Stellen verbunden sind</td><td data-label="WOFÜR">Schnitte prüfen, Kurzschluss suchen (Kapitel 8, Schritt 9)</td></tr>
+        <tr><th>Gleichspannung (V mit geradem Strich)</th><td data-label="ZEIGT">Spannung in Volt</td><td data-label="WOFÜR">Akku-Polung prüfen, 3,3 V an der Leiste messen</td></tr>
+        <tr><th>Widerstand (Ω)</th><td data-label="ZEIGT">Widerstand in Ohm</td><td data-label="WOFÜR">Prüfen, ob der richtige Widerstand eingelötet ist</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p><strong>Akku-Polung prüfen</strong> (sehr wichtig, Kapitel 7): Multimeter auf Gleichspannung. Rote Messspitze in die Seite des Steckers mit dem roten Kabel, schwarze in die andere. Zeigt es etwa +3,7 V, stimmt die Polung. Zeigt es −3,7 V (mit Minus davor), ist der Stecker verkehrt belegt: Akku nicht einstecken. <span class="stempel s-fest">Fest</span></p>
+      <p>Eine eigene Anleitung für die Schnitte steht in <a href="kapitel-08.html">Kapitel 8</a>, Schritt 3.</p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-woerter">
+    <header>
+      <span class="mono">NACHSCHLAGEN</span>
+      <h2 id="h-woerter">Wörter in diesem Kapitel</h2>
+    </header>
+    <div class="text"><p>Alle Fachwörter dieses Kapitels. Im Text kannst du auf ein orange gepunktetes Wort tippen, dann erscheint die Erklärung direkt dort.</p></div>
+    <dl class="woerter"><div><dt>Entlötlitze</dt><dd>Ein Kupfergeflecht, das flüssiges Zinn aufsaugt.</dd></div><div><dt>Flussmittel</dt><dd>Ein Mittel, das Schmutz auf dem Metall löst, damit das Zinn gut fließt. Es steckt meist schon im Lötzinn.</dd></div><div><dt>Kalte Lötstelle</dt><dd>Eine Lötstelle, die nicht heiß genug war. Sie sieht matt aus und hält schlecht.</dd></div><div><dt>Litze</dt><dd>Biegsamer Draht aus vielen dünnen Kupferfäden.</dd></div><div><dt>Schrumpfschlauch</dt><dd>Ein Schlauch, der sich bei Wärme zusammenzieht und so eine Lötstelle isoliert.</dd></div><div><dt>Zinnbrücke</dt><dd>Zu viel Zinn, das zwei Stellen verbindet, die getrennt sein sollen.</dd></div></dl>
+  </section>
+
+  <section class="abschnitt" id="ergebnis" aria-labelledby="h-ergebnis">
+    <header>
+      <span class="mono">KURZFASSUNG</span>
+      <h2 id="h-ergebnis">Das Ergebnis</h2>
+    </header>
+    <div class="ergebnis">
+      <ul><li>Werkzeug: temperaturgeregelte Lötstation, Lötzinn mit Flussmittel, Multimeter, Streifenraster-Unterbrecher und Schutzbrille.</li><li>Sicher: Lötkolben in den Ständer, lüften, nie mit Strom löten, vorsichtig mit dem Akku.</li><li>Gute Lötstelle: Bein und Kupfer heiß machen, Zinn an die Stelle, dann sieht sie aus wie ein kleiner glänzender Vulkan.</li><li>Vorher an einem Reststück üben.</li></ul>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-offen">
+    <header>
+      <span class="mono">NOCH NICHT GEKLÄRT</span>
+      <h2 id="h-offen">Was noch offen ist</h2>
+    </header>
+    <ul class="offen-liste"><li><strong>Werkzeug in der Schule.</strong> Klären, was die Werkstatt schon hat und was gekauft werden muss (Kapitel 22).</li><li><strong>Fotos.</strong> Die Zeichnungen werden im Jänner durch eure eigenen Fotos ersetzt.</li></ul>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-quellen">
+    <header>
+      <span class="mono">NACHWEISE</span>
+      <h2 id="h-quellen">Quellen</h2>
+    </header>
+    <ol class="quellen"><li>Allgemeines Wissen zum Weichlöten; Temperaturangaben laut üblichen Angaben für bleifreies Lötzinn, es gilt die Angabe auf der Rolle</li><li>Kapitel 7 (Akku-Polung) und Kapitel 8 (Schnitte, Prüfen vor dem Einschalten)</li></ol>
+  </section>
+
+  <nav class="blaettern" aria-label="Blättern">
+    <a href="kapitel-15.html"><span class="mono">ZURÜCK</span><strong>15 Gehäuse</strong></a>
+    <a class="weiter" href="kapitel-17.html"><span class="mono">WEITER</span><strong>17 Bauanleitung Chip</strong></a>
+  </nav>
+
+  <footer class="fuss">
+    <span>SkiTag · Werkstattbuch · Blatt 16</span>
+    <span>2026</span>
+  </footer>
+</div>
