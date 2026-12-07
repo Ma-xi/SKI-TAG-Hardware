@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kapitel 9 · Akku und Laufzeit bei Kälte · SkiTag Werkstattbuch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="werkbank.css">
+<script src="thema.js"></script>
+<script src="kapitel-leiste.js" defer></script>
+<script src="sprung.js" defer></script>
+<script src="begriffe.js" defer></script>
+
+<style>
+  .karten-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; }
+  .teil-karte h3 { font-size: 18px; margin: 0 0 6px; }
+  .teil-karte p { margin: 0 0 6px; }
+  .teil-karte img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--linie); margin-bottom: 10px; }
+  .teil-karte .mono { font-size: 12px; color: var(--tinte-3); }
+  .bauschritt { background: var(--karte); border: 1.5px solid var(--tinte); border-left: 6px solid var(--signal); padding: 14px 18px; display: grid; gap: 10px; max-width: 52em; margin-bottom: 16px; }
+  .bauschritt h3 { font-size: 21px; margin: 0; }
+  .bauschritt .s-nr { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--signal-tinte); margin: 0; }
+  .bauschritt ol, .bauschritt ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; }
+  .kasten { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; border-top: 1px dashed var(--linie); padding-top: 10px; }
+  .kasten dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--tinte-3); padding-top: 3px; }
+  .kasten dd { margin: 0; }
+  .kasten dt.achtung { color: var(--signal-tinte); }
+  .bild-breit { display: block; width: 100%; max-width: 760px; height: auto; background: #fff; border: 1px solid var(--linie); }
+  .abhaken td:last-child, .abhaken th:last-child { width: 3em; text-align: center; }
+  .abhaken input { width: 20px; height: 20px; accent-color: var(--signal); }
+  .download a { font-weight: 600; }
+  @media (max-width: 560px) { .kasten { grid-template-columns: minmax(0, 1fr); gap: 2px; } .kasten dd { margin-bottom: 6px; } }
+</style>
+
+<div class="blatt">
+
+  <div class="kopf">
+    <div class="leiste">
+      <a class="marke mono" href="index.html">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="var(--signal)"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#fff" stroke-width="2"/></svg>
+        SkiTag · Hardware-Buch
+      </a>
+      <button class="thema mono" type="button" hidden></button>
+    </div>
+    <div class="schriftfeld" aria-label="Angaben zu diesem Blatt">
+      <div>Blatt</div><div>09 · Akku und Laufzeit bei Kälte</div>
+      <div>Bereich</div><div>Energie</div>
+      <div>Stand</div><div>07.12.2026</div>
+    </div>
+  </div>
+
+  <div class="kap-titel">
+    <div>
+      <p class="kap-nr">KAP. 09 · ENERGIE</p>
+      <h1>Akku und Laufzeit bei Kälte</h1>
+      <p class="einstieg">Wie viel Strom der Chip braucht, wie lange der Akku damit hält und was die Kälte am Berg daran ändert. Dazu: warum man einen kalten Akku nicht laden darf und wann der Chip „Akku fast leer“ meldet.</p>
+      <p class="lesezeit mono">Eilig? Die Kurzfassung steht unten unter <a href="#ergebnis">„Das Ergebnis“</a>.</p>
+    </div>
+    <figure class="zeichnung">
+      <svg viewBox="0 0 460 400" role="img" aria-labelledby="zt zd">
+        <title id="zt">Explosionszeichnung des Chips</title>
+        <desc id="zd">Die Schichten des Chips. Orange ist der Akku.</desc>
+        <line class="z-hilfe" x1="150" y1="18" x2="150" y2="372"/>
+        <g class="z-blass">
+          <rect class="z-modul" x="122" y="26" width="56" height="10" rx="5"/>
+          <rect class="z-flaeche" x="136" y="14" width="28" height="16" rx="4"/>
+          <path class="z-linie" d="M178 22 H 300"/>
+          <text class="z-nr" x="306" y="18">KAP. 11</text>
+          <text class="z-text" x="306" y="31">Knopf und Kragen</text>
+        </g>
+        <g class="z-blass">
+          <path class="z-flaeche" d="M48 66 H252 a10 10 0 0 1 10 10 V82 H38 V76 a10 10 0 0 1 10 -10 Z"/>
+          <rect class="z-flaeche" x="134" y="58" width="16" height="10" rx="2"/>
+          <circle cx="210" cy="74" r="4" fill="var(--tinte-3)"/>
+          <path class="z-linie" d="M262 74 H 300"/>
+          <text class="z-nr" x="306" y="70">KAP. 12, 15</text>
+          <text class="z-text" x="306" y="83">Deckel mit LED</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="56" y="118" width="188" height="8" rx="1"/>
+          <rect class="z-flaeche" x="66" y="104" width="54" height="14"/>
+          <rect class="z-flaeche" x="130" y="98" width="46" height="20"/>
+          <rect class="z-flaeche" x="186" y="108" width="22" height="10"/>
+          <rect class="z-flaeche" x="214" y="108" width="22" height="10"/>
+          <path class="z-linie" d="M244 116 H 300"/>
+          <text class="z-nr" x="306" y="112">KAP. 4–8</text>
+          <text class="z-text" x="306" y="125">Platine mit Modulen</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="70" y="160" width="40" height="12"/>
+          <rect class="z-flaeche" x="196" y="158" width="38" height="14" rx="7"/>
+          <path class="z-linie" d="M234 165 H 300"/>
+          <text class="z-nr" x="306" y="161">KAP. 10, 12</text>
+          <text class="z-text" x="306" y="174">Lade-Modul, Motor</text>
+        </g>
+        <g>
+          <rect class="z-weich" x="62" y="204" width="176" height="18" rx="3"/>
+          <path class="z-linie" d="M238 213 H 300"/>
+          <text class="z-nr aktiv" x="306" y="209">KAP. 9</text>
+          <text class="z-text" x="306" y="222">Akku</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="78" y="254" width="144" height="10" rx="2"/>
+          <ellipse cx="150" cy="259" rx="44" ry="3" fill="none" stroke="var(--tinte-3)" stroke-width="1.2"/>
+          <path class="z-linie" d="M222 259 H 300"/>
+          <text class="z-nr" x="306" y="255">KAP. 10</text>
+          <text class="z-text" x="306" y="268">Qi-Empfänger</text>
+        </g>
+        <g class="z-blass">
+          <path class="z-flaeche" d="M38 296 H262 V330 a12 12 0 0 1 -12 12 H50 a12 12 0 0 1 -12 -12 Z"/>
+          <path class="z-linie" d="M262 318 H 300"/>
+          <text class="z-nr" x="306" y="314">KAP. 15</text>
+          <text class="z-text" x="306" y="327">Unterteil und Hülle</text>
+        </g>
+        <path class="z-hilfe" d="M38 372 H262"/>
+        <path class="z-linie" d="M38 366 V378 M262 366 V378"/>
+        <text class="z-klein" x="118" y="392">100 mm mit Hülle</text>
+      </svg>
+      <figcaption><span>Orange: darum geht es hier</span><span>nicht maßstäblich</span></figcaption>
+    </figure>
+
+  </div>
+
+  <section class="abschnitt" aria-labelledby="h-akku">
+    <header>
+      <span class="mono">TEIL 1</span>
+      <h2 id="h-akku">Der Akku: ein Eimer voll Strom</h2>
+    </header>
+    <div class="text">
+      <p>Stell dir den Akku wie einen Eimer Wasser vor. Die Größe des Eimers ist die Ladung, angegeben in <span class="wort" data-wort="mAh" data-erklaerung="Milliamperestunden: wie viel Ladung ein Akku speichert. 1000 mAh heißt zum Beispiel 100 mA lang 10 Stunden.">mAh</span>. Unser Akku hat 1000 mAh. Das heißt: Er kann 1000 mA eine Stunde lang liefern, oder 100 mA zehn Stunden lang, oder 50 mA zwanzig Stunden lang. <span class="stempel s-fest">Fest</span></p>
+      <p>Die Spannung ist wie der Druck, mit dem das Wasser unten aus dem Eimer kommt. Ein voller Akku drückt mit 4,2 V. Im Lauf des Tages lässt der Druck nach, aber nicht gleichmäßig: Lange bleibt er um 3,7 V fast gleich, erst kurz vor leer fällt er schnell. Bei 3,0 V gilt der Akku als leer. Weiter darf man ihn nicht leeren, sonst nimmt er Schaden. <span class="stempel s-fest">Fest</span></p>
+      <p>Damit das nie passiert, hat unser Akku eine <span class="wort" data-wort="Schutzschaltung" data-erklaerung="Eine kleine Schaltung am Akku, die ihn abtrennt, wenn er zu leer wird, zu viel Strom fließt oder ein Kurzschluss passiert.">Schutzschaltung</span>. Sie trennt den Akku ab, wenn er zu leer wird, zu viel Strom fließt oder ein Kurzschluss passiert. Sie ist die letzte Sicherung, nicht der normale Weg zum Abschalten.</p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Wert</th><th>Zahl</th><th>Was das heißt</th></tr></thead>
+      <tbody>
+        <tr><th>Ladung</th><td data-label="ZAHL">1000 mAh</td><td data-label="HEISST">So viel passt in den Eimer, gemessen bei Zimmertemperatur</td></tr>
+        <tr><th>Spannung voll / mittel / leer</th><td data-label="ZAHL">4,2 V / 3,7 V / 3,0 V</td><td data-label="HEISST">Wie stark der Akku drückt</td></tr>
+        <tr><th>Höchster Strom</th><td data-label="ZAHL">1 A (1C)</td><td data-label="HEISST">Der Chip braucht höchstens etwa 0,14 A, also weit darunter</td></tr>
+        <tr><th>Laden erlaubt</th><td data-label="ZAHL">0 bis 45 °C</td><td data-label="HEISST">Kälter nicht laden (Teil 5)</td></tr>
+        <tr><th>Entladen erlaubt</th><td data-label="ZAHL">−20 bis 60 °C</td><td data-label="HEISST">Genau unser Kälteziel aus Kapitel 2</td></tr>
+      </tbody>
+    </table>
+    <div class="text"><p>Die Zahlen stammen aus dem Datenblatt eines sehr ähnlichen Akkus (PKCell, 1200 mAh, von Adafruit). Für genau unseren Akku mit 1000 mAh liegt noch kein Datenblatt vor. Kleine <span class="wort" data-wort="LiPo" data-erklaerung="Lithium-Polymer-Akku: flacher, leichter Akku, wie in Handys. Voll 4,2 V, leer 3,0 V.">LiPo</span>-Akkus dieser Art haben fast immer dieselben Werte, nachprüfen müssen wir sie trotzdem, sobald der Akku gekauft ist (Kapitel 22). <span class="stempel s-geschaetzt">Geschätzt</span></p></div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-verbrauch">
+    <header>
+      <span class="mono">TEIL 2</span>
+      <h2 id="h-verbrauch">Wer trinkt wie viel</h2>
+    </header>
+    <div class="text">
+      <p>Jedes Teil im Chip trinkt aus dem Eimer. Manche dauernd ein bisschen, manche kurz sehr viel. Für die Laufzeit zählt, wie viel im <strong><span class="wort" data-wort="Durchschnitt" data-erklaerung="Der Strom, der im Mittel über eine lange Zeit fließt, wenn man kurze Stromstöße und lange ruhige Zeiten zusammenrechnet.">Durchschnitt</span></strong> fließt. Wie bei einem Wasserhahn, der einmal kurz voll aufgedreht wird: Über den ganzen Tag gerechnet ist das weniger als ein Hahn, der dauernd tropft.</p>
+      <p>Das Ergebnis: Der Chip braucht im Durchschnitt etwa <strong>47,6 mA</strong>. Fast alles davon braucht das GPS. <span class="stempel s-geschaetzt">Geschätzt</span></p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 560 250" role="img" aria-labelledby="vt vd"><title id="vt">Wer wie viel Strom braucht</title><desc id="vd">Balken für den Durchschnittsstrom jedes Teils. Das GPS braucht mit 41 mA bei Weitem am meisten, der wache Funkchip etwa 4,7 mA, alles andere zusammen unter 2 mA.</desc><text class="z-text" x="186" y="33" text-anchor="end">GPS mit Antenne</text><rect class="z-signal" x="196" y="18" width="300.0" height="22"/><text class="z-text" x="504.0" y="33">41 mA</text><text class="z-text" x="186" y="69" text-anchor="end">Funkchip wach</text><rect class="z-weich" x="196" y="54" width="34.0" height="22"/><text class="z-text" x="238.0" y="69">4,65 mA</text><text class="z-text" x="186" y="105" text-anchor="end">Senden</text><rect class="z-weich" x="196" y="90" width="7.2" height="22"/><text class="z-text" x="211.2" y="105">0,98 mA</text><text class="z-text" x="186" y="141" text-anchor="end">Zuhören nach dem Senden</text><rect class="z-weich" x="196" y="126" width="5.7" height="22"/><text class="z-text" x="209.7" y="141">0,78 mA</text><text class="z-text" x="186" y="177" text-anchor="end">LED</text><rect class="z-weich" x="196" y="162" width="2.0" height="22"/><text class="z-text" x="206.0" y="177">0,14 mA</text><text class="z-text" x="186" y="213" text-anchor="end">alles andere</text><rect class="z-weich" x="196" y="198" width="2.0" height="22"/><text class="z-text" x="206.0" y="213">0,04 mA</text><path class="z-linie" d="M196 12 V230"/><text class="z-klein" x="196" y="246">Durchschnitt über einen Skitag, zusammen etwa 47,6 mA</text></svg><figcaption>Das GPS ist der große Trinker. Der Rest ist zusammen nur etwa ein Siebtel.</figcaption></figure>
+    <table class="tabelle">
+      <thead><tr><th>Teil</th><th>Strom, wenn es arbeitet</th><th>Wie oft</th><th>Durchschnitt</th><th>Quelle</th></tr></thead>
+      <tbody>
+        <tr><th>GPS L76K mit aktiver Antenne</th><td data-label="STROM">41 mA</td><td data-label="WIE OFT">dauernd</td><td data-label="SCHNITT">41 mA</td><td data-label="QUELLE"><a href="https://wiki.seeedstudio.com/get_start_l76k_gnss/">Seeed Wiki L76K</a></td></tr>
+        <tr><th>Funkchip, Rechenteil wach</th><td data-label="STROM">5,55 mA</td><td data-label="WIE OFT">die übrige Zeit: 16,8 s von 20 s</td><td data-label="SCHNITT">4,65 mA</td><td data-label="QUELLE"><a href="https://www.st.com/resource/en/datasheet/stm32wle5cc.pdf">STM32WLE5CC Datenblatt</a>, Tabelle 37 (48 MHz)</td></tr>
+        <tr><th>Funkchip sendet</th><td data-label="STROM">87 mA</td><td data-label="WIE OFT">0,226 s alle 20 s</td><td data-label="SCHNITT">0,98 mA</td><td data-label="QUELLE"><a href="https://docs.rakwireless.com/product-categories/wisduo/rak3172-module/datasheet/">RAK3172 Datenblatt</a>, Firmware</td></tr>
+        <tr><th>Funkchip hört zu</th><td data-label="STROM">5,22 mA</td><td data-label="WIE OFT">3 s alle 20 s</td><td data-label="SCHNITT">0,78 mA</td><td data-label="QUELLE"><a href="https://docs.rakwireless.com/product-categories/wisduo/rak3172-module/datasheet/">RAK3172 Datenblatt</a>, Firmware</td></tr>
+        <tr><th>LED (kurz grün)</th><td data-label="STROM">etwa 9 mA</td><td data-label="WIE OFT">0,06 s alle 4 s</td><td data-label="SCHNITT">0,14 mA</td><td data-label="QUELLE">Kapitel 3, Firmware</td></tr>
+        <tr><th>Bewegungssensor</th><td data-label="STROM">4 µA</td><td data-label="WIE OFT">dauernd</td><td data-label="SCHNITT">0,004 mA</td><td data-label="QUELLE"><a href="https://www.st.com/resource/en/datasheet/lis3dh.pdf">LIS3DH Datenblatt</a>, Tabelle 12 (10 Hz)</td></tr>
+        <tr><th>Akku-Messer, Regler, Lade-Modul, Schutzschaltung</th><td data-label="STROM">zusammen etwa 35 µA</td><td data-label="WIE OFT">dauernd</td><td data-label="SCHNITT">0,04 mA</td><td data-label="QUELLE"><a href="https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Low-Quiescent-Current-LDO-20001826E.pdf">MCP1700 Datenblatt</a>, <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a>, siehe unten</td></tr>
+        <tr><th>Zusammen</th><td data-label="STROM"></td><td data-label="WIE OFT"></td><td data-label="SCHNITT"><strong>etwa 47,6 mA</strong></td><td data-label="QUELLE"></td></tr>
+      </tbody>
+    </table>
+    <details class="genauer">
+      <summary>Genauer: So rechnet man einen Durchschnitt</summary>
+      <p><strong>Wichtig:</strong> Die 87 mA beim Senden und die 5,22 mA beim Zuhören gelten für das ganze Funkmodul. Der Rechenteil ist darin schon enthalten. Die 5,55 mA für den wachen Rechenteil zählen darum nur in der übrigen Zeit, sonst würden wir ihn doppelt zählen.</p>
+      <p><strong>Senden:</strong> Das Funkmodul sendet alle 20 Sekunden eine Nachricht. Sie dauert 0,226 Sekunden.</p>
+      <ol class="rechnung">
+        <li>Anteil der Zeit, in der gesendet wird: 0,226 s ÷ 20 s = 0,0113, also etwa 1 %.</li>
+        <li>Durchschnitt: 87 mA × 0,0113 = 0,98 mA.</li>
+      </ol>
+      <p><strong>Zuhören:</strong> Nach jeder eigenen Nachricht hört der Chip 3 Sekunden auf eine Antwort.</p>
+      <ol class="rechnung">
+        <li>Anteil: 3 s ÷ 20 s = 0,15.</li>
+        <li>Durchschnitt: 5,22 mA × 0,15 = 0,78 mA.</li>
+      </ol>
+      <p><strong>Wach, ohne Senden und Zuhören:</strong> der Rest der 20 Sekunden.</p>
+      <ol class="rechnung">
+        <li>Übrige Zeit: 20 s − 0,226 s − 3 s = 16,774 s, also etwa 16,8 s.</li>
+        <li>Anteil: 16,774 s ÷ 20 s = 0,839.</li>
+        <li>Durchschnitt: 5,55 mA × 0,839 = 4,65 mA.</li>
+      </ol>
+      <p>Das ganze Funkmodul braucht also im Durchschnitt 4,65 + 0,98 + 0,78 = 6,41 mA.</p>
+      <p><strong>LED:</strong> Alle 4 Sekunden leuchtet sie 0,06 Sekunden grün (heißt „alles in Ordnung“).</p>
+      <ol class="rechnung">
+        <li>Anteil: 0,06 s ÷ 4 s = 0,015.</li>
+        <li>Durchschnitt: 9 mA × 0,015 = 0,14 mA. Sucht der Chip noch GPS, blinkt sie zweimal, dann sind es 0,27 mA.</li>
+      </ol>
+      <p><strong>Die kleinen Teile:</strong> Akku-Messer etwa 23 µA (das Hersteller-Datenblatt ließ sich hier nicht laden, darum <span class="stempel s-geschaetzt">Geschätzt</span>), <span class="wort" data-wort="Spannungsregler" data-erklaerung="Ein Teil, das aus der schwankenden Akku-Spannung gleichmäßige 3,3 V für die Module macht.">Spannungsregler</span> 1,6 µA, Lade-Modul ohne Ladegerät 4,3 µA, Schutzschaltung des Akkus wenige µA. Zusammen etwa 35 µA = 0,035 mA. Für die Laufzeit spielt das keine Rolle.</p>
+      <p><strong>Der Motor</strong> fehlt in der Tabelle. Er brummt nur, wenn jemand die Gruppe ruft oder einen Notruf auslöst, also ein paar Sekunden am Tag. Das ändert die Laufzeit nicht spürbar.</p>
+    </details>
+    <details class="genauer">
+      <summary>Genauer: Warum der Funkchip dauernd wach ist</summary>
+      <p>Der Funkchip könnte zwischen den Nachrichten schlafen und bräuchte dann nur 1,69 µA statt 5,55 mA. Die Chip-Software von Lukas legt ihn aber nie schlafen: Sie schaut alle 5 Millisekunden nach Knopf, GPS und Funk. Ob die Funk-Software (RUI3) in diesen kurzen Pausen von selbst stromsparend wartet, steht nirgends. Darum rechnen wir vorsichtig mit „dauernd wach“. Messen wir weniger, umso besser. <span class="stempel s-geschaetzt">Geschätzt</span></p>
+      <p>Das Netzwerkbuch nennt 23 bis 50 Stunden Laufzeit, weil es den Funkchip schlafend annimmt. Mit wachem Funkchip sind es etwa 20 Stunden (Teil 3). Das gleichen wir mit Lukas ab.</p>
+    </details>
+    <div class="text"><p>In Kapitel 5 und 6 stand „etwa 55 mA“. Dort war die LED so gerechnet, als würde sie dauernd leuchten. Die genauere Rechnung hier ergibt etwas weniger. Mit 55 mA lagen wir also auf der sicheren Seite.</p></div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-laufzeit">
+    <header>
+      <span class="mono">TEIL 3</span>
+      <h2 id="h-laufzeit">Wie lange der Akku hält</h2>
+    </header>
+    <div class="text">
+      <p><strong>Ergebnis:</strong> Im Warmen hält der Chip etwa 20 Stunden. Nach einem Skitag von 8 Stunden sind noch etwa 60 % im Akku. Kapitel 2 verlangt mindestens 30 %, das passt. <span class="stempel s-geschaetzt">Geschätzt</span></p>
+      <p>Zum leichteren Rechnen runden wir 47,6 mA auf <strong>50 mA</strong> auf. Das ist ein kleines Stück Reserve.</p>
+    </div>
+    <ol class="rechnung">
+      <li>Laufzeit = Ladung ÷ Strom = 1000 mAh ÷ 50 mA = 20 h.</li>
+      <li>Ein Skitag braucht: 50 mA × 8 h = 400 mAh.</li>
+      <li>Übrig: 1000 mAh − 400 mAh = 600 mAh.</li>
+      <li>In Prozent: 600 mAh ÷ 1000 mAh = 0,6 = 60 %.</li>
+    </ol>
+    <div class="merke">
+      <span class="mono">MERKEN</span>
+      <p>Der größte Hebel ist das GPS. Würde es zwischen zwei Positionen kurz schlafen (<span class="wort" data-wort="Ruhestrom" data-erklaerung="Der kleine Strom, den ein Teil braucht, wenn es nichts tut oder schläft.">Ruhestrom</span> 0,36 mA laut <a href="https://wiki.seeedstudio.com/get_start_l76k_gnss/">Seeed Wiki L76K</a>), wäre die Laufzeit viel länger. Ob das geht, ohne die Position zu verschlechtern, klären wir in Kapitel 13.</p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-kaelte">
+    <header>
+      <span class="mono">TEIL 4</span>
+      <h2 id="h-kaelte">Was die Kälte macht</h2>
+    </header>
+    <div class="text">
+      <p>Im Akku läuft Chemie. In der Kälte wird sie träge, wie Honig, der im Kühlschrank zäh wird. Der Akku ist dann nicht leerer, er gibt seine Ladung nur schwerer her. Zwei Dinge passieren: <span class="stempel s-fest">Fest</span></p>
+      <ul>
+        <li><strong>Weniger nutzbare Ladung.</strong> Die Spannung sinkt früher auf „leer“, obwohl noch Ladung drin ist. Wird der Akku wieder warm, ist sie wieder da.</li>
+        <li><strong>Mehr Spannungsverlust beim Senden.</strong> Der Akku bremst den Strom stärker (Kapitel 3, „Spannungsverlust“). Bei den kurzen Stromstößen beim Senden sackt die Spannung darum weiter ab als im Warmen.</li>
+      </ul>
+      <p>Wie viel Ladung bei −10 °C und −20 °C übrig bleibt, steht in unserem Akku-Datenblatt nicht. Dort steht nur, dass der Akku bis −20 °C arbeiten darf. Wir rechnen darum mit Annahmen: etwa 70 % bei −10 °C und etwa 50 % bei −20 °C. Das sind keine Werte aus einem Datenblatt, sondern unsere Schätzung für kleine LiPo-Akkus bei wenig Strom. Besonders die 50 % bei −20 °C sind nur eine Arbeitsannahme, bis wir gemessen haben. <span class="stempel s-geschaetzt">Geschätzt</span></p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 560 210" role="img" aria-labelledby="kt kd"><title id="kt">Was nach 8 Stunden übrig bleibt</title><desc id="kd">Drei Balken. Die ganze Länge ist das, was der Akku bei der Temperatur hergibt: warm 1000 mAh, bei minus 10 Grad etwa 700, bei minus 20 Grad etwa 500. Der orange Teil sind die 400 mAh, die ein Skitag braucht. Warm bleiben 600 übrig, bei minus 10 Grad 300, bei minus 20 Grad nur 100.</desc><text class="z-text" x="150" y="39" text-anchor="end">warm (Innentasche)</text><rect class="z-weich" x="160" y="22" width="330.0" height="26"/><rect class="z-signal" x="160" y="22" width="132.0" height="26"/><text class="z-text" x="498.0" y="39">600 übrig</text><text class="z-klein" x="166" y="62">Skitag 400 mAh · Akku gibt 1000 mAh her</text><text class="z-text" x="150" y="95" text-anchor="end">−10 °C</text><rect class="z-weich" x="160" y="78" width="231.0" height="26"/><rect class="z-signal" x="160" y="78" width="132.0" height="26"/><text class="z-text" x="399.0" y="95">300 übrig</text><text class="z-klein" x="166" y="118">Skitag 400 mAh · Akku gibt 700 mAh her</text><text class="z-text" x="150" y="151" text-anchor="end">−20 °C</text><rect class="z-weich" x="160" y="134" width="165.0" height="26"/><rect class="z-signal" x="160" y="134" width="132.0" height="26"/><text class="z-text" x="333.0" y="151">100 übrig</text><text class="z-klein" x="166" y="174">Skitag 400 mAh · Akku gibt 500 mAh her</text><text class="z-klein" x="160" y="204">Werte bei Kälte geschätzt, siehe Text</text></svg><figcaption>Der orange Teil ist ein Skitag. Bei −20 °C bleibt nur noch wenig Reserve.</figcaption></figure>
+    <table class="tabelle">
+      <thead><tr><th>Wo ist der Chip?</th><th>Akku gibt her</th><th>Nach 8 Stunden übrig</th><th>Laufzeit</th><th>30 % erreicht?</th></tr></thead>
+      <tbody>
+        <tr><th>Innentasche der Jacke, warm</th><td data-label="GIBT HER">1000 mAh</td><td data-label="ÜBRIG">600 mAh (60 %)</td><td data-label="LAUFZEIT">20 h</td><td data-label="30 %">ja</td></tr>
+        <tr><th>Außentasche, −10 °C</th><td data-label="GIBT HER">etwa 700 mAh</td><td data-label="ÜBRIG">etwa 300 mAh (30 %)</td><td data-label="LAUFZEIT">etwa 14 h</td><td data-label="30 %">gerade so</td></tr>
+        <tr><th>Außen am Rucksack, −20 °C</th><td data-label="GIBT HER">etwa 500 mAh</td><td data-label="ÜBRIG">etwa 100 mAh (10 %)</td><td data-label="LAUFZEIT">etwa 10 h</td><td data-label="30 %">nein</td></tr>
+      </tbody>
+    </table>
+    <details class="genauer">
+      <summary>Genauer: Rechenweg für −20 °C</summary>
+      <ol class="rechnung">
+        <li>Nutzbare Ladung: 1000 mAh × 0,5 = 500 mAh.</li>
+        <li>Ein Skitag braucht 400 mAh (Teil 3).</li>
+        <li>Übrig: 500 mAh − 400 mAh = 100 mAh. Das sind 10 % von 1000 mAh.</li>
+        <li>Laufzeit: 500 mAh ÷ 50 mA = 10 h.</li>
+      </ol>
+      <p>Die Prozent beziehen sich auf die 1000 mAh im Warmen. So lässt sich der Wert mit der Anforderung aus Kapitel 2 vergleichen.</p>
+    </details>
+    <div class="text">
+      <p><strong>Was das heißt:</strong> Auch bei −20 °C hält der Chip einen ganzen Skitag, aber ohne die Reserve, die Kapitel 2 verlangt. In der Jacke wird der Chip vom Körper mitgewärmt. Darum geben wir den Gästen den Tipp: <strong>Chip in die Jacke, nicht außen an den Rucksack.</strong> <span class="stempel s-entschieden">Entschieden</span></p>
+      <p>Ob die 70 % und 50 % stimmen, messen wir: ein voller Chip 8 Stunden im Gefrierfach (Kapitel 19). Erst danach wissen wir es. Bis dahin sind die Zeilen für −10 °C und −20 °C in der Tabelle oben nur eine Rechnung mit Annahmen. <span class="stempel s-offen">Offen</span></p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-laden">
+    <header>
+      <span class="mono">TEIL 5</span>
+      <h2 id="h-laden">Laden nur im Warmen</h2>
+    </header>
+    <div class="text">
+      <p>Ein kalter Akku darf nicht geladen werden. Laut Datenblatt erst ab 0 °C. Lädt man ihn kälter, setzt sich im Inneren Metall ab, wie Raureif an einem kalten Fenster. Das macht den Akku dauerhaft schwächer und kann ihn gefährlich machen. <span class="stempel s-fest">Fest</span></p>
+      <p>Darum sitzt am Akku ein <strong>Temperaturfühler</strong> (<span class="wort" data-wort="NTC" data-erklaerung="Ein Widerstand, dessen Wert mit der Kälte steigt. Er dient als Temperaturfühler.">NTC</span>). Er hängt am Lade-Modul. Das Lade-Modul misst über ihn die Temperatur und lädt nur, wenn sie passt. Laut Datenblatt hört es unter etwa 0 °C und über etwa 50 °C auf. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 560 190" role="img" aria-labelledby="lt ld"><title id="lt">Wann geladen wird</title><desc id="ld">Temperatur-Leiste von minus 20 bis plus 60 Grad. Der Akku darf von 0 bis 45 Grad geladen werden. Das Lade-Modul lädt mit dem Temperaturfühler von etwa 0 bis etwa 51 Grad. Zwischen 45 und 51 Grad würde es laden, obwohl der Akku es nicht mehr mag.</desc><text class="z-klein" x="40" y="22">Akku darf laden (Datenblatt)</text><rect class="z-weich" x="160" y="30" width="270" height="22"/><text class="z-klein" x="40" y="80">Lade-Modul lädt (Fühler)</text><rect class="z-flaeche" x="163.0" y="88" width="303.0" height="22"/><rect class="z-signal" x="430" y="88" width="36" height="22"/><path class="z-linie" d="M40 140 H520"/><path class="z-linie" d="M40 134 V146"/><text class="z-klein" x="40" y="164" text-anchor="middle">-20</text><path class="z-linie" d="M100 134 V146"/><text class="z-klein" x="100" y="164" text-anchor="middle">-10</text><path class="z-linie" d="M160 134 V146"/><text class="z-klein" x="160" y="164" text-anchor="middle">0</text><path class="z-linie" d="M220 134 V146"/><text class="z-klein" x="220" y="164" text-anchor="middle">10</text><path class="z-linie" d="M280 134 V146"/><text class="z-klein" x="280" y="164" text-anchor="middle">20</text><path class="z-linie" d="M340 134 V146"/><text class="z-klein" x="340" y="164" text-anchor="middle">30</text><path class="z-linie" d="M400 134 V146"/><text class="z-klein" x="400" y="164" text-anchor="middle">40</text><path class="z-linie" d="M430 134 V146"/><text class="z-klein" x="430" y="164" text-anchor="middle">45</text><path class="z-linie" d="M466 134 V146"/><text class="z-klein" x="466" y="164" text-anchor="middle">51</text><path class="z-linie" d="M520 134 V146"/><text class="z-klein" x="520" y="164" text-anchor="middle">60</text><text class="z-klein" x="520" y="184" text-anchor="end">°C</text><text class="z-text" x="448" y="126" text-anchor="middle" style="fill:var(--signal-tinte)">Lücke</text></svg><figcaption>Oben: wann der Akku laden darf. Unten: wann das Lade-Modul wirklich lädt. Die orange Lücke zwischen 45 und 51 °C erklärt der Text.</figcaption></figure>
+    <details class="genauer">
+      <summary>Genauer: Wie der Fühler die Grenze macht</summary>
+      <p>Das Lade-Modul schickt einen kleinen festen Strom durch den Fühler: 75 µA. Je kälter, desto größer wird der Widerstand des Fühlers, und desto mehr Spannung liegt an ihm. Ab 2,1 V hört das Lade-Modul auf zu laden (laut <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a>, Abschnitt 8.5).</p>
+      <ol class="rechnung">
+        <li>Widerstand an der Kälte-Grenze: 2,1 V ÷ 0,000075 A = 28 000 Ω = 28 kΩ.</li>
+        <li>Unser Fühler (10 kΩ bei 25 °C, B = 3435 K) hat 28 kΩ bei etwa 0,5 °C.</li>
+        <li>Warm-Grenze: 0,3 V ÷ 0,000075 A = 4 kΩ. Das hat der Fühler bei etwa 51 °C.</li>
+      </ol>
+      <p>Die 0,5 °C und 51 °C sind aus der Formel des Fühlers gerechnet. Das Lade-Modul hat kleine Abweichungen, je nach Stück liegt die Kälte-Grenze zwischen etwa −1 °C und +2,5 °C und die Wärme-Grenze zwischen etwa 47 °C und 55 °C. <span class="stempel s-geschaetzt">Geschätzt</span></p>
+    </details>
+    <div class="text">
+      <p><strong>Was man sieht:</strong> Kommt ein kalter Chip in die Ladebox, lädt er nicht. Die LED leuchtet dann dauernd rot (Firmware: Strom da, lädt aber nicht). Sobald der Akku über 0 °C warm ist, fängt er von selbst an und blinkt langsam grün. Darum sollen kalte Chips erst 30 Minuten im Warmen liegen (Kapitel 2). <span class="stempel s-entschieden">Entschieden</span></p>
+      <p><strong>Die Lücke oben:</strong> Der Akku darf bis 45 °C laden, das Lade-Modul hört aber erst bei etwa 51 °C auf. Im normalen Betrieb wird es nie so warm. Die Ladebox darf aber nicht in die Sonne oder an eine Heizung. Das kommt in Kapitel 10 und 18. <span class="stempel s-entschieden">Entschieden</span></p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-warnung">
+    <header>
+      <span class="mono">TEIL 6</span>
+      <h2 id="h-warnung">Akku fast leer: die Warnung</h2>
+    </header>
+    <div class="text">
+      <p>Wie die Tankanzeige im Auto warnt der Chip in zwei Stufen, bevor der Akku leer ist. Dafür misst der Akku-Messer dauernd die Spannung. <span class="stempel s-entschieden">Entschieden</span></p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Akku-Spannung</th><th>LED unterwegs</th><th>Bedeutung</th></tr></thead>
+      <tbody>
+        <tr><th>unter 3,45 V</th><td data-label="LED">alle 4 s kurz rot</td><td data-label="HEISST">Akku fast leer, bald zurückgeben</td></tr>
+        <tr><th>unter 3,30 V</th><td data-label="LED">alle 2 s kurz rot</td><td data-label="HEISST">Akku leer, sofort zurückgeben</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p>Die Spannung schwankt immer ein kleines bisschen. Damit die LED nicht dauernd zwischen zwei Stufen hin und her springt, schaltet sie erst zurück, wenn die Spannung wieder 0,05 V höher ist.</p>
+      <p><strong>Läuft bei „leer“ noch alles?</strong> Nach unserer Schätzung ja. Auch wenn der Akku nur noch 3,30 V hat, kommen bei den Modulen noch etwa 3,1 V an. Das würde allen reichen. Garantiert ist das aber nicht: Die Datenblätter nennen den Spannungsverlust nur bei viel mehr Strom, wir haben ihn auf unseren Strom heruntergerechnet. Ob die Spannung beim Senden und in der Kälte wirklich reicht, messen wir. <span class="stempel s-geschaetzt">Geschätzt</span></p>
+      <p>Warum kommt weniger an, als im Akku ist? Der Strom muss erst durch das Lade-Modul und dann durch den Spannungsregler. Das ist wie ein Wasserrohr mit zwei Engstellen: An jeder geht ein bisschen Druck verloren. Je mehr Wasser fließt, desto mehr. Am meisten Strom fließt beim Senden, darum rechnen wir mit genau diesem Moment.</p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 560 230" role="img" aria-labelledby="tt td"><title id="tt">Wie viel Spannung bei den Modulen ankommt</title><desc id="td">Drei Säulen: Akku 3,30 Volt, nach dem Lade-Modul 3,29 Volt, nach dem Spannungsregler etwa 3,1 Volt. Darunter gestrichelte Linien: Das GPS braucht mindestens 2,7 Volt, das Funkmodul mindestens 2,0 Volt. Die 3,1 Volt liegen deutlich darüber.</desc><rect class="z-weich" x="60" y="50.0" width="90" height="150.0"/><text class="z-text" x="105" y="42.0" text-anchor="middle">3,30 V</text><text class="z-klein" x="105" y="220" text-anchor="middle">Akku</text><rect class="z-weich" x="190" y="51.0" width="90" height="149.0"/><text class="z-text" x="235" y="43.0" text-anchor="middle">3,29 V</text><text class="z-klein" x="235" y="220" text-anchor="middle">nach Lade-Modul</text><rect class="z-signal" x="320" y="71.0" width="90" height="129.0"/><text class="z-text" x="365" y="63.0" text-anchor="middle">etwa 3,1 V</text><text class="z-klein" x="365" y="220" text-anchor="middle">nach Regler</text><path class="z-hilfe" d="M40 110.0 H440"/><text class="z-klein" x="444" y="114.0">GPS</text><text class="z-klein" x="444" y="126.0">ab 2,7 V</text><path class="z-hilfe" d="M40 180.0 H440"/><text class="z-klein" x="444" y="184.0">Funkmodul</text><text class="z-klein" x="444" y="196.0">ab 2,0 V</text><path class="z-linie" d="M40 200 H440"/></svg><figcaption>Beim Senden mit fast leerem Akku: An jeder Engstelle geht etwas Spannung verloren. Am Ende ist immer noch genug da.</figcaption></figure>
+    <ol class="rechnung">
+      <li>Der Akku hat 3,30 V.</li>
+      <li>Das Lade-Modul kostet etwa 0,01 V. Es bleiben 3,29 V.</li>
+      <li>Der Spannungsregler kostet beim Senden geschätzt etwa 0,2 V. Es bleiben etwa 3,1 V.</li>
+      <li>Das GPS braucht mindestens 2,7 V, das Funkmodul 2,0 V, der Bewegungssensor 1,71 V. Nach dieser Schätzung reichen 3,1 V. Messen müssen wir es trotzdem.</li>
+    </ol>
+    <details class="genauer">
+      <summary>Genauer: Woher die 0,01 V und 0,2 V kommen</summary>
+      <p>Beim Senden fließen höchstens etwa 41 mA (GPS) + 87 mA (Funkmodul sendet, der Rechenteil ist darin schon enthalten) + 9 mA (LED, falls sie gerade leuchtet) = 137 mA, also rund 0,14 A.</p>
+      <ul>
+        <li><strong>Spannungsregler:</strong> Laut <a href="https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Low-Quiescent-Current-LDO-20001826E.pdf">MCP1700 Datenblatt</a> verliert er bei 250 mA höchstens 0,35 V. Für weniger Strom nennt das Datenblatt keinen garantierten Höchstwert. Wir nehmen an, dass er im gleichen Verhältnis weniger verliert: 0,35 V × 140 mA ÷ 250 mA ≈ 0,2 V. Das ist eine Schätzung.</li>
+        <li><strong>Lade-Modul:</strong> Laut <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a> verliert es zwischen Akku und OUT höchstens 0,1 V bei 1 A. Auf 0,14 A heruntergerechnet (ebenfalls geschätzt): 0,1 V × 0,14 ≈ 0,014 V, also etwa 0,01 V.</li>
+        <li><strong>Mindest-Spannungen:</strong> Funkmodul 2,0 V (<a href="https://docs.rakwireless.com/product-categories/wisduo/rak3172-module/datasheet/">RAK3172 Datenblatt</a>), Bewegungssensor 1,71 V (<a href="https://www.st.com/resource/en/datasheet/lis3dh.pdf">LIS3DH Datenblatt</a>), GPS 2,7 V (Kapitel 7). Der Akku-Messer hängt direkt am Akku, nicht am Regler.</li>
+        <li>Ohne Senden fließen nur etwa 0,05 A. Dann verliert der Regler geschätzt nur etwa 0,07 V, und es kommen etwa 3,23 V an.</li>
+      </ul>
+    </details>
+    <div class="text">
+      <p><strong>Wie lange hält er nach der Warnung noch?</strong> Bei 3,45 V ist meist nur noch wenig im Akku, vermutlich reicht es für weniger als eine Stunde. In der Kälte kommt die Warnung früher, weil die Spannung schneller absackt. Dann ist noch mehr drin. Genau messen wir es beim Laufzeit-Test (Kapitel 19). <span class="stempel s-geschaetzt">Geschätzt</span></p>
+      <p><strong>Und wenn niemand den Chip zurückgibt?</strong> Der Chip schaltet sich nicht selbst ab, er warnt nur weiter. Wird der Akku noch leerer, fällt zuerst das GPS aus. Es braucht 2,7 V, dazu kommen die Verluste im Lade-Modul und im Regler. Grob geschätzt passiert das ab etwa 2,8 V am Akku, den genauen Punkt messen wir beim Entladetest. Ganz am Ende trennt die Schutzschaltung den Akku ab, damit er keinen Schaden nimmt. Bei welcher Spannung genau, steht erst im Datenblatt des gekauften Akkus. <span class="stempel s-offen">Offen</span></p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-woerter">
+    <header>
+      <span class="mono">NACHSCHLAGEN</span>
+      <h2 id="h-woerter">Wörter in diesem Kapitel</h2>
+    </header>
+    <div class="text"><p>Alle Fachwörter dieses Kapitels. Im Text kannst du auf ein orange gepunktetes Wort tippen, dann erscheint die Erklärung direkt dort.</p></div>
+    <dl class="woerter"><div><dt>Durchschnitt</dt><dd>Der Strom, der im Mittel über eine lange Zeit fließt, wenn man kurze Stromstöße und lange ruhige Zeiten zusammenrechnet.</dd></div><div><dt>LiPo</dt><dd>Lithium-Polymer-Akku: flacher, leichter Akku, wie in Handys. Voll 4,2 V, leer 3,0 V.</dd></div><div><dt>mAh</dt><dd>Milliamperestunden: wie viel Ladung ein Akku speichert. 1000 mAh heißt zum Beispiel 100 mA lang 10 Stunden.</dd></div><div><dt>NTC</dt><dd>Ein Widerstand, dessen Wert mit der Kälte steigt. Er dient als Temperaturfühler.</dd></div><div><dt>Ruhestrom</dt><dd>Der kleine Strom, den ein Teil braucht, wenn es nichts tut oder schläft.</dd></div><div><dt>Schutzschaltung</dt><dd>Eine kleine Schaltung am Akku, die ihn abtrennt, wenn er zu leer wird, zu viel Strom fließt oder ein Kurzschluss passiert.</dd></div><div><dt>Spannungsregler</dt><dd>Ein Teil, das aus der schwankenden Akku-Spannung gleichmäßige 3,3 V für die Module macht.</dd></div></dl>
+  </section>
+
+  <section class="abschnitt" id="ergebnis" aria-labelledby="h-ergebnis">
+    <header>
+      <span class="mono">KURZFASSUNG</span>
+      <h2 id="h-ergebnis">Das Ergebnis</h2>
+    </header>
+    <div class="ergebnis">
+      <ul><li>Der Chip braucht im Durchschnitt etwa 47,6 mA, fast alles davon das GPS (41 mA).</li><li>Im Warmen hält der Akku etwa 20 Stunden. Nach 8 Stunden sind noch etwa 60 % drin.</li><li>Geschätzt bleiben bei −10 °C etwa 30 %, bei −20 °C nur etwa 10 %. Der Chip hält dann einen Skitag, aber die Reserve fehlt. Darum: Chip in die Jacke. Gemessen wird das im Gefrierfach.</li><li>Geladen wird nur zwischen etwa 0 °C und 51 °C, dafür sorgt der Temperaturfühler. Ein kalter Chip leuchtet in der Ladebox rot, bis er warm ist.</li><li>Bei der Warnung „leer“ (3,30 V) kommen geschätzt noch etwa 3,1 V bei den Modulen an. Das würde reichen, gemessen ist es noch nicht.</li></ul>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-offen">
+    <header>
+      <span class="mono">NOCH NICHT GEKLÄRT</span>
+      <h2 id="h-offen">Was noch offen ist</h2>
+    </header>
+    <ul class="offen-liste"><li><strong>Kälte-Werte.</strong> Die 70 % bei −10 °C und 50 % bei −20 °C sind Annahmen, kein Datenblatt belegt sie. Messen: voller Chip 8 Stunden im Gefrierfach (Kapitel 19).</li><li><strong>Akku-Datenblatt.</strong> Die Werte stammen von einem ähnlichen Akku (PKCell 1200 mAh). Nach dem Kauf mit dem echten Datenblatt vergleichen, vor allem: bei welcher Spannung trennt die Schutzschaltung?</li><li><strong>Schläft der Funkchip?</strong> Ob die Funk-Software in den Pausen Strom spart, wissen wir nicht. Mit dem Multimeter den Strom des fertigen Chips messen. Mit Lukas abgleichen (Netzwerkbuch nennt 23 bis 50 Stunden).</li><li><strong>GPS schlafen lassen?</strong> Größter Hebel für mehr Laufzeit, besonders bei Kälte. Klären in Kapitel 13.</li><li><strong>Abschalten bei leerem Akku.</strong> Die Firmware warnt nur. Ob sie unter etwa 3,0 V selbst abschalten soll, klären in Kapitel 13.</li><li><strong>Akku-Messer.</strong> Das Datenblatt des MAX17048 ließ sich hier nicht laden. Den Ruhestrom (etwa 23 µA) beim nächsten Mal nachprüfen. Er ändert die Laufzeit nicht.</li><li><strong>3,3-V-Leiste bei fast leerem Akku.</strong> Akku auf 3,30 V bringen (oder ein Labornetzteil mit 3,30 V statt Akku) und die Spannung an der 3,3-V-Leiste messen, während das Funkmodul sendet. Danach auch im Gefrierfach.</li><li><strong>Spannungsverlust beim Senden in der Kälte.</strong> Messen, wie weit die Akku-Spannung beim Senden im Gefrierfach absackt. Davon hängt ab, ob die Warnung zu früh kommt.</li></ul>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-quellen">
+    <header>
+      <span class="mono">NACHWEISE</span>
+      <h2 id="h-quellen">Quellen</h2>
+    </header>
+    <ol class="quellen"><li><a href="https://cdn-shop.adafruit.com/product-files/258/C101-_Li-Polymer_503562_1200mAh_3.7V_with_PCM_APPROVED_8.18.pdf">Akku-Datenblatt PKCell 503562</a>: 3,0 V Entlade-Ende, 4,2 V Ladespannung, höchster Strom 1C, Laden 0–45 °C, Entladen −20–60 °C</li><li><a href="https://wiki.seeedstudio.com/get_start_l76k_gnss/">Seeed Wiki L76K</a>: 41 mA mit aktiver Antenne, Ruhezustand 360 µA</li><li><a href="https://docs.rakwireless.com/product-categories/wisduo/rak3172-module/datasheet/">RAK3172 Datenblatt</a>: Senden 87 mA bei 20 dBm, Empfangen 5,22 mA, Schlaf 1,69 µA, Spannung 2,0–3,6 V, Temperatur −20 bis 85 °C</li><li><a href="https://www.st.com/resource/en/datasheet/stm32wle5cc.pdf">STM32WLE5CC Datenblatt</a> (DS13105 Rev 12), Tabelle 37: Run-Modus bei 48 MHz 5,55 mA</li><li><a href="https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Low-Quiescent-Current-LDO-20001826E.pdf">MCP1700 Datenblatt</a>: Eigenverbrauch 1,6 µA, Spannungsverlust höchstens 350 mV bei 250 mA</li><li><a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a> (SLUS810N), Abschnitt 8.5: Ruhestrom 4,3 µA, Akku→OUT höchstens 100 mV bei 1 A, Fühlerstrom 75 µA, Grenzen 2,1 V und 0,3 V (0 °C und 50 °C mit 10-kΩ-Fühler)</li><li><a href="https://www.st.com/resource/en/datasheet/lis3dh.pdf">LIS3DH Datenblatt</a>, Tabelle 12: 4 µA bei 10 Hz</li><li>Chip-Software von Lukas (skitag-software, chip/skitag_chip): config.h (Takt 20 s, Antwort-Fenster 3 s, Grenzen 3,45 V und 3,30 V, 0,05 V Hysterese), anzeige.h (LED-Muster), sensoren.h (LIS3DH mit 10 Hz)</li><li>Kapitel 2 (Anforderungen Laufzeit und Kälte), Kapitel 3 (LED-Strom, Spannungsverlust), Kapitel 7 (Fühler 103AT-2, B = 3435 K)</li></ol>
+  </section>
+
+  <nav class="blaettern" aria-label="Blättern">
+    <a href="kapitel-08.html"><span class="mono">ZURÜCK</span><strong>08 Die Platine</strong></a>
+    <div class="weiter"><span class="mono">WEITER · KOMMT NOCH</span><strong>10 Laden</strong></div>
+  </nav>
+
+  <footer class="fuss">
+    <span>SkiTag · Werkstattbuch · Blatt 09</span>
+    <span>2026</span>
+  </footer>
+</div>

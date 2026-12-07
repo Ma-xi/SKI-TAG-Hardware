@@ -14,7 +14,7 @@
       ["07", "Schaltplan", "kapitel-07.html"],
       ["08", "Die Platine", "kapitel-08.html"]]],
     ["Energie", [
-      ["09", "Akku und Laufzeit bei Kälte"],
+      ["09", "Akku und Laufzeit bei Kälte", "kapitel-09.html"],
       ["10", "Laden"]]],
     ["Bedienung und Software", [
       ["11", "Knopf und SOS"],
