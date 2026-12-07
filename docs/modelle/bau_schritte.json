@@ -424,7 +424,7 @@
     "Das GPS-Modul mit zwei Buchsen (je 7): <strong>R4 bis X4</strong> und <strong>R10 bis X10</strong>.",
     "Den Bewegungssensor mit zwei Buchsen (je 6): <strong>R13 bis W13</strong> und <strong>R18 bis W18</strong>.",
     "Die Buchse für den Akku-Messer (6) ohne Modul einsetzen: <strong>D18 bis I18</strong>.",
-    "Damit beim Umdrehen nichts herausfällt: über jedes Modul und über die Akku-Messer-Buchse einen Streifen Kapton-Band kleben, links und rechts an der Platine festdrücken.",
+    "Damit beim Umdrehen nichts herausfällt: über jedes Modul und über die Akku-Messer-Buchse einen Streifen Kapton-Band kleben, links und rechts an der Platine festdrücken (Bilder dazu in <a href=\"kapitel-16.html#h-loeten\">Kapitel 16</a>).",
     "Platine umdrehen und bei jeder Buchse zuerst nur <strong>ein</strong> Beinchen an einer Ecke löten. Umdrehen und schauen: Sitzt die Buchse flach und gerade? Wenn nicht: das Zinn wieder heiß machen und die Buchse zurechtdrücken (nur kurz und vorsichtig, Beinchen werden heiß). Dann die gegenüberliegende Ecke, dann den Rest. Zusammen 50 Beinchen.",
     "Das Kapton-Band abziehen.",
     "Die Module wieder abziehen. Sie kommen erst in Teil G dazu."
@@ -447,7 +447,7 @@
     "<strong>1 kΩ</strong> (PGOOD) von E6 nach A6.",
     "<strong>1 kΩ</strong> (CHG) von I8 nach E8.",
     "<strong>10 kΩ</strong> (BOOT0) von M13 nach P13.",
-    "Platine umdrehen. Damit kein Widerstand herausfällt: die zwei Beinchen unten leicht schräg nach außen biegen, wie bei einem Kleiderbügel. Immer <strong>entlang des Kupferstreifens</strong> biegen (im Bild nach oben oder unten), nie zur Seite auf den Nachbarstreifen und nie über einen Schnitt.",
+    "Platine umdrehen. Damit kein Widerstand herausfällt: die zwei Beinchen unten leicht schräg nach außen biegen, wie bei einem Kleiderbügel. Immer <strong>entlang des Kupferstreifens</strong> biegen (im Bild nach oben oder unten), nie zur Seite auf den Nachbarstreifen und nie über einen Schnitt (Bilder dazu in <a href=\"kapitel-16.html#h-loeten\">Kapitel 16</a>).",
     "Unten löten und die Beinchen knapp über der Lötstelle abzwicken."
    ],
    "tun_html": null,
