@@ -1094,7 +1094,29 @@ async function bauLadeEcht() {
   const g = await echtesModul("bq", ladeUeber); g.name = "lade";
   const t = mesh(new THREE.SphereGeometry(1, 32, 20), MAT.zinn()); t.scale.set(1.2, 0.85, 0.42);
   t.position.set(BRUECKEN["05"][0] - BW / 2, BRUECKEN["05"][1] - BH / 2, PCB_DICKE); t.visible = false; g.add(t); g.userData.tropfen = t;
+  g.userData.en = bauEnBruecken(g);
   return g;
+}
+// Lötbrücken EN1 (SJ2, y 16,256) und EN2 (SJ1, y 13,97) auf der Unterseite, nach Adafruit_BQ24074.brd:
+// Fläche x 28,702 = OUT (High), 27,305 = Mitte (EN), 25,908 = GND (Low). Ab Werk: EN1 Mitte–Low, EN2 Mitte–High.
+const EN = { en1: { y: 16.256, werk: "L", neu: "H" }, en2: { y: 13.97, werk: "H", neu: "L" } };
+const EN_X = { H: 28.702, M: 27.305, L: 25.908 };
+const enPunkt = (k, seite, z = -0.05) => ladePunkt(seite === "M" ? EN_X.M : (EN_X.M + EN_X[seite]) / 2, EN[k].y, z);
+function bauEnBruecken(g) {
+  const gold = MAT.gold(), dunkel = new THREE.MeshStandardMaterial({ color: 0x070708, roughness: 0.8 }), u = {};
+  for (const k in EN) {
+    for (const sx of Object.values(EN_X)) { const pad = mesh(new THREE.BoxGeometry(1.17, 1.6, 0.04), gold); pad.position.copy(ladePunkt(sx, EN[k].y, -0.02)); g.add(pad); }
+    const bahn = mesh(new THREE.BoxGeometry(0.5, 0.2, 0.035), gold); bahn.position.copy(enPunkt(k, EN[k].werk, -0.02)); g.add(bahn);
+    const schnitt = mesh(new THREE.BoxGeometry(0.12, 0.9, 0.05), dunkel); schnitt.position.copy(enPunkt(k, EN[k].werk, -0.03)); g.add(schnitt);
+    const zinn = mesh(new THREE.SphereGeometry(1, 24, 14), MAT.zinn()); zinn.position.copy(enPunkt(k, EN[k].neu, -0.04)); g.add(zinn);
+    u[k] = { schnitt, zinn };
+  }
+  return u;
+}
+function setzeEn(k, art) {   // art: "werk" | "geschnitten" | "neu"
+  const e = T.lade.userData.en[k];
+  e.schnitt.visible = art !== "werk";
+  e.zinn.visible = art === "neu"; e.zinn.scale.set(1.0, 0.62, 0.4);
 }
 
 async function aufbauen() {
@@ -1358,6 +1380,7 @@ function grundzustand() {
   }
   Object.assign(ladeZustand, LADE_STANDARD); ladeNeu();
   T.lade.userData.tropfen.visible = false;
+  setzeEn("en1", "werk"); setzeEn("en2", "werk");
   T.ntcFertig.visible = false; T.ntcFertig.userData.drahte.forEach(d => d.geometry.setDrawRange(0, 0)); T.ntcFertig.userData.punkte.forEach(p => p.visible = false); T.ntcFertig.userData.blank.forEach(b => b.visible = false);
   T.ntcFertig.userData.schlauch.forEach(s => s.scale.set(1, 1, 1));
   T.ntcFertig.userData.flach.forEach(o => o.visible = true); T.ntcHaeng.visible = false;
@@ -1597,12 +1620,73 @@ B.B5 = {
   },
 };
 B.B6 = {
-  ende() {},
+  ende() { setzeEn("en1", "neu"); setzeEn("en2", "neu"); },
   anim(tl) {
-    kameraFahrt(tl, V(LADE_ARBEIT.x + 0.5, LADE_ARBEIT.y - 9, 1.6), V(0, -0.65, 1), 46, 1.3);
-    [["10", "1.0A getrennt ✓", "gut"], ["05", "0.5A mit Zinn zu ✓", "gut unten"], ["15", "1.5A offen lassen", ""], ["therm", "THM getrennt ✓", "gut"]].forEach(([k, txt, art], i) => {
-      li(tl, i, 1.2 + i * 1.3);
-      tl.call(() => marke(txt, brueckeWelt(k, 0.3), art), null, 1.4 + i * 1.3);
+    const UM_POS = LADE_ARBEIT.clone().setZ(9), UM_ROT = [0, Math.PI, 0];
+    const umW = (lokal) => vorab(T.lade, UM_POS, UM_ROT, () => welt(T.lade, lokal));
+    const enW = (k, seite, dz = 0) => () => umW(enPunkt(k, seite, -0.05 - dz));
+    const k = T.kolben, z = T.zinn;
+    // umdrehen um die Längsachse der Stiftreihe: die 11 Löcher bleiben unten
+    kameraFahrt(tl, V(LADE_ARBEIT.x, LADE_ARBEIT.y, 10), V(0, -0.6, 1), 120, 1.2);
+    li(tl, 0, 0.3);
+    tl.to(T.lade.position, { z: 9, duration: 0.7, ease: "power2.out" }, 0.4);
+    tl.to(T.lade.rotation, { y: Math.PI, duration: 1.2, ease: "power2.inOut" }, 1.0);
+    kameraFahrt(tl, enW("en1", "M", 0)().add(V(0, -1.1, 0)), V(0, -0.5, 1), 34, 1.3, 2.0);
+    tl.call(() => { marke("EN1", enW("en1", "H", -1.5), ""); marke("EN2", enW("en2", "H", -1.5), "unten"); }, null, 3.2);
+    tl.call(() => markenWeg(), null, 4.6);
+    // EN1: Mitte–Low trennen, Mitte–High mit Zinn
+    const brueckeArbeit = (key, t0) => {
+      const pc = enW(key, EN[key].werk)(), pz = enW(key, EN[key].neu)();
+      poseTween(tl, T.cutter, { pos: [pc.x, pc.y - 3, pc.z + 12], gier: Math.PI / 2, neig: 0.75, roll: 0 }, 1.0, t0);
+      tl.to(T.cutter.position, { x: pc.x, y: pc.y + 0.9, z: pc.z + 0.05, duration: 0.4, ease: "power2.in" }, t0 + 1.0);
+      for (let i = 0; i < 3; i++) tl.to(T.cutter.position, { keyframes: [{ y: pc.y - 0.9, z: pc.z, duration: 0.3 }, { y: pc.y + 0.9, z: pc.z + 0.2, duration: 0.22 }] }, t0 + 1.45 + i * 0.55);
+      tl.call(() => setzeEn(key, "geschnitten"), null, t0 + 3.0);
+      tl.call(() => setzeEn(key, "werk"), null, t0 + 2.99);
+      poseTween(tl, T.cutter, HEIM.cutter.pose, 1.0, t0 + 3.2);
+      tl.call(() => marke("getrennt ✓", () => pc.clone().add(V(0, 0, 0.3)), "gut"), null, t0 + 3.1);
+      tl.to(k.userData.glut, { intensity: 2.5, duration: 0.6 }, t0 + 3.4);
+      poseTween(tl, k, { pos: [pz.x, pz.y, pz.z + 10], gier: 0.15, neig: 0.75, roll: 0 }, 1.2, t0 + 3.6);
+      tl.to(k.position, { z: pz.z + 0.2, duration: 0.4, ease: "power2.in" }, t0 + 4.8);
+      poseTween(tl, z, { pos: [pz.x - 1.5, pz.y - 2, pz.z + 8], gier: Math.PI + 0.6, neig: 0.5, roll: 0 }, 1.0, t0 + 4.6);
+      tl.to(z.position, { x: pz.x - 0.6, y: pz.y - 0.6, z: pz.z + 1.0, duration: 0.4 }, t0 + 5.6);
+      const zt = T.lade.userData.en[key].zinn;
+      tl.call(() => { zt.visible = true; zt.scale.set(0.01, 0.01, 0.01); }, null, t0 + 6.0);
+      tl.call(() => { zt.visible = false; }, null, t0 + 5.99);
+      tl.to(zt.scale, { x: 1.0, y: 0.62, z: 0.4, duration: 0.7, ease: "power2.out" }, t0 + 6.0);
+      rauchStoss(tl, () => pz.clone().add(V(0, 0, 2)), t0 + 6.0);
+      poseTween(tl, z, HEIM.zinn.pose, 1.0, t0 + 6.8);
+      tl.to(k.position, { z: pz.z + 20, duration: 0.5 }, t0 + 6.9);
+      poseTween(tl, k, HEIM.kolben.pose, 1.1, t0 + 7.4);
+      tl.to(k.userData.glut, { intensity: 0, duration: 0.8 }, t0 + 7.6);
+      tl.call(() => { markenWeg(); marke(key === "en1" ? "EN1: Mitte–High ✓" : "EN2: Mitte–Low ✓", () => pz.clone().add(V(0, 0, 0.6)), "gut"); }, null, t0 + 7.2);
+      return t0 + 8.6;
+    };
+    li(tl, 1, 4.6);
+    let t = brueckeArbeit("en1", 4.6);
+    li(tl, 2, t); tl.call(() => markenWeg(), null, t);
+    kameraFahrt(tl, enW("en2", "M", 0)().add(V(0, -1.1, 0)), V(0, -0.5, 1), 34, 1.0, t);
+    t = brueckeArbeit("en2", t + 0.4);
+    // messen
+    li(tl, 3, t); tl.call(() => markenWeg(), null, t);
+    kameraFahrt(tl, enW("en1", "M", 0)().add(V(0, -2.2, 0)), V(0, -0.45, 1), 60, 1.0, t);
+    const auf = (sp, p, zeit, gier) => poseTween(tl, sp, { pos: [p.x, p.y, p.z + 0.1], gier, neig: 1.0, roll: 0 }, 1.0, zeit);
+    const p1 = () => umW(ladePunkt(EN_X.M, EN.en1.y, -0.1)), p2 = () => umW(ladePunkt(EN_X.H, EN.en1.y, -0.1));
+    auf(T.spitzeRot, p1(), t + 0.2, Math.PI - 0.6); auf(T.spitzeSchwarz, p2(), t + 0.2, 0.6);
+    tl.call(() => { messen("000", true); marke("EN1 Mitte–High: piept ✓", () => p1().add(V(0, 0, 1)), "gut"); }, null, t + 1.4);
+    tl.call(() => { messen("OL", false); markenWeg(); }, null, t + 2.8);
+    const p3 = () => umW(ladePunkt(EN_X.M, EN.en2.y, -0.1)), p4 = () => umW(ladePunkt(EN_X.L, EN.en2.y, -0.1));
+    auf(T.spitzeRot, p3(), t + 2.9, Math.PI - 0.6); auf(T.spitzeSchwarz, p4(), t + 2.9, 0.6);
+    tl.call(() => { messen("000", true); marke("EN2 Mitte–Low: piept ✓", () => p3().add(V(0, 0, 1)), "gut"); }, null, t + 4.1);
+    tl.call(() => { messen("OL", false); markenWeg(); }, null, t + 5.4);
+    spitzenHeim(tl, t + 5.4);
+    // wieder umdrehen und oben kontrollieren
+    t += 6.4;
+    li(tl, 4, t);
+    tl.to(T.lade.rotation, { y: 0, duration: 1.2, ease: "power2.inOut" }, t);
+    tl.to(T.lade.position, { z: 0, duration: 0.7, ease: "power2.in" }, t + 1.2);
+    kameraFahrt(tl, V(LADE_ARBEIT.x + 0.5, LADE_ARBEIT.y - 9, 1.6), V(0, -0.65, 1), 46, 1.3, t + 0.6);
+    [["10", "1.0A getrennt ✓", "gut"], ["05", "0.5A mit Zinn zu ✓", "gut unten"], ["15", "1.5A offen lassen", ""], ["therm", "THM getrennt ✓", "gut"]].forEach(([kk, txt, art], i) => {
+      tl.call(() => marke(txt, brueckeWelt(kk, 0.3), art), null, t + 2.2 + i * 1.0);
     });
   },
 };
@@ -2735,8 +2819,10 @@ B.D5 = {
     li(tl, 3, t); teilRein(tl, ru.teile[6], t + 0.3, 30, 0.6);
     tl.call(() => { markenWeg(); marke("Akku-Messer: D18–I18, ohne Modul", () => welt(r, lochB("F18", 6))); }, null, t + 0.9);
     t += 2.2;
-    li(tl, 4, t); t = untenLoeten(tl, t, 0, 50, "unten löten: 50 Beinchen");
-    li(tl, 5, t);
+    li(tl, 4, t); tl.call(() => { markenWeg(); marke("Kapton-Band drüber, damit nichts herausfällt", () => welt(r, V(0, 27, 12))); }, null, t + 0.1); t += 1.2;
+    li(tl, 5, t); t = untenLoeten(tl, t, 0, 50, "unten löten: erst je 1 Beinchen, dann alle 50");
+    li(tl, 6, t); t += 0.8;
+    li(tl, 7, t);
     ["rak", "l76k", "lis"].forEach((n, i) => {
       tl.call(() => { scene.attach(T[n]); }, null, t + i * 0.6);
       bewegeZu(tl, T[n], V(HEIM[n].pos[0], HEIM[n].pos[1], STEH), [0, 0, 0], 1.3, t + i * 0.6 + 0.01, 30);
@@ -2758,7 +2844,8 @@ function teileSchritt(tl, von, bis, loetVon, loetBis) {
     tl.call(() => { markenWeg(); marke(txt, () => welt(r, V(g.position.x, g.position.y, 7))); }, null, t + 0.8);
     t += 2.0;
   }
-  li(tl, bis - von, t); t = untenLoeten(tl, t, loetVon, loetBis, `unten löten: ${loetBis - loetVon} Beinchen`);
+  li(tl, bis - von, t); tl.call(() => { markenWeg(); marke(bis - von === 6 ? "Beinchen unten schräg biegen, entlang des Streifens" : "Beinchen biegen, Regler und Transistor mit Kapton-Band halten", () => welt(r, V(0, 27, 3))); }, null, t + 0.1); t += 1.2;
+  li(tl, bis - von + 1, t); t = untenLoeten(tl, t, loetVon, loetBis, `unten löten: ${loetBis - loetVon} Beinchen`);
   tl.call(() => marke(bis - von === 6 ? "6 Widerstände ✓" : "Regler, Transistor, Diode, Kondensatoren ✓", () => welt(r, V(0, 27, 3)), "gut"), null, t);
 }
 B.D6 = { ende() { E.D6(); }, anim(tl) { teileSchritt(tl, 0, 6, 50, 62); } };
@@ -2784,7 +2871,8 @@ B.D8 = {
     t += 0.1;
     for (const nm of ["D3", "G16", "P6", "E19"]) { const p = lochB(nm); const P = BRW(p.x + 2, p.y, 2.7); tl.to(fi.position, { x: P.x, y: P.y, z: 6, duration: 0.5 }, t); tl.to(fi.position, { z: 2.7, duration: 0.2 }, t + 0.5); tl.to(fi.position, { z: 6, duration: 0.2 }, t + 0.8); t += 1.1; }
     tl.to(fi.position, { z: 60, duration: 0.5 }, t); tl.call(() => { fi.visible = false; }, null, t + 0.5); tl.call(() => { fi.visible = true; }, null, t + 0.499);
-    t += 0.7; li(tl, 3, t); t = untenLoeten(tl, t, 74, 112, "unten löten: 38 Beinchen");
+    t += 0.7; li(tl, 3, t); tl.call(() => { markenWeg(); marke("Drahtenden unten schräg biegen, entlang des Streifens", () => welt(r, V(0, 27, 3))); }, null, t + 0.1); t += 1.2;
+    li(tl, 4, t); t = untenLoeten(tl, t, 74, 112, "unten löten: 38 Beinchen");
     tl.call(() => marke("19 Drahtbrücken ✓ · Platine fertig bis auf die Kabel", () => welt(r, V(0, 27, 3)), "gut"), null, t);
   },
 };

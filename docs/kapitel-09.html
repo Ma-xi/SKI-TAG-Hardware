@@ -130,14 +130,14 @@
     <div class="text">
       <p>Stell dir den Akku wie einen Eimer Wasser vor. Die Größe des Eimers ist die Ladung, angegeben in <span class="wort" data-wort="mAh" data-erklaerung="Milliamperestunden: wie viel Ladung ein Akku speichert. 1000 mAh heißt zum Beispiel 100 mA lang 10 Stunden.">mAh</span>. Unser Akku hat 1000 mAh. Das heißt: Er kann 1000 mA eine Stunde lang liefern, oder 100 mA zehn Stunden lang, oder 50 mA zwanzig Stunden lang. <span class="stempel s-fest">Fest</span></p>
       <p>Die Spannung ist wie der Druck, mit dem das Wasser unten aus dem Eimer kommt. Ein voller Akku drückt mit 4,2 V. Im Lauf des Tages lässt der Druck nach, aber nicht gleichmäßig: Lange bleibt er um 3,7 V fast gleich, erst kurz vor leer fällt er schnell. Bei 3,0 V gilt der Akku als leer. Weiter darf man ihn nicht leeren, sonst nimmt er Schaden. <span class="stempel s-fest">Fest</span></p>
-      <p>Damit das nie passiert, hat unser Akku eine <span class="wort" data-wort="Schutzschaltung" data-erklaerung="Eine kleine Schaltung am Akku, die ihn abtrennt, wenn er zu leer wird, zu viel Strom fließt oder ein Kurzschluss passiert.">Schutzschaltung</span>. Sie trennt den Akku ab, wenn er zu leer wird, zu viel Strom fließt oder ein Kurzschluss passiert. Sie ist die letzte Sicherung, nicht der normale Weg zum Abschalten.</p>
+      <p>Damit das nie passiert, hat unser Akku eine <span class="wort" data-wort="Schutzschaltung" data-erklaerung="Eine kleine Schaltung am Akku, die ihn abtrennt, wenn er zu leer wird, zu viel Strom fließt oder ein Kurzschluss passiert.">Schutzschaltung</span>. Üblich ist: Sie trennt den Akku ab, wenn er zu leer wird, zu viel Strom fließt oder ein Kurzschluss passiert. Sie ist die letzte Sicherung, nicht der normale Weg zum Abschalten. Der Vergleichsakku hat laut Datenblatt eine Schutzschaltung, nennt aber keine Grenzwerte. Welche Schutzfunktionen und Grenzen unser Akku genau hat, prüfen wir nach dem Kauf in seinem Datenblatt. <span class="stempel s-offen">Offen</span></p>
     </div>
     <table class="tabelle">
       <thead><tr><th>Wert</th><th>Zahl</th><th>Was das heißt</th></tr></thead>
       <tbody>
         <tr><th>Ladung</th><td data-label="ZAHL">1000 mAh</td><td data-label="HEISST">So viel passt in den Eimer, gemessen bei Zimmertemperatur</td></tr>
         <tr><th>Spannung voll / mittel / leer</th><td data-label="ZAHL">4,2 V / 3,7 V / 3,0 V</td><td data-label="HEISST">Wie stark der Akku drückt</td></tr>
-        <tr><th>Höchster Strom</th><td data-label="ZAHL">1 A (1C)</td><td data-label="HEISST">Der Chip braucht höchstens etwa 0,14 A, also weit darunter</td></tr>
+        <tr><th>Höchster Strom</th><td data-label="ZAHL">1C (beim Vergleichsakku 1,2 A, bei 1000 mAh wären es 1 A)</td><td data-label="HEISST">Der Chip braucht höchstens etwa 0,14 A, also weit darunter. Das Datenblatt unseres Akkus muss die 1 A noch bestätigen.</td></tr>
         <tr><th>Laden erlaubt</th><td data-label="ZAHL">0 bis 45 °C</td><td data-label="HEISST">Kälter nicht laden (Teil 5)</td></tr>
         <tr><th>Entladen erlaubt</th><td data-label="ZAHL">−20 bis 60 °C</td><td data-label="HEISST">Genau unser Kälteziel aus Kapitel 2</td></tr>
       </tbody>
@@ -288,7 +288,7 @@
       <p>Die 0,5 °C und 51 °C sind aus der Formel des Fühlers gerechnet. Das Lade-Modul hat kleine Abweichungen, je nach Stück liegt die Kälte-Grenze zwischen etwa −1 °C und +2,5 °C und die Wärme-Grenze zwischen etwa 47 °C und 55 °C. <span class="stempel s-geschaetzt">Geschätzt</span></p>
     </details>
     <div class="text">
-      <p><strong>Was man sieht:</strong> Kommt ein kalter Chip in die Ladebox, lädt er nicht. Die LED leuchtet dann dauernd rot (Firmware: Strom da, lädt aber nicht). Sobald der Akku über 0 °C warm ist, fängt er von selbst an und blinkt langsam grün. Darum sollen kalte Chips erst 30 Minuten im Warmen liegen (Kapitel 2). <span class="stempel s-entschieden">Entschieden</span></p>
+      <p><strong>Was man sieht:</strong> Kommt ein kalter Chip in die Ladebox, lädt er nicht. Die LED blinkt aber trotzdem langsam grün, als würde er laden. Das Lade-Modul meldet nämlich bei zu kalt weiter „ich lade“ (laut <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a>, Abschnitt 9.3.6). Sobald der Akku warm genug ist (etwa 0 °C, siehe oben), fängt er wirklich an. Darum sollen kalte Chips erst 30 Minuten im Warmen liegen (Kapitel 2). <span class="stempel s-entschieden">Entschieden</span></p>
       <p><strong>Die Lücke oben:</strong> Der Akku darf bis 45 °C laden, das Lade-Modul hört aber erst bei etwa 51 °C auf. Im normalen Betrieb wird es nie so warm. Die Ladebox darf aber nicht in die Sonne oder an eine Heizung. Das kommt in Kapitel 10 und 18. <span class="stempel s-entschieden">Entschieden</span></p>
     </div>
 
@@ -319,13 +319,14 @@
       <li>Der Akku hat 3,30 V.</li>
       <li>Das Lade-Modul kostet etwa 0,01 V. Es bleiben 3,29 V.</li>
       <li>Der Spannungsregler kostet beim Senden geschätzt etwa 0,2 V. Es bleiben etwa 3,1 V.</li>
-      <li>Das GPS braucht mindestens 2,7 V, das Funkmodul 2,0 V, der Bewegungssensor 1,71 V. Nach dieser Schätzung reichen 3,1 V. Messen müssen wir es trotzdem.</li>
+      <li>Das GPS braucht mindestens 2,7 V, das Funkmodul 2,0 V, der Bewegungssensor 1,71 V. Nach dieser Schätzung reichen 3,1 V.</li>
+      <li><strong>Wichtig:</strong> Die 0,01 V und 0,2 V sind nur Näherungen, keine garantierten Werte (siehe „Genauer“). Die 3,1 V sind also keine sichere Mindestspannung. Die echte Spannung messen wir am fertigen Chip. <span class="stempel s-geschaetzt">Geschätzt</span></li>
     </ol>
     <details class="genauer">
       <summary>Genauer: Woher die 0,01 V und 0,2 V kommen</summary>
       <p>Beim Senden fließen höchstens etwa 41 mA (GPS) + 87 mA (Funkmodul sendet, der Rechenteil ist darin schon enthalten) + 9 mA (LED, falls sie gerade leuchtet) = 137 mA, also rund 0,14 A.</p>
       <ul>
-        <li><strong>Spannungsregler:</strong> Laut <a href="https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Low-Quiescent-Current-LDO-20001826E.pdf">MCP1700 Datenblatt</a> verliert er bei 250 mA höchstens 0,35 V. Für weniger Strom nennt das Datenblatt keinen garantierten Höchstwert. Wir nehmen an, dass er im gleichen Verhältnis weniger verliert: 0,35 V × 140 mA ÷ 250 mA ≈ 0,2 V. Das ist eine Schätzung.</li>
+        <li><strong>Spannungsregler:</strong> Laut <a href="https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Low-Quiescent-Current-LDO-20001826E.pdf">MCP1700 Datenblatt</a> verliert er bei 250 mA höchstens 0,35 V. Für weniger Strom nennt das Datenblatt keinen garantierten Höchstwert. Wir nehmen an, dass er im gleichen Verhältnis weniger verliert: 0,35 V × 140 mA ÷ 250 mA ≈ 0,2 V. Das ist nur eine grobe Näherung: Das Datenblatt sagt nicht, dass der Verlust so gleichmäßig mit dem Strom kleiner wird.</li>
         <li><strong>Lade-Modul:</strong> Laut <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a> verliert es zwischen Akku und OUT höchstens 0,1 V bei 1 A. Auf 0,14 A heruntergerechnet (ebenfalls geschätzt): 0,1 V × 0,14 ≈ 0,014 V, also etwa 0,01 V.</li>
         <li><strong>Mindest-Spannungen:</strong> Funkmodul 2,0 V (<a href="https://docs.rakwireless.com/product-categories/wisduo/rak3172-module/datasheet/">RAK3172 Datenblatt</a>), Bewegungssensor 1,71 V (<a href="https://www.st.com/resource/en/datasheet/lis3dh.pdf">LIS3DH Datenblatt</a>), GPS 2,7 V (Kapitel 7). Der Akku-Messer hängt direkt am Akku, nicht am Regler.</li>
         <li>Ohne Senden fließen nur etwa 0,05 A. Dann verliert der Regler geschätzt nur etwa 0,07 V, und es kommen etwa 3,23 V an.</li>
@@ -353,7 +354,7 @@
       <h2 id="h-ergebnis">Das Ergebnis</h2>
     </header>
     <div class="ergebnis">
-      <ul><li>Der Chip braucht im Durchschnitt etwa 47,6 mA, fast alles davon das GPS (41 mA).</li><li>Im Warmen hält der Akku etwa 20 Stunden. Nach 8 Stunden sind noch etwa 60 % drin.</li><li>Geschätzt bleiben bei −10 °C etwa 30 %, bei −20 °C nur etwa 10 %. Der Chip hält dann einen Skitag, aber die Reserve fehlt. Darum: Chip in die Jacke. Gemessen wird das im Gefrierfach.</li><li>Geladen wird nur zwischen etwa 0 °C und 51 °C, dafür sorgt der Temperaturfühler. Ein kalter Chip leuchtet in der Ladebox rot, bis er warm ist.</li><li>Bei der Warnung „leer“ (3,30 V) kommen geschätzt noch etwa 3,1 V bei den Modulen an. Das würde reichen, gemessen ist es noch nicht.</li></ul>
+      <ul><li>Der Chip braucht im Durchschnitt etwa 47,6 mA, fast alles davon das GPS (41 mA).</li><li>Im Warmen hält der Akku etwa 20 Stunden. Nach 8 Stunden sind noch etwa 60 % drin.</li><li>Geschätzt bleiben bei −10 °C etwa 30 %, bei −20 °C nur etwa 10 %. Der Chip hält dann einen Skitag, aber die Reserve fehlt. Darum: Chip in die Jacke. Gemessen wird das im Gefrierfach.</li><li>Geladen wird nur zwischen etwa 0 °C und 51 °C, dafür sorgt der Temperaturfühler. Ein kalter Chip blinkt in der Ladebox grün, lädt aber erst, wenn er warm ist.</li><li>Bei der Warnung „leer“ (3,30 V) kommen geschätzt noch etwa 3,1 V bei den Modulen an. Das würde reichen, gemessen ist es noch nicht.</li></ul>
     </div>
   </section>
 
@@ -370,12 +371,12 @@
       <span class="mono">NACHWEISE</span>
       <h2 id="h-quellen">Quellen</h2>
     </header>
-    <ol class="quellen"><li><a href="https://cdn-shop.adafruit.com/product-files/258/C101-_Li-Polymer_503562_1200mAh_3.7V_with_PCM_APPROVED_8.18.pdf">Akku-Datenblatt PKCell 503562</a>: 3,0 V Entlade-Ende, 4,2 V Ladespannung, höchster Strom 1C, Laden 0–45 °C, Entladen −20–60 °C</li><li><a href="https://wiki.seeedstudio.com/get_start_l76k_gnss/">Seeed Wiki L76K</a>: 41 mA mit aktiver Antenne, Ruhezustand 360 µA</li><li><a href="https://docs.rakwireless.com/product-categories/wisduo/rak3172-module/datasheet/">RAK3172 Datenblatt</a>: Senden 87 mA bei 20 dBm, Empfangen 5,22 mA, Schlaf 1,69 µA, Spannung 2,0–3,6 V, Temperatur −20 bis 85 °C</li><li><a href="https://www.st.com/resource/en/datasheet/stm32wle5cc.pdf">STM32WLE5CC Datenblatt</a> (DS13105 Rev 12), Tabelle 37: Run-Modus bei 48 MHz 5,55 mA</li><li><a href="https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Low-Quiescent-Current-LDO-20001826E.pdf">MCP1700 Datenblatt</a>: Eigenverbrauch 1,6 µA, Spannungsverlust höchstens 350 mV bei 250 mA</li><li><a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a> (SLUS810N), Abschnitt 8.5: Ruhestrom 4,3 µA, Akku→OUT höchstens 100 mV bei 1 A, Fühlerstrom 75 µA, Grenzen 2,1 V und 0,3 V (0 °C und 50 °C mit 10-kΩ-Fühler)</li><li><a href="https://www.st.com/resource/en/datasheet/lis3dh.pdf">LIS3DH Datenblatt</a>, Tabelle 12: 4 µA bei 10 Hz</li><li>Chip-Software von Lukas (skitag-software, chip/skitag_chip): config.h (Takt 20 s, Antwort-Fenster 3 s, Grenzen 3,45 V und 3,30 V, 0,05 V Hysterese), anzeige.h (LED-Muster), sensoren.h (LIS3DH mit 10 Hz)</li><li>Kapitel 2 (Anforderungen Laufzeit und Kälte), Kapitel 3 (LED-Strom, Spannungsverlust), Kapitel 7 (Fühler 103AT-2, B = 3435 K)</li></ol>
+    <ol class="quellen"><li><a href="https://cdn-shop.adafruit.com/product-files/258/C101-_Li-Polymer_503562_1200mAh_3.7V_with_PCM_APPROVED_8.18.pdf">Akku-Datenblatt PKCell 503562</a>: 3,0 V Entlade-Ende, 4,2 V Ladespannung, höchster Dauer-Entladestrom 1C (bei 1200 mAh 1,2 A), mit Schutzschaltung (PCM, ohne Grenzwerte), Laden 0–45 °C, Entladen −20–60 °C</li><li><a href="https://wiki.seeedstudio.com/get_start_l76k_gnss/">Seeed Wiki L76K</a>: 41 mA mit aktiver Antenne, Ruhezustand 360 µA</li><li><a href="https://docs.rakwireless.com/product-categories/wisduo/rak3172-module/datasheet/">RAK3172 Datenblatt</a>: Senden 87 mA bei 20 dBm, Empfangen 5,22 mA, Schlaf 1,69 µA, Spannung 2,0–3,6 V, Temperatur −20 bis 85 °C</li><li><a href="https://www.st.com/resource/en/datasheet/stm32wle5cc.pdf">STM32WLE5CC Datenblatt</a> (DS13105 Rev 12), Tabelle 37: Run-Modus bei 48 MHz 5,55 mA</li><li><a href="https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Low-Quiescent-Current-LDO-20001826E.pdf">MCP1700 Datenblatt</a>: Eigenverbrauch 1,6 µA, Spannungsverlust höchstens 350 mV bei 250 mA</li><li><a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a> (SLUS810N), Abschnitt 8.5: Ruhestrom 4,3 µA, Akku→OUT höchstens 100 mV bei 1 A, Fühlerstrom 75 µA, Grenzen 2,1 V und 0,3 V (0 °C und 50 °C mit 10-kΩ-Fühler)</li><li><a href="https://www.st.com/resource/en/datasheet/lis3dh.pdf">LIS3DH Datenblatt</a>, Tabelle 12: 4 µA bei 10 Hz</li><li>Chip-Software von Lukas (skitag-software, chip/skitag_chip): config.h (Takt 20 s, Antwort-Fenster 3 s, Grenzen 3,45 V und 3,30 V, 0,05 V Hysterese), anzeige.h (LED-Muster), sensoren.h (LIS3DH mit 10 Hz)</li><li>Kapitel 2 (Anforderungen Laufzeit und Kälte), Kapitel 3 (LED-Strom, Spannungsverlust), Kapitel 7 (Fühler 103AT-2, B = 3435 K)</li></ol>
   </section>
 
   <nav class="blaettern" aria-label="Blättern">
     <a href="kapitel-08.html"><span class="mono">ZURÜCK</span><strong>08 Die Platine</strong></a>
-    <div class="weiter"><span class="mono">WEITER · KOMMT NOCH</span><strong>10 Laden</strong></div>
+    <a class="weiter" href="kapitel-10.html"><span class="mono">WEITER</span><strong>10 Laden</strong></a>
   </nav>
 
   <footer class="fuss">

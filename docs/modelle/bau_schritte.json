@@ -217,8 +217,8 @@
     "Such links daneben die Lötbrücke mit der Aufschrift <strong>THM</strong> (steht senkrecht). In der Anleitung von Adafruit heißt sie „THERM“."
    ],
    "tun_html": null,
-   "vorher": "Am Lade-Modul stellen wir zwei Dinge um: den Ladestrom und den Temperaturschutz. Dafür gibt es Lötbrücken: zwei goldene Flächen nebeneinander. Manche sind ab Werk mit einer ganz feinen Bahn verbunden, andere nicht.",
-   "fertig": "du alle vier Lötbrücken auf deinem Modul gefunden hast.",
+   "vorher": "Am Lade-Modul stellen wir drei Dinge um: den Ladestrom, den Temperaturschutz und (auf der Unterseite) den Strom aus dem Eingang. Dafür gibt es Lötbrücken: zwei goldene Flächen nebeneinander. Manche sind ab Werk mit einer ganz feinen Bahn verbunden, andere nicht.",
+   "fertig": "du alle vier Lötbrücken oben gefunden hast. Die zwei auf der Unterseite (EN1, EN2) kommen in B6.",
    "werkzeug": "",
    "material": "",
    "achtung": "",
@@ -291,20 +291,21 @@
   },
   {
    "nr": "B6",
-   "titel": "Kontrolle: Alle Brücken richtig?",
+   "titel": "Unterseite: EN1 und EN2 umstellen, dann alles kontrollieren",
    "tun": [
-    "<strong>1.0A</strong>: getrennt, piept nicht.",
-    "<strong>0.5A</strong>: mit Zinn verbunden, piept.",
-    "<strong>1.5A</strong>: nicht anfassen, bleibt offen.",
-    "<strong>THM</strong>: getrennt, piept nicht."
+    "Das Modul <strong>umdrehen</strong>, die Reihe mit den 11 Löchern bleibt unten. Etwas links von der Mitte siehst du zwei Lötbrücken mit je <strong>drei</strong> Flächen (orange umrandet im Bild): oben <strong>EN1</strong>, darunter <strong>EN2</strong>. Links steht <strong>High</strong>, rechts <strong>Low</strong>.",
+    "<strong>EN1</strong> (oben): die feine Bahn zwischen der Mitte und <strong>Low</strong> (rechts) durchtrennen, wie in B2. Dann die Mitte und <strong>High</strong> (links) mit einem kleinen Tropfen Zinn verbinden, wie in B4.",
+    "<strong>EN2</strong> (unten): genau umgekehrt. Die feine Bahn zwischen der Mitte und <strong>High</strong> (links) durchtrennen. Dann die Mitte und <strong>Low</strong> (rechts) mit Zinn verbinden.",
+    "Durchgang messen: EN1 Mitte–High piept, Mitte–Low nicht. EN2 Mitte–Low piept, Mitte–High nicht.",
+    "Das Modul wieder umdrehen und oben kontrollieren: <strong>1.0A</strong> getrennt, <strong>0.5A</strong> mit Zinn zu, <strong>1.5A</strong> offen, <strong>THM</strong> getrennt."
    ],
    "tun_html": null,
-   "vorher": "",
-   "fertig": "alle vier Punkte stimmen.",
-   "werkzeug": "",
+   "vorher": "Warum? Ab Werk darf das Modul viel mehr Strom aus dem Eingang ziehen, als der Qi-Empfänger schafft, und der Schutz für den Eingang ist aus. Mit EN1 auf High und EN2 auf Low nimmt es höchstens 500 mA, und der Schutz ist an (<a href=\"kapitel-10.html\">Kapitel 10</a>, Teil 2).",
+   "fertig": "EN1 nur Mitte–High piept, EN2 nur Mitte–Low piept und oben alle vier Brücken stimmen.",
+   "werkzeug": "Lupe, Cutter, Lötkolben, dünnes Lötzinn, Multimeter",
    "material": "",
-   "achtung": "",
-   "klappt_nicht": ""
+   "achtung": "Immer <strong>beide</strong> Brücken umstellen. Stehen beide auf High, schläft das Modul und lädt nie. Das Zinn darf <strong>nie alle drei</strong> Flächen verbinden: Dann ist OUT mit GND kurzgeschlossen.",
+   "klappt_nicht": "Zinn läuft über alle drei Flächen: mit Entlötlitze absaugen und neu machen. Eine Bahn piept noch: noch einmal vorsichtig ritzen."
   },
   {
    "nr": "B7",
@@ -423,14 +424,16 @@
     "Das GPS-Modul mit zwei Buchsen (je 7): <strong>R4 bis X4</strong> und <strong>R10 bis X10</strong>.",
     "Den Bewegungssensor mit zwei Buchsen (je 6): <strong>R13 bis W13</strong> und <strong>R18 bis W18</strong>.",
     "Die Buchse für den Akku-Messer (6) ohne Modul einsetzen: <strong>D18 bis I18</strong>.",
-    "Platine umdrehen und alle 50 Beinchen unten anlöten. Bei der Akku-Messer-Buchse erst ein Beinchen löten und prüfen, ob sie gerade steht.",
+    "Damit beim Umdrehen nichts herausfällt: über jedes Modul und über die Akku-Messer-Buchse einen Streifen Kapton-Band kleben, links und rechts an der Platine festdrücken.",
+    "Platine umdrehen und bei jeder Buchse zuerst nur <strong>ein</strong> Beinchen an einer Ecke löten. Umdrehen und schauen: Sitzt die Buchse flach und gerade? Wenn nicht: das Zinn wieder heiß machen und die Buchse zurechtdrücken (nur kurz und vorsichtig, Beinchen werden heiß). Dann die gegenüberliegende Ecke, dann den Rest. Zusammen 50 Beinchen.",
+    "Das Kapton-Band abziehen.",
     "Die Module wieder abziehen. Sie kommen erst in Teil G dazu."
    ],
    "tun_html": null,
    "vorher": "Tipp: Das Modul zum Löten in die Buchsen stecken. Dann sitzen die Buchsen gerade und genau im richtigen Abstand.",
    "fertig": "alle 7 Buchsen flach und gerade auf der Platine sitzen.",
    "werkzeug": "Lötkolben, dritte Hand",
-   "material": "7 Präzisions-Buchsenleisten",
+   "material": "7 Präzisions-Buchsenleisten, Kapton-Band",
    "achtung": "Beim Bewegungssensor nur die aktuelle Version (Nr. 2809, zwei Reihen mit je 6 Stiften). Die alte mit 8 Stiften in einer Reihe passt nicht.",
    "klappt_nicht": ""
   },
@@ -444,7 +447,8 @@
     "<strong>1 kΩ</strong> (PGOOD) von E6 nach A6.",
     "<strong>1 kΩ</strong> (CHG) von I8 nach E8.",
     "<strong>10 kΩ</strong> (BOOT0) von M13 nach P13.",
-    "Platine umdrehen, unten löten und die Beinchen kurz abzwicken."
+    "Platine umdrehen. Damit kein Widerstand herausfällt: die zwei Beinchen unten leicht schräg nach außen biegen, wie bei einem Kleiderbügel. Immer <strong>entlang des Kupferstreifens</strong> biegen (im Bild nach oben oder unten), nie zur Seite auf den Nachbarstreifen und nie über einen Schnitt.",
+    "Unten löten und die Beinchen knapp über der Lötstelle abzwicken."
    ],
    "tun_html": null,
    "vorher": "Kleine Widerstände (0,25 W) flach und waagrecht auflegen, denn darüber kommt noch ein Modul. Die Richtung ist egal. Farbringe bei 4 Ringen: 1 kΩ braun-schwarz-rot, 150 Ω braun-grün-braun, 10 kΩ braun-schwarz-orange. Hat dein Widerstand 5 Ringe, stimmen diese Farben nicht. Am sichersten: jeden Widerstand vorher mit dem Multimeter (Ω) messen.",
@@ -463,7 +467,8 @@
     "<strong>Diode</strong> 1N4148 von N19 nach Q19. Der Ring zeigt nach rechts, zur OUT-Leiste.",
     "<strong>Kondensator</strong> 1 µF (Eingang) in P3 und Q3, flach umbiegen.",
     "<strong>Kondensator</strong> 1 µF (Ausgang) in V8 und W8, flach umbiegen.",
-    "Platine umdrehen und unten löten."
+    "Diode und Kondensatoren: Beinchen unten leicht schräg biegen, entlang des Streifens (wie bei D6). Regler und Transistor: einen Streifen Kapton-Band darüberkleben, dann fallen sie nicht heraus.",
+    "Platine umdrehen, bei Regler und Transistor zuerst nur das <strong>mittlere</strong> Beinchen löten und prüfen, ob das Teil gerade steht. Dann den Rest löten, Beinchen abzwicken, Kapton-Band abziehen."
    ],
    "tun_html": null,
    "vorher": "Regler und Transistor sind etwa 5 mm hoch. Darum stehen sie dort, wo kein Modul darüber liegt.",
@@ -477,7 +482,7 @@
    "nr": "D8",
    "titel": "19 Drahtbrücken, alle waagrecht",
    "tun": null,
-   "tun_html": "<table class=\"tabelle abhaken\"><thead><tr><th>Verbindung</th><th>von – bis</th><th>Länge</th><th>✓</th></tr></thead><tbody>\n        <tr><th>3,3 V</th><td>R1 – V1</td><td>10 mm</td><td><input type=\"checkbox\" aria-label=\"R1 V1\"></td></tr>\n        <tr><th>SCL</th><td>G2 – O2</td><td>20 mm</td><td><input type=\"checkbox\" aria-label=\"G2 O2\"></td></tr>\n        <tr><th>3,3 V</th><td>D3 – N3</td><td>25 mm</td><td><input type=\"checkbox\" aria-label=\"D3 N3\"></td></tr>\n        <tr><th>SDA</th><td>B4 – F4</td><td>10 mm</td><td><input type=\"checkbox\" aria-label=\"B4 F4\"></td></tr>\n        <tr><th>PA14 (CHG)</th><td>I4 – K4</td><td>5 mm</td><td><input type=\"checkbox\" aria-label=\"I4 K4\"></td></tr>\n        <tr><th>PA13 (PGOOD)</th><td>E5 – J5</td><td>13 mm</td><td><input type=\"checkbox\" aria-label=\"E5 J5\"></td></tr>\n        <tr><th>3,3 V</th><td>N5 – V5</td><td>20 mm</td><td><input type=\"checkbox\" aria-label=\"N5 V5\"></td></tr>\n        <tr><th>GND</th><td>P6 – W6</td><td>18 mm</td><td><input type=\"checkbox\" aria-label=\"P6 W6\"></td></tr>\n        <tr><th>GPS → Funkmodul</th><td>J7 – R7</td><td>20 mm</td><td><input type=\"checkbox\" aria-label=\"J7 R7\"></td></tr>\n        <tr><th>Funkmodul → GPS</th><td>K9 – R9</td><td>18 mm</td><td><input type=\"checkbox\" aria-label=\"K9 R9\"></td></tr>\n        <tr><th>GND</th><td>L11 – P11</td><td>10 mm</td><td><input type=\"checkbox\" aria-label=\"L11 P11\"></td></tr>\n        <tr><th>3,3 V</th><td>N12 – W12</td><td>23 mm</td><td><input type=\"checkbox\" aria-label=\"N12 W12\"></td></tr>\n        <tr><th>SDA</th><td>B14 – G14</td><td>13 mm</td><td><input type=\"checkbox\" aria-label=\"B14 G14\"></td></tr>\n        <tr><th>SCL</th><td>O14 – T14</td><td>13 mm</td><td><input type=\"checkbox\" aria-label=\"O14 T14\"></td></tr>\n        <tr><th>GND</th><td>P15 – U15</td><td>13 mm</td><td><input type=\"checkbox\" aria-label=\"P15 U15\"></td></tr>\n        <tr><th>SDA</th><td>G16 – S16</td><td>30 mm</td><td><input type=\"checkbox\" aria-label=\"G16 S16\"></td></tr>\n        <tr><th>SCL</th><td>F17 – O17</td><td>23 mm</td><td><input type=\"checkbox\" aria-label=\"F17 O17\"></td></tr>\n        <tr><th>Basis Transistor</th><td>J18 – M18</td><td>8 mm</td><td><input type=\"checkbox\" aria-label=\"J18 M18\"></td></tr>\n        <tr><th>GND</th><td>E19 – L19</td><td>18 mm</td><td><input type=\"checkbox\" aria-label=\"E19 L19\"></td></tr>\n      </tbody></table>\n      <ol class=\"tun\"><li>Isolierten Draht auf Länge schneiden und an beiden Enden kurz abisolieren.</li><li>Von oben durch die zwei Löcher stecken. Alle Brücken liegen waagrecht, keine kreuzt eine andere.</li><li>Flach auf die Platine drücken, denn darüber kommen die Module.</li><li>Platine umdrehen und unten löten.</li></ol>",
+   "tun_html": "<table class=\"tabelle abhaken\"><thead><tr><th>Verbindung</th><th>von – bis</th><th>Länge</th><th>✓</th></tr></thead><tbody>\n        <tr><th>3,3 V</th><td>R1 – V1</td><td>10 mm</td><td><input type=\"checkbox\" aria-label=\"R1 V1\"></td></tr>\n        <tr><th>SCL</th><td>G2 – O2</td><td>20 mm</td><td><input type=\"checkbox\" aria-label=\"G2 O2\"></td></tr>\n        <tr><th>3,3 V</th><td>D3 – N3</td><td>25 mm</td><td><input type=\"checkbox\" aria-label=\"D3 N3\"></td></tr>\n        <tr><th>SDA</th><td>B4 – F4</td><td>10 mm</td><td><input type=\"checkbox\" aria-label=\"B4 F4\"></td></tr>\n        <tr><th>PA14 (CHG)</th><td>I4 – K4</td><td>5 mm</td><td><input type=\"checkbox\" aria-label=\"I4 K4\"></td></tr>\n        <tr><th>PA13 (PGOOD)</th><td>E5 – J5</td><td>13 mm</td><td><input type=\"checkbox\" aria-label=\"E5 J5\"></td></tr>\n        <tr><th>3,3 V</th><td>N5 – V5</td><td>20 mm</td><td><input type=\"checkbox\" aria-label=\"N5 V5\"></td></tr>\n        <tr><th>GND</th><td>P6 – W6</td><td>18 mm</td><td><input type=\"checkbox\" aria-label=\"P6 W6\"></td></tr>\n        <tr><th>GPS → Funkmodul</th><td>J7 – R7</td><td>20 mm</td><td><input type=\"checkbox\" aria-label=\"J7 R7\"></td></tr>\n        <tr><th>Funkmodul → GPS</th><td>K9 – R9</td><td>18 mm</td><td><input type=\"checkbox\" aria-label=\"K9 R9\"></td></tr>\n        <tr><th>GND</th><td>L11 – P11</td><td>10 mm</td><td><input type=\"checkbox\" aria-label=\"L11 P11\"></td></tr>\n        <tr><th>3,3 V</th><td>N12 – W12</td><td>23 mm</td><td><input type=\"checkbox\" aria-label=\"N12 W12\"></td></tr>\n        <tr><th>SDA</th><td>B14 – G14</td><td>13 mm</td><td><input type=\"checkbox\" aria-label=\"B14 G14\"></td></tr>\n        <tr><th>SCL</th><td>O14 – T14</td><td>13 mm</td><td><input type=\"checkbox\" aria-label=\"O14 T14\"></td></tr>\n        <tr><th>GND</th><td>P15 – U15</td><td>13 mm</td><td><input type=\"checkbox\" aria-label=\"P15 U15\"></td></tr>\n        <tr><th>SDA</th><td>G16 – S16</td><td>30 mm</td><td><input type=\"checkbox\" aria-label=\"G16 S16\"></td></tr>\n        <tr><th>SCL</th><td>F17 – O17</td><td>23 mm</td><td><input type=\"checkbox\" aria-label=\"F17 O17\"></td></tr>\n        <tr><th>Basis Transistor</th><td>J18 – M18</td><td>8 mm</td><td><input type=\"checkbox\" aria-label=\"J18 M18\"></td></tr>\n        <tr><th>GND</th><td>E19 – L19</td><td>18 mm</td><td><input type=\"checkbox\" aria-label=\"E19 L19\"></td></tr>\n      </tbody></table>\n      <ol class=\"tun\"><li>Isolierten Draht auf Länge schneiden und an beiden Enden kurz abisolieren.</li><li>Von oben durch die zwei Löcher stecken. Alle Brücken liegen waagrecht, keine kreuzt eine andere.</li><li>Flach auf die Platine drücken, denn darüber kommen die Module.</li><li>Unten die zwei Drahtenden leicht schräg biegen, entlang des Streifens (wie bei D6). Dann fällt die Brücke beim Umdrehen nicht heraus.</li><li>Platine umdrehen, unten löten, Enden abzwicken.</li></ol>",
    "vorher": "Eine Drahtbrücke verbindet zwei Streifen, wie eine Sprosse an einer Leiter. Im Bild haben die Brücken Farben: rot 3,3 V, schwarz GND, blau SDA, gelb SCL, grün Signale. So prüfst du sie leichter.",
    "fertig": "alle 19 Brücken flach liegen und unten gelötet sind.",
    "werkzeug": "Abisolierzange, Seitenschneider, Lötkolben",

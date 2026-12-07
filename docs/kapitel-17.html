@@ -210,9 +210,9 @@
       <div class="m-kopf"><p class="s-nr">B1</p><h3>Das Lade-Modul kennenlernen</h3></div>
       <div class="m-bilder"><figure><a href="bilder/k17_g_lade_uebersicht.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_lade_uebersicht.svg" alt="Lade-Modul von oben, alle Teile beschriftet" loading="lazy" width="1100" height="650"></a><figcaption>Gezeichnet nach der Original-Platinendatei von Adafruit</figcaption></figure></div>
       <div class="m-text">
-        <p>Am Lade-Modul stellen wir zwei Dinge um: den Ladestrom und den Temperaturschutz. Dafür gibt es <span class="wort" data-wort="Lötbrücken" data-erklaerung="Je zwei kleine Lötflächen nebeneinander auf einer Platine. Mit Zinn verbunden oder durchtrennt stellt man damit etwas ein.">Lötbrücken</span>: zwei goldene Flächen nebeneinander. Manche sind ab Werk mit einer ganz feinen Bahn verbunden, andere nicht.</p>
+        <p>Am Lade-Modul stellen wir drei Dinge um: den Ladestrom, den Temperaturschutz und (auf der Unterseite) den Strom aus dem Eingang. Dafür gibt es <span class="wort" data-wort="Lötbrücken" data-erklaerung="Je zwei kleine Lötflächen nebeneinander auf einer Platine. Mit Zinn verbunden oder durchtrennt stellt man damit etwas ein.">Lötbrücken</span>: zwei goldene Flächen nebeneinander. Manche sind ab Werk mit einer ganz feinen Bahn verbunden, andere nicht.</p>
         <ol class="tun"><li>Leg das Lade-Modul so hin wie im Bild: die Reihe mit den 11 Löchern unten.</li><li>Such die drei Lötbrücken mit der Aufschrift <strong>0.5A</strong>, <strong>1.0A</strong> und <strong>1.5A</strong>.</li><li>Such links daneben die Lötbrücke mit der Aufschrift <strong>THM</strong> (steht senkrecht). In der Anleitung von Adafruit heißt sie „THERM“.</li></ol>
-        <p class="fertig">du alle vier Lötbrücken auf deinem Modul gefunden hast.</p>
+        <p class="fertig">du alle vier Lötbrücken oben gefunden hast. Die zwei auf der Unterseite (EN1, EN2) kommen in B6.</p>
         
       </div>
     </article>
@@ -257,13 +257,13 @@
       </div>
     </article>
     <article class="mini" id="s-b6">
-      <div class="m-kopf"><p class="s-nr">B6</p><h3>Kontrolle: Alle Brücken richtig?</h3></div>
-      <div class="m-bilder"><figure><a href="bilder/k17_g_lade_fertig.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_lade_fertig.svg" alt="Lade-Modul mit fertig eingestellten Brücken" loading="lazy" width="640" height="738"></a></figure></div>
+      <div class="m-kopf"><p class="s-nr">B6</p><h3>Unterseite: EN1 und EN2 umstellen, dann alles kontrollieren</h3></div>
+      <div class="m-bilder"><figure><a href="bilder/k17_g_lade_en.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img src="bilder/k17_g_lade_en.svg" alt="Unterseite des Lade-Moduls: Lötbrücken EN1 und EN2 vorher und nachher" loading="lazy" width="940" height="640"></a></figure></div>
       <div class="m-text">
-        
-        <ol class="tun"><li><strong>1.0A</strong>: getrennt, piept nicht.</li><li><strong>0.5A</strong>: mit Zinn verbunden, piept.</li><li><strong>1.5A</strong>: nicht anfassen, bleibt offen.</li><li><strong>THM</strong>: getrennt, piept nicht.</li></ol>
-        <p class="fertig">alle vier Punkte stimmen.</p>
-        
+        <p>Warum? Ab Werk darf das Modul viel mehr Strom aus dem Eingang ziehen, als der Qi-Empfänger schafft, und der Schutz für den Eingang ist aus. Mit EN1 auf High und EN2 auf Low nimmt es höchstens 500 mA, und der Schutz ist an (<a href="kapitel-10.html">Kapitel 10</a>, Teil 2).</p>
+        <ol class="tun"><li>Das Modul <strong>umdrehen</strong>, die Reihe mit den 11 Löchern bleibt unten. Etwas links von der Mitte siehst du zwei Lötbrücken mit je <strong>drei</strong> Flächen (orange umrandet im Bild): oben <strong>EN1</strong>, darunter <strong>EN2</strong>. Links steht <strong>High</strong>, rechts <strong>Low</strong>.</li><li><strong>EN1</strong> (oben): die feine Bahn zwischen der Mitte und <strong>Low</strong> (rechts) durchtrennen, wie in B2. Dann die Mitte und <strong>High</strong> (links) mit einem kleinen Tropfen Zinn verbinden, wie in B4.</li><li><strong>EN2</strong> (unten): genau umgekehrt. Die feine Bahn zwischen der Mitte und <strong>High</strong> (links) durchtrennen. Dann die Mitte und <strong>Low</strong> (rechts) mit Zinn verbinden.</li><li>Durchgang messen: EN1 Mitte–High piept, Mitte–Low nicht. EN2 Mitte–Low piept, Mitte–High nicht.</li><li>Das Modul wieder umdrehen und oben kontrollieren: <strong>1.0A</strong> getrennt, <strong>0.5A</strong> mit Zinn zu, <strong>1.5A</strong> offen, <strong>THM</strong> getrennt.</li></ol>
+        <p class="fertig">EN1 nur Mitte–High piept, EN2 nur Mitte–Low piept und oben alle vier Brücken stimmen.</p>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Lupe, Cutter, Lötkolben, dünnes Lötzinn, Multimeter</dd><dt class="achtung">ACHTUNG</dt><dd>Immer <strong>beide</strong> Brücken umstellen. Stehen beide auf High, schläft das Modul und lädt nie. Das Zinn darf <strong>nie alle drei</strong> Flächen verbinden: Dann ist OUT mit GND kurzgeschlossen.</dd><dt>KLAPPT NICHT?</dt><dd>Zinn läuft über alle drei Flächen: mit Entlötlitze absaugen und neu machen. Eine Bahn piept noch: noch einmal vorsichtig ritzen.</dd></dl>
       </div>
     </article>
     <article class="mini" id="s-b7">
@@ -384,9 +384,9 @@
       
       <div class="m-text">
         <p>Tipp: Das Modul zum Löten in die Buchsen stecken. Dann sitzen die Buchsen gerade und genau im richtigen Abstand.</p>
-        <ol class="tun"><li>Das Funkmodul in seine zwei Buchsen (je 9) stecken und auf die Platine setzen: <strong>F1 bis N1</strong> und <strong>F10 bis N10</strong>.</li><li>Das GPS-Modul mit zwei Buchsen (je 7): <strong>R4 bis X4</strong> und <strong>R10 bis X10</strong>.</li><li>Den Bewegungssensor mit zwei Buchsen (je 6): <strong>R13 bis W13</strong> und <strong>R18 bis W18</strong>.</li><li>Die Buchse für den Akku-Messer (6) ohne Modul einsetzen: <strong>D18 bis I18</strong>.</li><li>Platine umdrehen und alle 50 Beinchen unten anlöten. Bei der Akku-Messer-Buchse erst ein Beinchen löten und prüfen, ob sie gerade steht.</li><li>Die Module wieder abziehen. Sie kommen erst in Teil G dazu.</li></ol>
+        <ol class="tun"><li>Das Funkmodul in seine zwei Buchsen (je 9) stecken und auf die Platine setzen: <strong>F1 bis N1</strong> und <strong>F10 bis N10</strong>.</li><li>Das GPS-Modul mit zwei Buchsen (je 7): <strong>R4 bis X4</strong> und <strong>R10 bis X10</strong>.</li><li>Den Bewegungssensor mit zwei Buchsen (je 6): <strong>R13 bis W13</strong> und <strong>R18 bis W18</strong>.</li><li>Die Buchse für den Akku-Messer (6) ohne Modul einsetzen: <strong>D18 bis I18</strong>.</li><li>Damit beim Umdrehen nichts herausfällt: über jedes Modul und über die Akku-Messer-Buchse einen Streifen Kapton-Band kleben, links und rechts an der Platine festdrücken.</li><li>Platine umdrehen und bei jeder Buchse zuerst nur <strong>ein</strong> Beinchen an einer Ecke löten. Umdrehen und schauen: Sitzt die Buchse flach und gerade? Wenn nicht: das Zinn wieder heiß machen und die Buchse zurechtdrücken (nur kurz und vorsichtig, Beinchen werden heiß). Dann die gegenüberliegende Ecke, dann den Rest. Zusammen 50 Beinchen.</li><li>Das Kapton-Band abziehen.</li><li>Die Module wieder abziehen. Sie kommen erst in Teil G dazu.</li></ol>
         <p class="fertig">alle 7 Buchsen flach und gerade auf der Platine sitzen.</p>
-        <dl class="kasten"><dt>WERKZEUG</dt><dd>Lötkolben, dritte Hand</dd><dt>MATERIAL</dt><dd>7 Präzisions-Buchsenleisten</dd><dt class="achtung">ACHTUNG</dt><dd>Beim Bewegungssensor nur die aktuelle Version (Nr. 2809, zwei Reihen mit je 6 Stiften). Die alte mit 8 Stiften in einer Reihe passt nicht.</dd></dl>
+        <dl class="kasten"><dt>WERKZEUG</dt><dd>Lötkolben, dritte Hand</dd><dt>MATERIAL</dt><dd>7 Präzisions-Buchsenleisten, Kapton-Band</dd><dt class="achtung">ACHTUNG</dt><dd>Beim Bewegungssensor nur die aktuelle Version (Nr. 2809, zwei Reihen mit je 6 Stiften). Die alte mit 8 Stiften in einer Reihe passt nicht.</dd></dl>
       </div>
     </article>
     <article class="mini ohne-bild" id="s-d6">
@@ -394,7 +394,7 @@
       
       <div class="m-text">
         <p>Kleine Widerstände (0,25 W) flach und waagrecht auflegen, denn darüber kommt noch ein Modul. Die Richtung ist egal. Farbringe bei 4 Ringen: 1 kΩ braun-schwarz-rot, 150 Ω braun-grün-braun, 10 kΩ braun-schwarz-orange. Hat dein Widerstand 5 Ringe, stimmen diese Farben nicht. Am sichersten: jeden Widerstand vorher mit dem Multimeter (Ω) messen.</p>
-        <ol class="tun"><li><strong>1 kΩ</strong> (Motor) von F13 nach J13.</li><li><strong>150 Ω</strong> (LED grün) von G7 nach C7.</li><li><strong>150 Ω</strong> (LED rot) von H15 nach E15.</li><li><strong>1 kΩ</strong> (PGOOD) von E6 nach A6.</li><li><strong>1 kΩ</strong> (CHG) von I8 nach E8.</li><li><strong>10 kΩ</strong> (BOOT0) von M13 nach P13.</li><li>Platine umdrehen, unten löten und die Beinchen kurz abzwicken.</li></ol>
+        <ol class="tun"><li><strong>1 kΩ</strong> (Motor) von F13 nach J13.</li><li><strong>150 Ω</strong> (LED grün) von G7 nach C7.</li><li><strong>150 Ω</strong> (LED rot) von H15 nach E15.</li><li><strong>1 kΩ</strong> (PGOOD) von E6 nach A6.</li><li><strong>1 kΩ</strong> (CHG) von I8 nach E8.</li><li><strong>10 kΩ</strong> (BOOT0) von M13 nach P13.</li><li>Platine umdrehen. Damit kein Widerstand herausfällt: die zwei Beinchen unten leicht schräg nach außen biegen, wie bei einem Kleiderbügel. Immer <strong>entlang des Kupferstreifens</strong> biegen (im Bild nach oben oder unten), nie zur Seite auf den Nachbarstreifen und nie über einen Schnitt.</li><li>Unten löten und die Beinchen knapp über der Lötstelle abzwicken.</li></ol>
         <p class="fertig">alle 6 Widerstände flach liegen und unten gelötet sind.</p>
         <dl class="kasten"><dt>WERKZEUG</dt><dd>Lötkolben, Seitenschneider</dd><dt>MATERIAL</dt><dd>3 × 1 kΩ, 2 × 150 Ω, 1 × 10 kΩ</dd></dl>
       </div>
@@ -404,7 +404,7 @@
       
       <div class="m-text">
         <p>Regler und Transistor sind etwa 5 mm hoch. Darum stehen sie dort, wo kein Modul darüber liegt.</p>
-        <ol class="tun"><li><strong>Regler</strong> MCP1700 in P2, Q2, R2. Flache Seite zu dir (im Bild nach unten). Von links: GND, IN, OUT.</li><li><strong>Transistor</strong> BC337 in L15, M15, N15. Flache Seite von dir weg (im Bild nach oben). Von links: Emitter, Basis, Kollektor.</li><li><strong>Diode</strong> 1N4148 von N19 nach Q19. Der Ring zeigt nach rechts, zur OUT-Leiste.</li><li><strong>Kondensator</strong> 1 µF (Eingang) in P3 und Q3, flach umbiegen.</li><li><strong>Kondensator</strong> 1 µF (Ausgang) in V8 und W8, flach umbiegen.</li><li>Platine umdrehen und unten löten.</li></ol>
+        <ol class="tun"><li><strong>Regler</strong> MCP1700 in P2, Q2, R2. Flache Seite zu dir (im Bild nach unten). Von links: GND, IN, OUT.</li><li><strong>Transistor</strong> BC337 in L15, M15, N15. Flache Seite von dir weg (im Bild nach oben). Von links: Emitter, Basis, Kollektor.</li><li><strong>Diode</strong> 1N4148 von N19 nach Q19. Der Ring zeigt nach rechts, zur OUT-Leiste.</li><li><strong>Kondensator</strong> 1 µF (Eingang) in P3 und Q3, flach umbiegen.</li><li><strong>Kondensator</strong> 1 µF (Ausgang) in V8 und W8, flach umbiegen.</li><li>Diode und Kondensatoren: Beinchen unten leicht schräg biegen, entlang des Streifens (wie bei D6). Regler und Transistor: einen Streifen Kapton-Band darüberkleben, dann fallen sie nicht heraus.</li><li>Platine umdrehen, bei Regler und Transistor zuerst nur das <strong>mittlere</strong> Beinchen löten und prüfen, ob das Teil gerade steht. Dann den Rest löten, Beinchen abzwicken, Kapton-Band abziehen.</li></ol>
         <p class="fertig">alle fünf Teile richtig herum sitzen und unten gelötet sind.</p>
         <dl class="kasten"><dt>WERKZEUG</dt><dd>Lötkolben, Seitenschneider</dd><dt class="achtung">ACHTUNG</dt><dd>Hier ist die Richtung wichtig. Falsch herum eingelötet funktionieren Regler, Transistor und Diode nicht.</dd></dl>
       </div>
@@ -435,7 +435,7 @@
         <tr><th>Basis Transistor</th><td>J18 – M18</td><td>8 mm</td><td><input type="checkbox" aria-label="J18 M18"></td></tr>
         <tr><th>GND</th><td>E19 – L19</td><td>18 mm</td><td><input type="checkbox" aria-label="E19 L19"></td></tr>
       </tbody></table>
-      <ol class="tun"><li>Isolierten Draht auf Länge schneiden und an beiden Enden kurz abisolieren.</li><li>Von oben durch die zwei Löcher stecken. Alle Brücken liegen waagrecht, keine kreuzt eine andere.</li><li>Flach auf die Platine drücken, denn darüber kommen die Module.</li><li>Platine umdrehen und unten löten.</li></ol>
+      <ol class="tun"><li>Isolierten Draht auf Länge schneiden und an beiden Enden kurz abisolieren.</li><li>Von oben durch die zwei Löcher stecken. Alle Brücken liegen waagrecht, keine kreuzt eine andere.</li><li>Flach auf die Platine drücken, denn darüber kommen die Module.</li><li>Unten die zwei Drahtenden leicht schräg biegen, entlang des Streifens (wie bei D6). Dann fällt die Brücke beim Umdrehen nicht heraus.</li><li>Platine umdrehen, unten löten, Enden abzwicken.</li></ol>
         <p class="fertig">alle 19 Brücken flach liegen und unten gelötet sind.</p>
         <dl class="kasten"><dt>WERKZEUG</dt><dd>Abisolierzange, Seitenschneider, Lötkolben</dd><dt>MATERIAL</dt><dd>isolierter Draht (Schaltdraht)</dd></dl>
       </div>
@@ -812,7 +812,7 @@
       <h2 id="h-ergebnis">Das Ergebnis</h2>
     </header>
     <div class="ergebnis">
-      <ul><li>Neun Teile von A bis I, zusammen 50 kleine Schritte. Jeder hat eine Erklärung und ein „Fertig, wenn“, fast jeder ein Bild.</li><li>Lade-Modul: Bahn bei 1.0A trennen, 0.5A mit Zinn schließen, THM trennen, Fühler an THERM und GND.</li><li>Alle 11 Kabel nach dem Kabelplan. Den Knopf zuerst in den Deckel, dann anlöten. Den Akku vorher auf Polung messen.</li><li>Erst testen bei offenem Gehäuse, dann von hinten nach vorne einbauen.</li></ul>
+      <ul><li>Neun Teile von A bis I, zusammen 50 kleine Schritte. Jeder hat eine Erklärung und ein „Fertig, wenn“, fast jeder ein Bild.</li><li>Lade-Modul: Bahn bei 1.0A trennen, 0.5A mit Zinn schließen, THM trennen, unten EN1 auf High und EN2 auf Low, Fühler an THERM und GND.</li><li>Alle 11 Kabel nach dem Kabelplan. Den Knopf zuerst in den Deckel, dann anlöten. Den Akku vorher auf Polung messen.</li><li>Erst testen bei offenem Gehäuse, dann von hinten nach vorne einbauen.</li></ul>
     </div>
   </section>
 
@@ -829,7 +829,7 @@
       <span class="mono">NACHWEISE</span>
       <h2 id="h-quellen">Quellen</h2>
     </header>
-    <ol class="quellen"><li><a href="https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout/pinouts">Adafruit Anleitung BQ24074</a>: Lötbrücken 0.5/1.0/1.5A, THERM-Brücke und Temperaturfühler</li><li><a href="https://github.com/adafruit/Adafruit-BQ24074-Charger-PCB">Adafruit Platinendatei BQ24074</a>: Lage und Aufschrift der Lötbrücken (THM, 0.5A, 1.0A, 1.5A) für die Zeichnungen</li><li><a href="https://learn.adafruit.com/adafruit-max17048-lipoly-liion-fuel-gauge-and-battery-monitor/pinouts">Adafruit Anleitung MAX17048</a>: zwei gleichwertige Akku-Buchsen</li><li>Kapitel 7 (Schaltplan), Kapitel 8 (Platine, Kabel-Nummern), Kapitel 15 (Gehäuse), Kapitel 16 (Werkzeug)</li></ol>
+    <ol class="quellen"><li><a href="https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout/pinouts">Adafruit Anleitung BQ24074</a>: Lötbrücken 0.5/1.0/1.5A, THERM-Brücke und Temperaturfühler, EN1/EN2 (EN1 High + EN2 Low = 500 mA)</li><li><a href="https://github.com/adafruit/Adafruit-BQ24074-Charger-PCB">Adafruit Platinendatei BQ24074</a>: Lage und Aufschrift der Lötbrücken (THM, 0.5A, 1.0A, 1.5A; unten SJ2 = EN1, SJ1 = EN2, ab Werk EN1 Low und EN2 High) für die Zeichnungen</li><li><a href="https://learn.adafruit.com/adafruit-max17048-lipoly-liion-fuel-gauge-and-battery-monitor/pinouts">Adafruit Anleitung MAX17048</a>: zwei gleichwertige Akku-Buchsen</li><li>Kapitel 7 (Schaltplan), Kapitel 8 (Platine, Kabel-Nummern), Kapitel 15 (Gehäuse), Kapitel 16 (Werkzeug)</li></ol>
   </section>
 
   <nav class="blaettern" aria-label="Blättern">

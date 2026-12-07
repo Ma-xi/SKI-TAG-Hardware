@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kapitel 10 · Laden · SkiTag Werkstattbuch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="werkbank.css">
+<script src="thema.js"></script>
+<script src="kapitel-leiste.js" defer></script>
+<script src="sprung.js" defer></script>
+<script src="begriffe.js" defer></script>
+
+<style>
+  .karten-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; }
+  .teil-karte h3 { font-size: 18px; margin: 0 0 6px; }
+  .teil-karte p { margin: 0 0 6px; }
+  .teil-karte img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--linie); margin-bottom: 10px; }
+  .teil-karte .mono { font-size: 12px; color: var(--tinte-3); }
+  .bauschritt { background: var(--karte); border: 1.5px solid var(--tinte); border-left: 6px solid var(--signal); padding: 14px 18px; display: grid; gap: 10px; max-width: 52em; margin-bottom: 16px; }
+  .bauschritt h3 { font-size: 21px; margin: 0; }
+  .bauschritt .s-nr { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--signal-tinte); margin: 0; }
+  .bauschritt ol, .bauschritt ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; }
+  .kasten { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; border-top: 1px dashed var(--linie); padding-top: 10px; }
+  .kasten dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--tinte-3); padding-top: 3px; }
+  .kasten dd { margin: 0; }
+  .kasten dt.achtung { color: var(--signal-tinte); }
+  .bild-breit { display: block; width: 100%; max-width: 760px; height: auto; background: #fff; border: 1px solid var(--linie); }
+  .abhaken td:last-child, .abhaken th:last-child { width: 3em; text-align: center; }
+  .abhaken input { width: 20px; height: 20px; accent-color: var(--signal); }
+  .download a { font-weight: 600; }
+  @media (max-width: 560px) { .kasten { grid-template-columns: minmax(0, 1fr); gap: 2px; } .kasten dd { margin-bottom: 6px; } }
+</style>
+
+<div class="blatt">
+
+  <div class="kopf">
+    <div class="leiste">
+      <a class="marke mono" href="index.html">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="var(--signal)"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#fff" stroke-width="2"/></svg>
+        SkiTag · Hardware-Buch
+      </a>
+      <button class="thema mono" type="button" hidden></button>
+    </div>
+    <div class="schriftfeld" aria-label="Angaben zu diesem Blatt">
+      <div>Blatt</div><div>10 · Laden</div>
+      <div>Bereich</div><div>Energie</div>
+      <div>Stand</div><div>07.12.2026</div>
+    </div>
+  </div>
+
+  <div class="kap-titel">
+    <div>
+      <p class="kap-nr">KAP. 10 · ENERGIE</p>
+      <h1>Laden</h1>
+      <p class="einstieg">Wie der Chip ohne Kabel Strom bekommt, wie lange ein leerer Akku braucht, bis er voll ist, und was die LED in der Ladebox zeigt. Am Ende: was die Ladebox mit 6 Plätzen braucht und wie man sicher lädt.</p>
+      <p class="lesezeit mono">Eilig? Die Kurzfassung steht unten unter <a href="#ergebnis">„Das Ergebnis“</a>.</p>
+    </div>
+    <figure class="zeichnung">
+      <svg viewBox="0 0 460 400" role="img" aria-labelledby="zt zd">
+        <title id="zt">Explosionszeichnung des Chips</title>
+        <desc id="zd">Die Schichten des Chips. Orange sind Qi-Empfänger und Lade-Modul.</desc>
+        <line class="z-hilfe" x1="150" y1="18" x2="150" y2="372"/>
+        <g class="z-blass">
+          <rect class="z-modul" x="122" y="26" width="56" height="10" rx="5"/>
+          <rect class="z-flaeche" x="136" y="14" width="28" height="16" rx="4"/>
+          <path class="z-linie" d="M178 22 H 300"/>
+          <text class="z-nr" x="306" y="18">KAP. 11</text>
+          <text class="z-text" x="306" y="31">Knopf und Kragen</text>
+        </g>
+        <g class="z-blass">
+          <path class="z-flaeche" d="M48 66 H252 a10 10 0 0 1 10 10 V82 H38 V76 a10 10 0 0 1 10 -10 Z"/>
+          <rect class="z-flaeche" x="134" y="58" width="16" height="10" rx="2"/>
+          <circle cx="210" cy="74" r="4" fill="var(--tinte-3)"/>
+          <path class="z-linie" d="M262 74 H 300"/>
+          <text class="z-nr" x="306" y="70">KAP. 12, 15</text>
+          <text class="z-text" x="306" y="83">Deckel mit LED</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="56" y="118" width="188" height="8" rx="1"/>
+          <rect class="z-flaeche" x="66" y="104" width="54" height="14"/>
+          <rect class="z-flaeche" x="130" y="98" width="46" height="20"/>
+          <rect class="z-flaeche" x="186" y="108" width="22" height="10"/>
+          <rect class="z-flaeche" x="214" y="108" width="22" height="10"/>
+          <path class="z-linie" d="M244 116 H 300"/>
+          <text class="z-nr" x="306" y="112">KAP. 4–8</text>
+          <text class="z-text" x="306" y="125">Platine mit Modulen</text>
+        </g>
+        <g>
+          <rect class="z-weich" x="70" y="160" width="40" height="12"/>
+          <rect class="z-weich" x="196" y="158" width="38" height="14" rx="7"/>
+          <path class="z-linie" d="M234 165 H 300"/>
+          <text class="z-nr aktiv" x="306" y="161">KAP. 10, 12</text>
+          <text class="z-text" x="306" y="174">Lade-Modul, Motor</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="62" y="204" width="176" height="18" rx="3"/>
+          <path class="z-linie" d="M238 213 H 300"/>
+          <text class="z-nr" x="306" y="209">KAP. 9</text>
+          <text class="z-text" x="306" y="222">Akku</text>
+        </g>
+        <g>
+          <rect class="z-weich" x="78" y="254" width="144" height="10" rx="2"/>
+          <ellipse cx="150" cy="259" rx="44" ry="3" fill="none" stroke="var(--signal-tinte)" stroke-width="1.2"/>
+          <path class="z-linie" d="M222 259 H 300"/>
+          <text class="z-nr aktiv" x="306" y="255">KAP. 10</text>
+          <text class="z-text" x="306" y="268">Qi-Empfänger</text>
+        </g>
+        <g class="z-blass">
+          <path class="z-flaeche" d="M38 296 H262 V330 a12 12 0 0 1 -12 12 H50 a12 12 0 0 1 -12 -12 Z"/>
+          <path class="z-linie" d="M262 318 H 300"/>
+          <text class="z-nr" x="306" y="314">KAP. 15</text>
+          <text class="z-text" x="306" y="327">Unterteil und Hülle</text>
+        </g>
+        <path class="z-hilfe" d="M38 372 H262"/>
+        <path class="z-linie" d="M38 366 V378 M262 366 V378"/>
+        <text class="z-klein" x="118" y="392">100 mm mit Hülle</text>
+      </svg>
+      <figcaption><span>Orange: darum geht es hier</span><span>nicht maßstäblich</span></figcaption>
+    </figure>
+
+  </div>
+
+  <section class="abschnitt" aria-labelledby="h-qi">
+    <header>
+      <span class="mono">TEIL 1</span>
+      <h2 id="h-qi">Strom ohne Kabel: so geht Qi</h2>
+    </header>
+    <div class="text">
+      <p>Der Chip hat keine Buchse. Er wird nur auf einen Platz in der Ladebox gelegt, und der Akku lädt. Die Technik heißt <span class="wort" data-wort="Qi" data-erklaerung="Ein weltweiter Standard für Laden ohne Kabel, wie bei vielen Handys. Gesprochen „tschi“.">Qi</span> (gesprochen „tschi“) und steckt auch in vielen Handys. <span class="stempel s-entschieden">Entschieden</span></p>
+      <p>Unter jedem Platz liegt eine <span class="wort" data-wort="Spule" data-erklaerung="Ein aufgewickelter Draht. Wechselnder Strom darin macht ein Magnetfeld, und ein wechselndes Magnetfeld macht darin Strom.">Spule</span>, also ein aufgewickelter Draht. Durch sie fließt Strom, der sehr schnell seine Richtung wechselt. Dadurch entsteht ein <span class="wort" data-wort="Magnetfeld" data-erklaerung="Unsichtbare Kraft um einen Magneten oder um eine Spule mit Strom. Sie geht auch durch Kunststoff.">Magnetfeld</span>, das sich ständig ändert. Es geht durch den Kunststoff der Rückwand hindurch. Im Chip liegt eine zweite Spule. Das Magnetfeld macht in ihr wieder Strom. Wie zwei Leute, die sich über einen Zaun einen Ball zuwerfen: Der Ball kommt an, ohne dass ein Kabel durch den Zaun geht. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 560 230" role="img" aria-labelledby="qt qd"><title id="qt">Strom ohne Kabel: zwei Spulen</title><desc id="qd">Unten die Ladeplatte mit einer Spule, darüber die 1,2 mm dünne Rückwand des Chips, darüber die Spule des Qi-Empfängers. Wellen zwischen den Spulen zeigen das Magnetfeld, das durch die Rückwand geht.</desc><rect class="z-flaeche" x="90" y="170" width="380" height="34" rx="6"/><text class="z-klein" x="100" y="222">Ladeplatte in der Ladebox</text><ellipse cx="280" cy="176" rx="90" ry="6" style="fill:none;stroke:var(--tinte-3);stroke-width:2"/><ellipse cx="280" cy="176" rx="70" ry="4" style="fill:none;stroke:var(--tinte-3);stroke-width:2"/><text class="z-text" x="384" y="194">Sender-Spule</text><path d="M200 156 q20 -10 40 0 t40 0 t40 0 t40 0 M200 140 q20 -10 40 0 t40 0 t40 0 t40 0" style="fill:none;stroke:var(--signal);stroke-width:2"/><rect class="z-weich" x="110" y="104" width="340" height="10"/><text class="z-klein" x="460" y="113">Rückwand 1,2 mm</text><rect class="z-signal" x="190" y="86" width="180" height="8"/><ellipse cx="280" cy="90" rx="80" ry="5" style="fill:none;stroke:var(--signal-tinte);stroke-width:2"/><text class="z-text" x="380" y="80">Empfänger-Spule im Chip</text><rect class="z-flaeche" x="250" y="40" width="60" height="30"/><text class="z-klein" x="280" y="34" text-anchor="middle">5 V hinaus</text><path class="z-linie" d="M280 70 V86"/></svg><figcaption>Das Magnetfeld geht durch die dünne Rückwand. Ein Kabel braucht es nicht.</figcaption></figure>
+    <table class="tabelle">
+      <thead><tr><th>Wert</th><th>Zahl</th><th>Was das heißt</th></tr></thead>
+      <tbody>
+        <tr><th>Ausgang</th><td data-label="ZAHL">4,8 bis 5,2 V, bis 500 mA</td><td data-label="HEISST">Etwa so viel wie ein USB-Anschluss am Computer</td></tr>
+        <tr><th>Spule</th><td data-label="ZAHL">40 × 29 mm</td><td data-label="HEISST">Muss über der Spule der Ladeplatte liegen</td></tr>
+        <tr><th>Temperatur</th><td data-label="ZAHL">−40 bis 40 °C</td><td data-label="HEISST">Wärmer als 40 °C darf der Empfänger nicht werden (Teil 6)</td></tr>
+        <tr><th>Zu weit weg</th><td data-label="ZAHL">schaltet nicht ein</td><td data-label="HEISST">Darum ist die Rückwand nur 1,2 mm dick</td></tr>
+      </tbody>
+    </table>
+    <div class="text"><p>Alle Zahlen laut <a href="https://www.adafruit.com/product/1901">Adafruit Produktseite 1901</a>. Der Empfänger funktioniert nur mit Qi-Sendern, also mit normalen Qi-Ladegeräten für Handys. <span class="stempel s-fest">Fest</span></p></div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-weg">
+    <header>
+      <span class="mono">TEIL 2</span>
+      <h2 id="h-weg">Der Weg des Stroms beim Laden</h2>
+    </header>
+    <div class="text">
+      <p>Der Qi-Empfänger gibt 5 V an das Lade-Modul weiter. Das Lade-Modul schickt diesen Strom auf zwei Wege: <span class="stempel s-fest">Fest</span></p>
+      <ul>
+        <li><strong>In den Akku.</strong> Dort lädt er ihn auf.</li>
+        <li><strong>Zum Chip</strong> (über den Anschluss <span class="wort" data-wort="OUT" data-erklaerung="Anschluss am Lade-Modul, an dem der ganze Chip seinen Strom holt. In der Ladebox kommt der Strom vom Qi-Empfänger, unterwegs aus dem Akku. Auf der Platine ist das die Leiste Q.">OUT</span>). Der Chip läuft also beim Laden weiter. Er holt sich seinen Strom direkt von der Ladebox, nicht aus dem Akku.</li>
+      </ul>
+      <p>Wie ein Gartenschlauch mit einem Y-Stück: Ein Teil des Wassers füllt den Eimer, der andere Teil gießt gleichzeitig die Blumen.</p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 560 260" role="img" aria-labelledby="wt wd"><title id="wt">Der Weg des Stroms beim Laden</title><desc id="wd">Ladeplatte, dann Qi-Empfänger mit 5 Volt, dann Lade-Modul. Vom Lade-Modul geht ein Weg zum Akku (laden mit etwa 0,4 bis 0,45 Ampere) und ein Weg über OUT mit 4,4 Volt zum Spannungsregler und von dort mit 3,3 Volt zu den Modulen. Der Chip läuft also beim Laden weiter.</desc><rect class="z-weich" x="20" y="100" width="110" height="50" rx="4"/><text class="z-text" x="75" y="130" text-anchor="middle">Ladeplatte</text><rect class="z-weich" x="150" y="100" width="110" height="50" rx="4"/><text class="z-text" x="205" y="130" text-anchor="middle">Qi-Empfänger</text><rect class="z-weich" x="290" y="100" width="110" height="50" rx="4"/><text class="z-text" x="345" y="130" text-anchor="middle">Lade-Modul</text><path d="M130 125 H150 M260 125 H290" style="stroke:var(--signal);stroke-width:4;fill:none"/><text class="z-klein" x="266" y="116">5 V</text><path d="M400 112 H430 V50 H450 M400 138 H430 V200 H450" style="stroke:var(--signal);stroke-width:4;fill:none"/><rect class="z-weich" x="450" y="26" width="96" height="48" rx="4"/><text class="z-text" x="498" y="55" text-anchor="middle">Akku</text><text class="z-klein" x="436" y="96">BAT · etwa 0,45 A</text><rect class="z-weich" x="450" y="176" width="96" height="48" rx="4"/><text class="z-text" x="498" y="198" text-anchor="middle">Regler,</text><text class="z-text" x="498" y="214" text-anchor="middle">Module</text><text class="z-klein" x="436" y="166">OUT · 4,4 V</text><text class="z-klein" x="20" y="250">Dicke orange Linien: Strom. Der Chip läuft beim Laden weiter.</text></svg><figcaption>Das Lade-Modul versorgt den Chip und lädt gleichzeitig den Akku.</figcaption></figure>
+    <div class="text">
+      <p><strong>Wie viel Spannung kommt bei OUT heraus?</strong> In der Ladebox etwa 4,4 V. Unterwegs so viel, wie der Akku gerade hat (3,0 bis 4,2 V). Das stört nicht: Der Spannungsregler macht daraus immer 3,3 V für die Module. <span class="stempel s-fest">Fest</span></p>
+      <p>Nur der Motor hängt direkt an OUT. Er würde in der Ladebox also etwas mehr Spannung bekommen. Das macht nichts, denn in der Ladebox vibriert der Chip nie (Teil 4).</p>
+      <p><strong>Zwei Meldungen an das Funkmodul.</strong> Über zwei Drähte sagt das Lade-Modul dem Funkmodul, was gerade los ist:</p>
+      <ul>
+        <li><strong><span class="wort" data-wort="PGOOD" data-erklaerung="Meldung des Lade-Moduls an das Funkmodul: Strom von außen ist da.">PGOOD</span></strong>: „Es kommt Strom von außen.“</li>
+        <li><strong><span class="wort" data-wort="CHG" data-erklaerung="Meldung des Lade-Moduls an das Funkmodul: Ich lade gerade.">CHG</span></strong>: „Ich lade gerade den Akku.“</li>
+      </ul>
+      <p>Daraus macht die Firmware die LED-Zeichen in Teil 4.</p>
+    </div>
+    <details class="genauer">
+      <summary>Genauer: Was, wenn der Qi-Empfänger nicht genug Strom schafft?</summary>
+      <p>Der Qi-Empfänger schafft höchstens 500 mA. Ohne Grenze würde das Lade-Modul aber bis zu 550 mA haben wollen: 500 mA für den Akku und etwa 50 mA für den Chip (Kapitel 9).</p>
+      <p><strong>Ergebnis:</strong> Wir stellen das Lade-Modul mit zwei Lötbrücken auf „höchstens 500 mA“. Dann wird der Qi-Empfänger nie überlastet. Der Akku lädt dafür etwas langsamer (Teil 3). <span class="stempel s-entschieden">Entschieden</span></p>
+      <p><strong>Warum ab Werk nicht reicht:</strong> Ab Werk bestimmt ein 1-kΩ-Widerstand die Grenze. Laut Datenblatt gelten aber nur Widerstände von 1,1 bis 8 kΩ. Mit 1 kΩ ist die Grenze also nicht sicher bekannt, sie liegt rechnerisch bei 1,6 A (<a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a>: 1610 A·Ω ÷ 1000 Ω). Und der Schutz für den Eingang (siehe unten) ist in dieser Einstellung aus. <span class="stempel s-fest">Fest</span></p>
+      <p><strong>Die zwei Lötbrücken</strong> heißen EN1 und EN2 (<a href="https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout/pinouts">Adafruit Anleitung BQ24074</a>, <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a> Tabelle 7-2):</p>
+      <table class="tabelle">
+        <thead><tr><th>Brücke</th><th>ab Werk</th><th>bei uns</th></tr></thead>
+        <tbody>
+          <tr><th>EN1</th><td data-label="AB WERK">Low</td><td data-label="BEI UNS">High</td></tr>
+          <tr><th>EN2</th><td data-label="AB WERK">High</td><td data-label="BEI UNS">Low</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Achtung:</strong> Immer <strong>beide</strong> umlöten. Sind beide auf High, schläft das Lade-Modul und lädt gar nicht. Wie das genau geht, steht in Kapitel 17. <span class="stempel s-fest">Fest</span></p>
+      <p>Dann nimmt das Lade-Modul höchstens 450 bis 500 mA aus dem Eingang (<a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a>, Abschnitt 8.5). Zwei Schutz-Schaltungen helfen dann:</p>
+      <ol>
+        <li><strong>Den Eingang schonen</strong> (im Datenblatt „VIN-DPM“): Sinkt die Spannung vom Qi-Empfänger trotzdem auf etwa 4,5 V (4,35 bis 4,63 V), nimmt das Lade-Modul noch weniger Strom. Das gibt es nur in dieser 500-mA-Einstellung (Abschnitt 9.3.4.1.1).</li>
+        <li><strong>Der Chip zuerst</strong> (im Datenblatt „DPPM“): Reicht der Strom nicht für alles, gibt das Lade-Modul dem Akku weniger. Reicht es nicht einmal für den Chip, kann der Akku mithelfen (Abschnitt 9.3.4).</li>
+      </ol>
+      <p>Wie im Bad: Laufen Dusche und Waschbecken gleichzeitig, kommt aus beiden etwas weniger Wasser.</p>
+      <p>Ob das mit unserem Qi-Empfänger in der Praxis ruhig läuft, ohne dass er kurz aussetzt, prüfen wir beim Test (Kapitel 19). <span class="stempel s-offen">Offen</span></p>
+    </details>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-zeit">
+    <header>
+      <span class="mono">TEIL 3</span>
+      <h2 id="h-zeit">Wie lange das Laden dauert</h2>
+    </header>
+    <div class="text">
+      <p><strong>Ergebnis:</strong> Ein leerer Akku ist nach etwa 3 Stunden voll. <span class="stempel s-geschaetzt">Geschätzt</span></p>
+      <p>Geladen wird in zwei Abschnitten, wie beim Füllen eines Eimers am Wasserhahn: Zuerst dreht man voll auf. Kurz vor dem Rand dreht man langsam zu, damit nichts überläuft. <span class="stempel s-fest">Fest</span></p>
+      <ol>
+        <li><strong>Voll aufgedreht:</strong> Der Akku bekommt etwa 0,4 A. Seine Spannung steigt dabei langsam bis 4,2 V.</li>
+        <li><strong>Langsam auffüllen:</strong> Bei 4,2 V hält das Lade-Modul die Spannung fest. Der Strom wird von selbst immer kleiner. Fällt er unter 0,05 A, ist der Akku voll und das Laden hört auf.</li>
+      </ol>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 560 250" role="img" aria-labelledby="ct cd"><title id="ct">So lädt der Akku</title><desc id="cd">Zwei Linien über etwa 3 Stunden. Der Ladestrom bleibt zuerst gleich bei etwa 0,4 Ampere, während die Spannung von etwa 3,5 auf 4,2 Volt steigt. Nach etwa 2 Stunden ist 4,2 Volt erreicht. Dann bleibt die Spannung gleich und der Strom wird immer kleiner, bis er bei 0,05 Ampere abschaltet.</desc><path class="z-linie" d="M60 30 V210 H540"/><text class="z-klein" x="60" y="228" text-anchor="middle">0 h</text><text class="z-klein" x="220" y="228" text-anchor="middle">1 h</text><text class="z-klein" x="380" y="228" text-anchor="middle">2 h</text><text class="z-klein" x="540" y="228" text-anchor="middle">3 h</text><path class="z-hilfe" d="M380.0 30 V210"/><text class="z-klein" x="220.0" y="24" text-anchor="middle">1. voll aufgedreht</text><text class="z-klein" x="460.0" y="24" text-anchor="middle">2. langsam auffüllen</text><path d="M60.0 98.0 L380.0 98.0 L388.0 109.1 L396.0 119.0 L404.0 128.0 L412.0 136.1 L420.0 143.4 L428.0 150.0 L436.0 155.9 L444.0 161.2 L452.0 166.1 L460.0 170.4 L468.0 174.3 L476.0 177.8 L484.0 181.0 L492.0 183.9 L500.0 186.4 L508.0 188.8 L516.0 190.9 L524.0 192.8 L532.0 194.5 L540.0 196.0 L540.0 196.0" style="fill:none;stroke:var(--signal);stroke-width:3"/><text class="z-text" x="76.0" y="90" style="fill:var(--signal-tinte)">Strom etwa 0,4 A</text><text class="z-klein" x="540" y="156" text-anchor="end">aus bei 0,05 A</text><path d="M60.0 181.5 L116.0 143.5 L220.0 115.0 L316.0 86.5 L380.0 58.0 L540.0 58.0" style="fill:none;stroke:var(--tinte);stroke-width:2;stroke-dasharray:6 4"/><text class="z-text" x="388" y="50">Spannung 4,2 V</text><text class="z-klein" x="300" y="246">Form vereinfacht, Zeiten geschätzt</text></svg><figcaption>Zuerst bleibt der Strom gleich (etwa 0,4 A), danach bleibt die Spannung gleich (4,2 V). Die genauen Zeiten hängen vom Akku ab.</figcaption></figure>
+    <ol class="rechnung">
+      <li>Im ersten Abschnitt kommen etwa 80 % der Ladung hinein: 1000 mAh × 0,8 = 800 mAh.</li>
+      <li>Aus dem Eingang kommen mindestens 450 mA (Teil 2). Der Chip braucht davon etwa 50 mA. Für den Akku bleiben 450 mA − 50 mA = 400 mA.</li>
+      <li>Mit 400 mA dauert das 800 mAh ÷ 400 mA = 2 h.</li>
+      <li>Das langsame Auffüllen der letzten 20 % dauert noch einmal etwa 1 h.</li>
+      <li>Zusammen: 2 h + 1 h = 3 h.</li>
+    </ol>
+    <details class="genauer">
+      <summary>Genauer: Woher die Zahlen kommen</summary>
+      <ul>
+        <li><strong>0,5 A Ladestrom:</strong> Lötbrücke „0.5A“ am Lade-Modul (<a href="https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout/pinouts">Adafruit Anleitung BQ24074</a>, Kapitel 17 B6). Ab Werk wären es 1 A. Weil der Eingang auf 450 bis 500 mA begrenzt ist (Teil 2) und der Chip etwa 50 mA braucht, kommen beim Akku meist nur 0,4 bis 0,45 A an. Das Lade-Modul regelt das selbst. <span class="stempel s-entschieden">Entschieden</span></li>
+        <li><strong>Ist das zu viel für den Akku?</strong> 0,5 A sind bei 1000 mAh 0,5C. Beim ähnlichen Akku (<a href="https://cdn-shop.adafruit.com/product-files/258/C101-_Li-Polymer_503562_1200mAh_3.7V_with_PCM_APPROVED_8.18.pdf">Akku-Datenblatt PKCell 503562</a>) ist 0,2C das normale Laden und 1C das schnelle. Das heißt noch nicht, dass 0,5C für unseren Akku erlaubt ist. Das prüfen wir mit dem Datenblatt des Akkus, den wir kaufen. <span class="stempel s-offen">Offen</span></li>
+        <li><strong>4,2 V Ladeschluss:</strong> <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a>: 4,16 bis 4,23 V. Passt zum Akku (4,2 V laut <a href="https://cdn-shop.adafruit.com/product-files/258/C101-_Li-Polymer_503562_1200mAh_3.7V_with_PCM_APPROVED_8.18.pdf">Akku-Datenblatt PKCell 503562</a>).</li>
+        <li><strong>Aus bei 0,05 A:</strong> Das Lade-Modul hört bei 10 % des Ladestroms auf (<a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a>: 0,09 bis 0,11 × Ladestrom). 10 % von 0,5 A sind 0,05 A.</li>
+        <li><strong>Wieder laden:</strong> Fällt der Akku später unter etwa 4,1 V, lädt es von selbst nach (100 mV unter 4,2 V).</li>
+        <li><strong>Ganz leerer Akku:</strong> Unter 3,0 V lädt das Lade-Modul zuerst nur mit 10 % (etwa 0,05 A) vor, bis der Akku wieder 3,0 V hat.</li>
+        <li><strong><span class="wort" data-wort="Sicherheits-Uhr" data-erklaerung="Eine Uhr im Lade-Modul. Dauert das Laden viel zu lange, hört es auf, weil dann etwas nicht stimmt.">Sicherheits-Uhr</span>:</strong> Dauert das Laden länger als etwa 5 Stunden, hört das Lade-Modul auf (<a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a>: 18 000 s, wenn der Anschluss TMR frei ist). Die Uhr läuft aber langsamer, wenn das Lade-Modul weniger Strom gibt: bei halbem Strom nur halb so schnell (Abschnitt 9.3.5). Bei schwachem Qi kann es also länger als 5 Stunden dauern, bis sie abläuft. Ob der Anschluss TMR auf dem Adafruit-Modul frei ist, haben wir nicht nachgesehen. <span class="stempel s-offen">Offen</span></li>
+        <li><strong>80 % im ersten Abschnitt und 1 h für den Rest</strong> sind übliche Werte, kein Datenblatt-Wert. Gemessen wird beim Test (Kapitel 19). <span class="stempel s-geschaetzt">Geschätzt</span></li>
+      </ul>
+    </details>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-led">
+    <header>
+      <span class="mono">TEIL 4</span>
+      <h2 id="h-led">Was die LED in der Ladebox zeigt</h2>
+    </header>
+    <div class="text">
+      <p>In der Ladebox vibriert der Chip nie, und ein kurzer Druck ruft keine Gruppe. Die LED zeigt nur, wie es dem Akku geht. <span class="stempel s-entschieden">Entschieden</span></p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>LED</th><th>Bedeutung</th><th>Was tun?</th></tr></thead>
+      <tbody>
+        <tr><th>grün, langsam blinkend (1 s an, 1 s aus)</th><td data-label="HEISST">lädt (oder ist noch zu kalt, siehe unten)</td><td data-label="TUN">nichts, liegen lassen</td></tr>
+        <tr><th>grün, dauernd</th><td data-label="HEISST">voll</td><td data-label="TUN">kann verliehen werden</td></tr>
+        <tr><th>rot, dauernd</th><td data-label="HEISST">liegt auf dem Ladegerät, lädt aber nicht und ist nicht voll</td><td data-label="TUN">siehe unten</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p><strong>Wenn sie rot leuchtet</strong>, heißt das für die Firmware nur: Strom ist da, das Lade-Modul meldet gerade nicht „ich lade“, und der Akku-Messer zeigt weniger als 95 %. Mögliche Gründe:</p>
+      <ul>
+        <li>Der Chip ist <strong>nicht eingerichtet</strong> (ohne Chip-Nummer und Schlüssel). Dann leuchtet er überall dauernd rot, auch außerhalb der Ladebox (Kapitel 14).</li>
+        <li>Das Lade-Modul hat fertig geladen, aber der Akku-Messer schätzt etwas weniger als 95 % (siehe „Genauer“ unten).</li>
+        <li>Etwas stimmt nicht mit dem Akku, dem Lade-Modul oder dem Akku-Messer. Chip aus der Box nehmen und prüfen.</li>
+      </ul>
+      <p><strong>Zu kalt:</strong> Ein kalter Chip blinkt grün, obwohl er noch nicht lädt. Das Lade-Modul meldet bei zu kalt weiter „ich lade“ (<a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a>, Abschnitt 9.3.6). Er fängt von selbst an, sobald der Akku warm genug ist. Die Grenze liegt bei etwa 0 °C und kann je nach Bauteil ein paar Grad abweichen (Kapitel 9). Darum kalte Chips erst 30 Minuten liegen lassen (Teil 6). <span class="stempel s-fest">Fest</span></p>
+      <p><strong>Sicherheits-Uhr abgelaufen</strong> (Teil 3): Dann blinkt die Meldung „ich lade“ vom Lade-Modul sehr schnell, zweimal pro Sekunde (Abschnitt 9.3.5). Was die LED dann zeigt, wissen wir nicht. Wahrscheinlich flackert sie unruhig zwischen grün und rot. Das prüfen wir in Kapitel 13 und beim Test. <span class="stempel s-offen">Offen</span></p>
+      <p><strong>Wichtig:</strong> Der Chip merkt nur „Strom ist da“, nicht „ich bin in unserer Ladebox“. Darum gilt <strong>jedes</strong> Qi-Ladegerät für ihn als Ladebox, auch ein Handy-Ladegerät. Dort tut der kurze Druck nichts (Kapitel 17, G3). <span class="stempel s-fest">Fest</span></p>
+      <p>Auch in der Ladebox funkt der Chip weiter: alle 60 Sekunden statt alle 20. In der Nachricht steht dann auch „in der Ladebox“. <span class="stempel s-entschieden">Entschieden</span></p>
+    </div>
+    <details class="genauer">
+      <summary>Genauer: Wann zeigt die Firmware „voll“?</summary>
+      <p>Die Firmware schaut auf zwei Dinge: Meldet das Lade-Modul „ich lade“ (CHG), blinkt sie grün. Lädt es nicht mehr, fragt sie den Akku-Messer: Zeigt er 95 % oder mehr, leuchtet sie grün, sonst rot.</p>
+      <p>Darum kann es passieren, dass ein Akku eigentlich voll ist, der Akku-Messer aber erst 93 % schätzt. Dann leuchtet der Chip rot, obwohl alles in Ordnung ist. Ob das vorkommt, sehen wir beim Test. Wenn ja, ändern wir die 95 % in der Firmware (Kapitel 13). <span class="stempel s-offen">Offen</span></p>
+    </details>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-box">
+    <header>
+      <span class="mono">TEIL 5</span>
+      <h2 id="h-box">Die Ladebox</h2>
+    </header>
+    <div class="text">
+      <p>Die Ladebox hat <strong>6 Plätze</strong>. Für den Testtag mit 5 Chips bleibt also ein Platz frei. Unter jedem Platz liegt ein eigener Qi-Sender. Alle Sender hängen an einem gemeinsamen <span class="wort" data-wort="Netzteil" data-erklaerung="Ein Gerät, das aus der Steckdose die kleine Spannung für Elektronik macht, zum Beispiel 5 V.">Netzteil</span>. Wie die Box gebaut wird, steht in Kapitel 18. <span class="stempel s-entschieden">Entschieden</span></p>
+      <p><strong>Ergebnis:</strong> Das Netzteil sollte mindestens etwa 30 W liefern. <span class="stempel s-geschaetzt">Geschätzt</span></p>
+    </div>
+    <ol class="rechnung">
+      <li>Ein Chip braucht beim Laden höchstens 5 V × 0,5 A = 2,5 W aus seinem Qi-Empfänger.</li>
+      <li>Beim Weg durch die zwei Spulen geht Energie als Wärme verloren. Wir rechnen damit, dass nur etwa 70 % ankommen.</li>
+      <li>Der Sender braucht also etwa 2,5 W ÷ 0,7 ≈ 3,6 W pro Platz.</li>
+      <li>6 Plätze: 6 × 3,6 W ≈ 21 W.</li>
+      <li>Mit Reserve: mindestens etwa 30 W.</li>
+    </ol>
+    <div class="text">
+      <p>Die 70 % sind ein üblicher Wert für Qi, keine Zahl aus einem Datenblatt. Welche Qi-Sender wir genau kaufen und welches Netzteil dazu passt, entscheiden wir in Kapitel 18 und 22. Danach rechnen wir mit deren Datenblatt nach. <span class="stempel s-offen">Offen</span></p>
+      <p><strong>Richtig hinlegen:</strong> Die Spule im Chip muss über der Spule im Sender liegen. Liegt der Chip schief oder daneben, lädt er nicht. Wie der Chip in der Box genau über der Spule gehalten wird, planen wir in Kapitel 18. <span class="stempel s-offen">Offen</span></p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-sicher">
+    <header>
+      <span class="mono">TEIL 6</span>
+      <h2 id="h-sicher">Sicher laden</h2>
+    </header>
+    <div class="text">
+      <p>LiPo-Akkus sind sicher, wenn man sie richtig lädt. Werden sie falsch geladen, können sie heiß werden oder sich aufblähen. Darum gelten für die Ladebox diese Regeln: <span class="stempel s-entschieden">Entschieden</span></p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Regel</th><th>Warum</th></tr></thead>
+      <tbody>
+        <tr><th>Nur im Warmen laden, kalte Chips erst 30 Minuten liegen lassen</th><td data-label="WARUM">Unter 0 °C darf der Akku nicht laden. Der Temperaturfühler stoppt das Laden dann. Kaputt geht nichts, aber der Chip lädt erst, wenn er warm ist (Kapitel 9).</td></tr>
+        <tr><th>Ladebox in einen Raum mit etwa 15 bis 25 °C</th><td data-label="WARUM">Der Qi-Empfänger ist nur bis 40 °C gebaut, der Akku darf bis 45 °C laden. Beim Laden wird es im Gehäuse etwas wärmer als im Raum.</td></tr>
+        <tr><th>Nicht in die Sonne, nicht an die Heizung</th><td data-label="WARUM">Zwischen 45 und 51 °C würde das Lade-Modul noch laden, obwohl der Akku laut Datenblatt nur bis 45 °C laden darf (Kapitel 9).</td></tr>
+        <tr><th>Auf eine Unterlage, die nicht brennt, nichts darauf legen</th><td data-label="WARUM">Falls doch einmal ein Akku heiß wird, breitet sich ein Feuer nicht so leicht auf die Umgebung aus. Ganz verhindern kann die Unterlage es nicht.</td></tr>
+        <tr><th>Beim Prototyp nur laden, wenn jemand in der Nähe ist. Box nicht abdecken.</th><td data-label="WARUM">Sechs Akkus laden gleichzeitig in dichten Gehäusen. Wie warm sie werden, haben wir noch nicht gemessen. Ob die Box später allein über Nacht laden darf, entscheiden wir nach dem Test (Kapitel 19).</td></tr>
+        <tr><th>Aufgeblähte oder beschädigte Chips nicht laden</th><td data-label="WARUM">Ein aufgeblähter Akku ist kaputt. Er kommt gar nicht erst in die Box.</td></tr>
+        <tr><th>Wird ein Chip in der Box heiß, bläht er sich auf oder riecht er komisch: nicht anfassen</th><td data-label="WARUM">Wenn es gefahrlos geht, den Stecker der Ladebox ziehen. Abstand halten und sofort eine erwachsene, verantwortliche Person holen. Einen heißen oder aufgeblähten Chip nicht selbst anfassen oder herumtragen.</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p><strong>Wie warm wird es im Chip beim Laden?</strong> Ergebnis: Lade-Modul und Spannungsregler machen zusammen höchstens etwa 0,7 W Wärme. Dazu kommt noch etwas vom Qi-Empfänger, das wissen wir nicht genau. <span class="stempel s-geschaetzt">Geschätzt</span></p>
+      <p>Das ist nicht viel. Aber das Gehäuse ist dicht, die Wärme kommt nur langsam hinaus, ein bisschen wie bei einer Thermoskanne. Darum messen wir beim Test, wie warm der Akku nach 1 Stunde in der Ladebox wird (Kapitel 19). <span class="stempel s-offen">Offen</span></p>
+    </div>
+    <ol class="rechnung">
+      <li>Das Lade-Modul bekommt 5 V und gibt an OUT 4,4 V ab. Durch diesen Teil fließen höchstens 0,5 A (Teil 2): (5 V − 4,4 V) × 0,5 A = 0,30 W.</li>
+      <li>Davon gehen etwa 0,45 A weiter zum Akku (etwa 3,7 V): (4,4 V − 3,7 V) × 0,45 A ≈ 0,32 W.</li>
+      <li>Lade-Modul zusammen: 0,30 W + 0,32 W ≈ 0,62 W (Formel aus <a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a>, Abschnitt 12.3).</li>
+      <li>Der Spannungsregler macht aus 4,4 V nur 3,3 V, bei 0,05 A: (4,4 V − 3,3 V) × 0,05 A ≈ 0,06 W.</li>
+      <li>Zusammen: 0,62 W + 0,06 W ≈ 0,7 W.</li>
+    </ol>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-woerter">
+    <header>
+      <span class="mono">NACHSCHLAGEN</span>
+      <h2 id="h-woerter">Wörter in diesem Kapitel</h2>
+    </header>
+    <div class="text"><p>Alle Fachwörter dieses Kapitels. Im Text kannst du auf ein orange gepunktetes Wort tippen, dann erscheint die Erklärung direkt dort.</p></div>
+    <dl class="woerter"><div><dt>CHG</dt><dd>Meldung des Lade-Moduls an das Funkmodul: Ich lade gerade.</dd></div><div><dt>Magnetfeld</dt><dd>Unsichtbare Kraft um einen Magneten oder um eine Spule mit Strom. Sie geht auch durch Kunststoff.</dd></div><div><dt>Netzteil</dt><dd>Ein Gerät, das aus der Steckdose die kleine Spannung für Elektronik macht, zum Beispiel 5 V.</dd></div><div><dt>OUT</dt><dd>Anschluss am Lade-Modul, an dem der ganze Chip seinen Strom holt. In der Ladebox kommt der Strom vom Qi-Empfänger, unterwegs aus dem Akku. Auf der Platine ist das die Leiste Q.</dd></div><div><dt>PGOOD</dt><dd>Meldung des Lade-Moduls an das Funkmodul: Strom von außen ist da.</dd></div><div><dt>Qi</dt><dd>Ein weltweiter Standard für Laden ohne Kabel, wie bei vielen Handys. Gesprochen „tschi“.</dd></div><div><dt>Sicherheits-Uhr</dt><dd>Eine Uhr im Lade-Modul. Dauert das Laden viel zu lange, hört es auf, weil dann etwas nicht stimmt.</dd></div><div><dt>Spule</dt><dd>Ein aufgewickelter Draht. Wechselnder Strom darin macht ein Magnetfeld, und ein wechselndes Magnetfeld macht darin Strom.</dd></div></dl>
+  </section>
+
+  <section class="abschnitt" id="ergebnis" aria-labelledby="h-ergebnis">
+    <header>
+      <span class="mono">KURZFASSUNG</span>
+      <h2 id="h-ergebnis">Das Ergebnis</h2>
+    </header>
+    <div class="ergebnis">
+      <ul><li>Der Chip lädt ohne Kabel mit Qi: Eine Spule in der Ladebox macht ein Magnetfeld, die Spule im Chip macht daraus 5 V.</li><li>Das Lade-Modul versorgt den Chip und lädt gleichzeitig den Akku. Mit zwei Lötbrücken (EN1 High, EN2 Low) nimmt es höchstens 500 mA, so viel wie der Qi-Empfänger schafft.</li><li>Ein leerer Akku ist nach etwa 3 Stunden voll.</li><li>LED in der Ladebox: grün blinkend = lädt (auch wenn er noch zu kalt ist), grün = voll, rot = lädt nicht und ist nicht voll (zum Beispiel nicht eingerichtet). Jedes Qi-Ladegerät gilt als Ladebox.</li><li>Die Ladebox mit 6 Plätzen braucht ein Netzteil mit mindestens etwa 30 W.</li><li>Sicher laden: im Warmen (15 bis 25 °C), nicht in die Sonne, nicht an die Heizung, auf einer Unterlage, die nicht brennt. Beim Prototyp nur laden, wenn jemand in der Nähe ist.</li></ul>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-offen">
+    <header>
+      <span class="mono">NOCH NICHT GEKLÄRT</span>
+      <h2 id="h-offen">Was noch offen ist</h2>
+    </header>
+    <ul class="offen-liste"><li><strong>Ladezeit.</strong> Die 3 Stunden sind geschätzt. Beim Test messen, wie lange ein leerer Akku in der Ladebox braucht.</li><li><strong>Wärme beim Laden.</strong> Messen, wie warm Akku und Qi-Empfänger nach 1 Stunde in der Ladebox werden. Der Qi-Empfänger ist nur bis 40 °C gebaut. Danach entscheiden, ob die Box allein über Nacht laden darf.</li><li><strong>Qi-Empfänger an der Grenze.</strong> Beim Test beobachten, ob er bei 500 mA kurz aussetzt.</li><li><strong>Sicherheits-Uhr abgelaufen.</strong> Was zeigt die LED, wenn CHG zweimal pro Sekunde blinkt? In der Firmware erkennen und klar anzeigen (Kapitel 13).</li><li><strong>Ladestrom 0,5C.</strong> Mit dem Datenblatt des Akkus prüfen, den wir kaufen.</li><li><strong>Qi-Sender und Netzteil.</strong> Welche genau, entscheiden wir in Kapitel 18 und 22. Dann die 30 W mit deren Datenblatt nachrechnen.</li><li><strong>Sicherheits-Uhr.</strong> Auf dem Adafruit-Modul nachsehen, ob TMR frei ist (dann 5 Stunden).</li><li><strong>Lötbrücken EN1/EN2.</strong> In Kapitel 17 (Schritt B6) einbauen: EN1 auf High, EN2 auf Low.</li><li><strong>„Voll“ ab 95 %.</strong> Beobachten, ob volle Chips kurz rot zeigen. Wenn ja, Grenze in der Firmware ändern (Kapitel 13).</li></ul>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-quellen">
+    <header>
+      <span class="mono">NACHWEISE</span>
+      <h2 id="h-quellen">Quellen</h2>
+    </header>
+    <ol class="quellen"><li><a href="https://www.adafruit.com/product/1901">Adafruit Produktseite 1901</a>: 4,8–5,2 V, 500 mA, −40 bis 40 °C, Spule 40 × 29 mm, schaltet zu weit weg nicht ein, nur mit Qi-Sendern, Empfänger-Chip BQ51013B</li><li><a href="https://www.ti.com/lit/ds/symlink/bq24074.pdf">BQ24074 Datenblatt</a> (SLUS810N), Abschnitt 8.5: Ladeschluss 4,16–4,23 V, Ende bei 0,09–0,11 × Ladestrom, Nachladen 100 mV unter 4,2 V, Vorladen unter 3,0 V, Sicherheits-Uhr 18 000 s, VIN-DPM 4,35–4,63 V, Tabelle 7-2 (EN1/EN2), Eingang höchstens 450–500 mA bei EN1 High / EN2 Low, VIN-DPM nur bei EN2 Low, KILIM 1610 A·Ω (gültig für Widerstand 1,1–8 kΩ), OUT 4,3–4,5 V; Abschnitt 9.3.4 (DPPM, Akku hilft mit), 9.3.5 (Uhr läuft langsamer, CHG blinkt 2 Hz bei Fehler), 9.3.6 (zu kalt: CHG bleibt „lädt“), 12.3 (Formel Wärme)</li><li><a href="https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout/pinouts">Adafruit Anleitung BQ24074</a>: Lötbrücken 0.5A/1.0A/1.5A, EN1/EN2 (ab Werk Grenze über 1 kΩ an ILIM), PGOOD und CHG</li><li><a href="https://cdn-shop.adafruit.com/product-files/258/C101-_Li-Polymer_503562_1200mAh_3.7V_with_PCM_APPROVED_8.18.pdf">Akku-Datenblatt PKCell 503562</a>: Laden 0–45 °C, Ladespannung 4,2 V, normales Laden 0,2C, schnelles Laden 1C</li><li>Chip-Software von Lukas (skitag-software, chip/skitag_chip): anzeige.h (LED_LADEN 1 s an / 1 s aus), skitag_chip.ino (anzeigeTick: lädt / ≥ 95 % voll / sonst rot), config.h (Takt in der Ladebox 60 s)</li><li>Kapitel 5 (Lade-Modul, Qi-Empfänger), Kapitel 9 (Temperatur beim Laden, Strom des Chips), Kapitel 17 (Lötbrücken B6)</li></ol>
+  </section>
+
+  <nav class="blaettern" aria-label="Blättern">
+    <a href="kapitel-09.html"><span class="mono">ZURÜCK</span><strong>09 Akku und Laufzeit bei Kälte</strong></a>
+    <div class="weiter"><span class="mono">WEITER · KOMMT NOCH</span><strong>11 Knopf und SOS</strong></div>
+  </nav>
+
+  <footer class="fuss">
+    <span>SkiTag · Werkstattbuch · Blatt 10</span>
+    <span>2026</span>
+  </footer>
+</div>

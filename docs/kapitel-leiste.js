@@ -15,7 +15,7 @@
       ["08", "Die Platine", "kapitel-08.html"]]],
     ["Energie", [
       ["09", "Akku und Laufzeit bei Kälte", "kapitel-09.html"],
-      ["10", "Laden"]]],
+      ["10", "Laden", "kapitel-10.html"]]],
     ["Bedienung und Software", [
       ["11", "Knopf und SOS"],
       ["12", "LED und Vibration"],
