@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kapitel 11 · Knopf und SOS · SkiTag Werkstattbuch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="werkbank.css?v=20261207">
+<script src="thema.js"></script>
+<script src="kapitel-leiste.js" defer></script>
+<script src="sprung.js" defer></script>
+<script src="begriffe.js" defer></script>
+
+<style>
+  .karten-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; }
+  .teil-karte h3 { font-size: 18px; margin: 0 0 6px; }
+  .teil-karte p { margin: 0 0 6px; }
+  .teil-karte img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--linie); margin-bottom: 10px; }
+  .teil-karte .mono { font-size: 12px; color: var(--tinte-3); }
+  .bauschritt { background: var(--karte); border: 1.5px solid var(--tinte); border-left: 6px solid var(--signal); padding: 14px 18px; display: grid; gap: 10px; max-width: 52em; margin-bottom: 16px; }
+  .bauschritt h3 { font-size: 21px; margin: 0; }
+  .bauschritt .s-nr { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--signal-tinte); margin: 0; }
+  .bauschritt ol, .bauschritt ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; }
+  .kasten { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; border-top: 1px dashed var(--linie); padding-top: 10px; }
+  .kasten dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--tinte-3); padding-top: 3px; }
+  .kasten dd { margin: 0; }
+  .kasten dt.achtung { color: var(--signal-tinte); }
+  .bild-breit { display: block; width: 100%; max-width: 760px; height: auto; background: #fff; border: 1px solid var(--linie); }
+  .abhaken td:last-child, .abhaken th:last-child { width: 3em; text-align: center; }
+  .abhaken input { width: 20px; height: 20px; accent-color: var(--signal); }
+  .download a { font-weight: 600; }
+  @media (max-width: 560px) { .kasten { grid-template-columns: minmax(0, 1fr); gap: 2px; } .kasten dd { margin-bottom: 6px; } }
+</style>
+
+<div class="blatt">
+
+  <div class="kopf">
+    <div class="leiste">
+      <a class="marke mono" href="index.html">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="var(--signal)"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#fff" stroke-width="2"/></svg>
+        SkiTag · Hardware-Buch
+      </a>
+      <button class="thema mono" type="button" hidden></button>
+    </div>
+    <div class="schriftfeld" aria-label="Angaben zu diesem Blatt">
+      <div>Blatt</div><div>11 · Knopf und SOS</div>
+      <div>Bereich</div><div>Bedienung</div>
+      <div>Stand</div><div>10.12.2026</div>
+    </div>
+  </div>
+
+  <div class="kap-titel">
+    <div>
+      <p class="kap-nr">KAP. 11 · BEDIENUNG</p>
+      <h1>Knopf und SOS</h1>
+      <p class="einstieg">Der Chip hat nur einen einzigen Knopf. Kurz drücken ruft die Gruppe, lange halten schickt einen Notruf. Hier steht, wie der Knopf funktioniert, wie ein Notruf endet, was passiert, wenn etwas schiefgeht, und wie der Chip einen Notruf aus Versehen verhindert.</p>
+      <p class="lesezeit mono">Eilig? Die Kurzfassung steht unten unter <a href="#ergebnis">„Das Ergebnis“</a>.</p>
+    </div>
+    <figure class="zeichnung">
+      <svg viewBox="0 0 460 400" role="img" aria-labelledby="zt zd">
+        <title id="zt">Explosionszeichnung des Chips</title>
+        <desc id="zd">Die Schichten des Chips. Orange ist der Knopf mit seinem Kragen im Deckel.</desc>
+        <line class="z-hilfe" x1="150" y1="18" x2="150" y2="372"/>
+        <g>
+          <rect class="z-modul" x="122" y="26" width="56" height="10" rx="5"/>
+          <rect class="z-weich" x="136" y="14" width="28" height="16" rx="4"/>
+          <path class="z-linie" d="M178 22 H 300"/>
+          <text class="z-nr aktiv" x="306" y="18">KAP. 11</text>
+          <text class="z-text" x="306" y="31">Knopf und Kragen</text>
+        </g>
+        <g class="z-blass">
+          <path class="z-flaeche" d="M48 66 H252 a10 10 0 0 1 10 10 V82 H38 V76 a10 10 0 0 1 10 -10 Z"/>
+          <rect class="z-flaeche" x="134" y="58" width="16" height="10" rx="2"/>
+          <circle cx="210" cy="74" r="4" fill="var(--tinte-3)"/>
+          <path class="z-linie" d="M262 74 H 300"/>
+          <text class="z-nr" x="306" y="70">KAP. 12, 15</text>
+          <text class="z-text" x="306" y="83">Deckel mit LED</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="56" y="118" width="188" height="8" rx="1"/>
+          <rect class="z-flaeche" x="66" y="104" width="54" height="14"/>
+          <rect class="z-flaeche" x="130" y="98" width="46" height="20"/>
+          <rect class="z-flaeche" x="186" y="108" width="22" height="10"/>
+          <rect class="z-flaeche" x="214" y="108" width="22" height="10"/>
+          <path class="z-linie" d="M244 116 H 300"/>
+          <text class="z-nr" x="306" y="112">KAP. 4–8</text>
+          <text class="z-text" x="306" y="125">Platine mit Modulen</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="70" y="160" width="40" height="12"/>
+          <rect class="z-flaeche" x="196" y="158" width="38" height="14" rx="7"/>
+          <path class="z-linie" d="M234 165 H 300"/>
+          <text class="z-nr" x="306" y="161">KAP. 10, 12</text>
+          <text class="z-text" x="306" y="174">Lade-Modul, Motor</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="62" y="204" width="176" height="18" rx="3"/>
+          <path class="z-linie" d="M238 213 H 300"/>
+          <text class="z-nr" x="306" y="209">KAP. 9</text>
+          <text class="z-text" x="306" y="222">Akku</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="78" y="254" width="144" height="10" rx="2"/>
+          <ellipse cx="150" cy="259" rx="44" ry="3" fill="none" stroke="var(--tinte-3)" stroke-width="1.2"/>
+          <path class="z-linie" d="M222 259 H 300"/>
+          <text class="z-nr" x="306" y="255">KAP. 10</text>
+          <text class="z-text" x="306" y="268">Qi-Empfänger</text>
+        </g>
+        <g class="z-blass">
+          <path class="z-flaeche" d="M38 296 H262 V330 a12 12 0 0 1 -12 12 H50 a12 12 0 0 1 -12 -12 Z"/>
+          <path class="z-linie" d="M262 318 H 300"/>
+          <text class="z-nr" x="306" y="314">KAP. 15</text>
+          <text class="z-text" x="306" y="327">Unterteil und Hülle</text>
+        </g>
+        <path class="z-hilfe" d="M38 372 H262"/>
+        <path class="z-linie" d="M38 366 V378 M262 366 V378"/>
+        <text class="z-klein" x="118" y="392">100 mm mit Hülle</text>
+      </svg>
+      <figcaption><span>Orange: darum geht es hier</span><span>nicht maßstäblich</span></figcaption>
+    </figure>
+
+  </div>
+
+  <section class="abschnitt" aria-labelledby="h-minute">
+    <header>
+      <span class="mono">TEIL 1</span>
+      <h2 id="h-minute">Der Knopf in einer Minute</h2>
+    </header>
+    <div class="text">
+      <p>Der Chip hat nur einen Knopf. Es kommt darauf an, <strong>wie lange</strong> man drückt. Das ist wie bei einer Türklingel: kurz drücken heißt „Hallo“, lange drücken heißt „Es ist dringend“. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 560 250" role="img" aria-labelledby="zt1 zd1"><title id="zt1">Wie lange drücken?</title><desc id="zd1">Eine Zeitleiste von 0 bis 8 Sekunden. Bis 1 Sekunde gedrückt heißt Gruppe rufen. Zwischen 1 und 3 Sekunden loslassen: es passiert nichts. Ab 3 Sekunden beginnt die Abbruch-Zeit von 5 Sekunden, rot blinkt. Nach 8 Sekunden geht der Notruf hinaus.</desc><path class="z-linie" d="M70 196 H517.2"/><path class="z-linie" d="M70 192 V200"/><text class="z-klein" x="70" y="216" text-anchor="middle">0 s</text><path class="z-linie" d="M122 192 V200"/><text class="z-klein" x="122" y="216" text-anchor="middle">1 s</text><path class="z-linie" d="M174 192 V200"/><text class="z-klein" x="174" y="216" text-anchor="middle">2 s</text><path class="z-linie" d="M226 192 V200"/><text class="z-klein" x="226" y="216" text-anchor="middle">3 s</text><path class="z-linie" d="M278 192 V200"/><text class="z-klein" x="278" y="216" text-anchor="middle">4 s</text><path class="z-linie" d="M330 192 V200"/><text class="z-klein" x="330" y="216" text-anchor="middle">5 s</text><path class="z-linie" d="M382 192 V200"/><text class="z-klein" x="382" y="216" text-anchor="middle">6 s</text><path class="z-linie" d="M434 192 V200"/><text class="z-klein" x="434" y="216" text-anchor="middle">7 s</text><path class="z-linie" d="M486 192 V200"/><text class="z-klein" x="486" y="216" text-anchor="middle">8 s</text><text class="z-klein" x="70" y="238">Zeit ab dem Drücken</text><rect class="z-weich" x="70" y="40" width="52" height="40"/><text class="z-text" x="74" y="30">Gruppe rufen</text><rect class="z-flaeche" x="122" y="40" width="104" height="40" style="stroke-dasharray:4 3"/><text class="z-klein" x="174" y="64" text-anchor="middle">nichts</text><rect class="z-signal" x="226" y="40" width="260" height="40"/><text class="z-text" x="356.0" y="64" text-anchor="middle" style="fill:#fff">Abbruch-Zeit</text><path d="M486 30 V150" style="stroke:var(--signal-tinte);stroke-width:2.5"/><text class="z-text" x="480" y="24" text-anchor="end" style="fill:var(--signal-tinte);font-weight:600">Notruf</text><text class="z-klein" x="70" y="104">Finger auf dem Knopf</text><rect x="70" y="112" width="156" height="10" style="fill:var(--tinte)"/><text class="z-klein" x="148.0" y="140" text-anchor="middle">3 s halten</text><text class="z-klein" x="232" y="121">dann loslassen</text><text class="z-klein" x="232" y="140">nochmal drücken = abbrechen</text><text class="z-klein" x="70" y="172">Brummen jede Sekunde</text><circle cx="122" cy="182" r="3" style="fill:var(--signal)"/><circle cx="174" cy="182" r="3" style="fill:var(--signal)"/><circle cx="226" cy="182" r="3" style="fill:var(--signal)"/><circle cx="278" cy="182" r="3" style="fill:var(--signal)"/><circle cx="330" cy="182" r="3" style="fill:var(--signal)"/><circle cx="382" cy="182" r="3" style="fill:var(--signal)"/><circle cx="434" cy="182" r="3" style="fill:var(--signal)"/></svg><figcaption>Kurz drücken ruft die Gruppe. Wer 3 Sekunden hält, startet die Abbruch-Zeit. Nach 8 Sekunden geht der Notruf hinaus.</figcaption></figure>
+    <table class="tabelle">
+      <thead><tr><th>Du tust</th><th>Der Chip macht</th><th>Du siehst und spürst</th></tr></thead>
+      <tbody>
+        <tr><th>Kurz drücken (bis 1 Sekunde)</th><td data-label="CHIP">ruft die Gruppe</td><td data-label="DU">3 s grün und ein kurzes Brummen. Bei den anderen Chips der Gruppe (nach bis zu etwa 20&nbsp;s): 3-mal lang vibrieren und 5 s gelb.</td></tr>
+        <tr><th>Länger als 1, aber kürzer als 3 Sekunden halten, dann loslassen</th><td data-label="CHIP">nichts</td><td data-label="DU">jede Sekunde ein kurzes Brummen, danach nichts mehr <span class="stempel s-entschieden">Entschieden</span></td></tr>
+        <tr><th>3 Sekunden halten</th><td data-label="CHIP">startet die Abbruch-Zeit (5 s)</td><td data-label="DU">Rot blinkt schnell, jede Sekunde ein Brummen</td></tr>
+        <tr><th>In der Abbruch-Zeit loslassen und noch einmal drücken</th><td data-label="CHIP">bricht ab, schickt nichts</td><td data-label="DU">1 s grün</td></tr>
+        <tr><th>In der Abbruch-Zeit nichts tun</th><td data-label="CHIP">schickt den Notruf</td><td data-label="DU">Rot leuchtet dauernd</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p><strong>Wichtig:</strong> Loslassen allein bricht den Notruf nicht ab. Man muss in der Abbruch-Zeit erst loslassen und dann <strong>noch einmal drücken</strong>. So kann ein Notruf nicht ausfallen, nur weil der Finger in der Aufregung abrutscht. <span class="stempel s-entschieden">Entschieden</span></p>
+      <p><strong>Zwischen 1 und 3 Sekunden loslassen tut nichts.</strong> Das ist Absicht: Noch ein Zeichen wäre für Gäste zu viel zum Merken. <span class="stempel s-entschieden">Entschieden</span></p>
+      <p><strong>In der Ladebox</strong> (und auf jedem Qi-Ladegerät) tut kurzes Drücken nichts. Den Notruf kann man dort trotzdem auslösen. <span class="stempel s-fest">Fest</span></p>
+      <p>Wie ein Notruf Schritt für Schritt durch den Chip wandert, zeigt <a href="kapitel-04.html#h-notruf">Kapitel 4</a>. Den Gruppenruf beschreibt auch <a href="kapitel-01.html#h-knopf">Kapitel 1</a>.</p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-innen">
+    <header>
+      <span class="mono">TEIL 2</span>
+      <h2 id="h-innen">Wie der Knopf drinnen funktioniert</h2>
+    </header>
+    <div class="text">
+      <p>Unter dem Knopf liegen zwei Metall-Kontakte. Drückt man, berühren sie sich. Lässt man los, drückt eine Feder sie wieder auseinander. So ein Knopf heißt <span class="wort" data-wort="Taster" data-erklaerung="Ein Knopf, der nur verbindet, solange man drückt. Lässt man los, ist die Verbindung wieder weg.">Taster</span>: Er verbindet nur, solange man drückt, wie eine Klingel und nicht wie ein Lichtschalter. <span class="stempel s-fest">Fest</span></p>
+      <p>Ein Bein des Knopfs geht an GND, das andere an den Anschluss <strong>PA4</strong> des Funkmoduls (Steckleiste J5, Stift 4, siehe <a href="kapitel-07.html">Kapitel 7</a>).</p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 560 250" role="img" aria-labelledby="it id"><title id="it">Der Knopf am Funkmodul</title><desc id="id">Zwei Bilder. Links ist der Knopf losgelassen: Der Widerstand im Funkchip zieht die Leitung PA4 auf 3,3 Volt, das Funkmodul liest hoch. Rechts ist der Knopf gedrückt: Die Leitung ist mit GND verbunden, das Funkmodul liest 0 Volt, also gedrückt.</desc><rect class="z-flaeche" x="20" y="20" width="110" height="150" rx="4"/><text class="z-klein" x="28" y="38">im Funkchip</text><text class="z-text" x="28" y="58">3,3 V</text><path class="z-linie" d="M75 64 V78"/><rect class="z-weich" x="65" y="78" width="20" height="40"/><text class="z-klein" x="90" y="102">40 kΩ</text><path class="z-linie" d="M75 118 V140 H130"/><text class="z-text" x="28" y="160">PA4</text><path class="z-linie" d="M130 140 H180"/><circle cx="180" cy="140" r="3" style="fill:var(--tinte)"/><path class="z-linie" d="M180 140 L216 118" style="stroke-width:2.5"/><circle cx="220" cy="140" r="3" style="fill:var(--tinte)"/><text class="z-klein" x="200" y="110" text-anchor="middle">Knopf</text><path class="z-linie" d="M220 140 H250 V160 M238 160 H262 M243 165 H257 M247 170 H253"/><text class="z-klein" x="250" y="186" text-anchor="middle">GND</text><text class="z-text" x="140" y="214" text-anchor="middle" style="font-weight:600">losgelassen: PA4 = 3,3 V</text><text class="z-klein" x="140" y="234" text-anchor="middle">kein Strom</text><rect class="z-flaeche" x="300" y="20" width="110" height="150" rx="4"/><text class="z-klein" x="308" y="38">im Funkchip</text><text class="z-text" x="308" y="58">3,3 V</text><path class="z-linie" d="M355 64 V78"/><rect class="z-weich" x="345" y="78" width="20" height="40"/><text class="z-klein" x="370" y="102">40 kΩ</text><path class="z-linie" d="M355 118 V140 H410"/><text class="z-text" x="308" y="160">PA4</text><path class="z-linie" d="M410 140 H460"/><circle cx="460" cy="140" r="3" style="fill:var(--tinte)"/><path d="M460 140 H500" style="stroke:var(--signal);stroke-width:3"/><circle cx="500" cy="140" r="3" style="fill:var(--tinte)"/><text class="z-klein" x="480" y="126" text-anchor="middle">Knopf</text><path class="z-linie" d="M500 140 H530 V160 M518 160 H542 M523 165 H537 M527 170 H533"/><text class="z-klein" x="530" y="186" text-anchor="middle">GND</text><text class="z-text" x="420" y="214" text-anchor="middle" style="fill:var(--signal-tinte);font-weight:600">gedrückt: PA4 = 0 V</text><text class="z-klein" x="420" y="234" text-anchor="middle">Strom fließt: etwa 0,08 mA</text></svg><figcaption>Losgelassen hält der Widerstand im Funkchip PA4 auf 3,3 V. Gedrückt verbindet der Knopf PA4 mit GND, dann sind es 0 V.</figcaption></figure>
+    <div class="text">
+      <p><strong>Woher weiß das Funkmodul, ob gedrückt ist?</strong> Im Funkchip ist ein <span class="wort" data-wort="Pull-up" data-erklaerung="Ein Widerstand, der eine Leitung auf Plus hält, solange nichts anderes sie herunterzieht.">Pull-up</span> eingeschaltet: ein Widerstand von etwa 40 kΩ zwischen PA4 und 3,3 V. Er ist wie ein ganz dünner Wasserschlauch, der eine Leitung immer leicht unter Druck hält. <span class="stempel s-fest">Fest</span></p>
+      <ul>
+        <li><strong>Losgelassen:</strong> Nichts läuft ab. Die Leitung bleibt voll, PA4 hat 3,3 V. Das Funkmodul liest „nicht gedrückt“.</li>
+        <li><strong>Gedrückt:</strong> Der Knopf öffnet einen dicken Abfluss nach GND. Der Druck fällt sofort auf 0 V. Das Funkmodul liest „gedrückt“.</li>
+      </ul>
+      <p>Darum braucht der Knopf keinen eigenen Widerstand auf der Platine. Mehr zum Pull-up steht in <a href="kapitel-03.html">Kapitel 3</a>.</p>
+    </div>
+    <details class="genauer">
+      <summary>Rechnung: Wie viel Strom fließt, wenn man drückt?</summary>
+      <p><strong>Ergebnis:</strong> Etwa 0,08 mA, und nur solange man drückt. Für den Akku spielt das keine Rolle. <span class="stempel s-fest">Fest</span></p>
+      <ol class="rechnung">
+        <li>Spannung: 3,3 V. Widerstand im Funkchip: typisch 40 kΩ = 40 000 Ω (laut Datenblatt zwischen 25 und 55 kΩ).</li>
+        <li>Strom = Spannung ÷ Widerstand = 3,3 V ÷ 40 000 Ω ≈ 0,000 083 A ≈ 0,08 mA.</li>
+        <li>Kleinster Widerstand: 3,3 V ÷ 25 000 Ω ≈ 0,13 mA. Größter: 3,3 V ÷ 55 000 Ω ≈ 0,06 mA.</li>
+        <li>Zum Vergleich: Der ganze Chip braucht etwa 50 mA (<a href="kapitel-09.html">Kapitel 9</a>), also etwa 600-mal so viel (50 mA ÷ 0,08 mA ≈ 625).</li>
+      </ol>
+    </details>
+    <div class="text">
+      <p><strong>Prellen.</strong> Wenn die Kontakte zusammenstoßen, hüpfen sie ganz kurz, wie ein Ball, der auf den Boden fällt. Für das Funkmodul sieht das aus wie mehrmals schnell gedrückt. Darum wartet die Firmware <strong>30 Millisekunden</strong>, bis sich nichts mehr ändert. Erst dann zählt der Druck. Das nennt man <span class="wort" data-wort="Entprellen" data-erklaerung="Kurz warten, bis die Kontakte eines Knopfs nicht mehr hüpfen, und erst dann den Druck zählen.">Entprellen</span>. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 560 190" role="img" aria-labelledby="pt pd"><title id="pt">Prellen</title><desc id="pd">Die Spannung an PA4 über der Zeit. Beim Drücken fällt sie nicht sauber auf 0 Volt, sondern springt ein paar Mal hin und her, weil die Kontakte hüpfen. Die Firmware wartet 30 Millisekunden, bis sich nichts mehr ändert, und zählt erst dann den Druck.</desc><text class="z-klein" x="20" y="44">3,3 V</text><text class="z-klein" x="20" y="124">0 V</text><path d="M70 40 H170 V120 H180 V40 H186 V120 H200 V40 H204 V120 H510" style="fill:none;stroke:var(--tinte);stroke-width:2.2"/><path d="M170 140 V150 H206 V140" style="fill:none;stroke:var(--signal);stroke-width:2"/><text class="z-klein" x="188" y="168" text-anchor="middle">hüpft</text><path d="M204 30 V24 H310 V30" style="fill:none;stroke:var(--signal);stroke-width:2"/><text class="z-text" x="257" y="16" text-anchor="middle">30 ms warten</text><path d="M310 34 V130" style="stroke:var(--signal-tinte);stroke-width:2;stroke-dasharray:4 3"/><text class="z-text" x="318" y="100" style="fill:var(--signal-tinte);font-weight:600">jetzt zählt der Druck</text><text class="z-klein" x="70" y="184">Zeit → (nicht maßstäblich)</text></svg><figcaption>Die Kontakte hüpfen kurz. Erst nach 30 ms Ruhe zählt der Druck.</figcaption></figure>
+    <div class="text">
+      <p>Wie lange unser Knopf wirklich prellt, wissen wir erst mit dem gekauften Knopf. 30 ms ist so kurz, dass man es beim Drücken nicht merkt. <span class="stempel s-offen">Offen</span></p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-schief">
+    <header>
+      <span class="mono">TEIL 3</span>
+      <h2 id="h-schief">Wie ein Notruf endet und wenn etwas schiefgeht</h2>
+    </header>
+    <div class="text">
+      <p><a href="kapitel-04.html#h-notruf">Kapitel 4</a> hört auf, wenn die Bergbahn antwortet. So geht es weiter: <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Was passiert</th><th>LED</th><th>Vibration</th></tr></thead>
+      <tbody>
+        <tr><th>Notruf ist gesendet</th><td data-label="LED">rot dauernd</td><td data-label="VIBRATION">keine</td></tr>
+        <tr><th>Der Server hat ihn bekommen</th><td data-label="LED">keine Änderung</td><td data-label="VIBRATION">keine</td></tr>
+        <tr><th>Ein Mensch hat übernommen</th><td data-label="LED">rot blinkt</td><td data-label="VIBRATION">2-mal lang</td></tr>
+        <tr><th>Die Helfer sind vor Ort</th><td data-label="LED">rot blinkt</td><td data-label="VIBRATION">noch einmal 2-mal lang</td></tr>
+        <tr><th>Die Bergbahn schließt ab</th><td data-label="LED">3 s grün</td><td data-label="VIBRATION">keine</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p>Hat nur der Server den Notruf, zeigt der Chip noch nichts. Ein Computer ist kein Mensch, und der Gast soll nicht zu früh glauben, dass Hilfe kommt. <span class="stempel s-entschieden">Entschieden</span></p>
+      <p><strong>Nur die Bergbahn beendet einen Notruf.</strong> Solange er läuft, achtet der Chip nicht auf den Knopf. Bis der Server bestätigt, sendet der Chip immer wieder und gibt nie auf. <span class="stempel s-entschieden">Entschieden</span></p>
+      <p><strong>Wenn etwas schiefgeht, warnt der Chip:</strong> Rot blinkt doppelt, jede Minute vibriert er 3-mal kurz. Das heißt: <strong>selbst die Bergrettung rufen</strong> (in Österreich 140), zum Beispiel mit dem Handy von jemandem in der Nähe. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Was schiefgeht</th><th>Warnung</th></tr></thead>
+      <tbody>
+        <tr><th>Keine Antwort vom Server</th><td data-label="WANN">nach 90 Sekunden</td></tr>
+        <tr><th>Kein Mensch übernimmt</th><td data-label="WANN">nach 3 Minuten</td></tr>
+        <tr><th>Der Chip kann gar nicht senden</th><td data-label="WANN">sofort</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p>Startet der Chip mitten im Notruf neu, sendet er denselben Notruf weiter. Er hat ihn sich im <span class="wort" data-wort="Flash-Speicher" data-erklaerung="Speicher im Funkchip, der seinen Inhalt auch ohne Strom behält, wie ein Notizblock.">Flash-Speicher</span> gemerkt. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <details class="genauer">
+      <summary>Genauer: Was die Firmware dabei macht</summary>
+      <ul>
+        <li>Der Server antwortet mit <code>ACK</code> („habe ich“). Die Bergbahn schickt <code>HELP 1</code> (übernommen), <code>2</code> (vor Ort), <code>3</code> (erledigt). <code>HELP 3</code> wirkt nur, wenn vorher <code>ACK</code> oder <code>HELP 1</code>/<code>2</code> angekommen ist.</li>
+        <li>Wiederholen: zuerst 6-mal alle 4–8 s, danach alle 15–25 s. Ein Gruppenruf hört nach 8 Versuchen auf.</li>
+        <li>„Kann nicht senden“ heißt: mehr als 3 Versuche hintereinander klappen nicht.</li>
+        <li>Die Warnung bleibt, bis <code>HELP 1</code> oder <code>HELP 2</code> kommt. Nach einem Neustart beginnen die 90 s und 3 min von vorne.</li>
+      </ul>
+    </details>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-fehlalarm">
+    <header>
+      <span class="mono">TEIL 4</span>
+      <h2 id="h-fehlalarm">Schutz vor Fehlalarm</h2>
+    </header>
+    <div class="text">
+      <p>Der Knopf ist groß, damit man ihn mit Handschuhen trifft (<a href="kapitel-06.html#h-bedienung">Kapitel 6</a>). Darum drückt man ihn auch leichter aus Versehen. Drei Hürden machen einen <span class="wort" data-wort="Fehlalarm" data-erklaerung="Ein Notruf, den niemand wollte, zum Beispiel weil der Knopf aus Versehen gedrückt wurde.">Fehlalarm</span> unwahrscheinlich: <span class="stempel s-entschieden">Entschieden</span></p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Hürde</th><th>Was sie bringt</th></tr></thead>
+      <tbody>
+        <tr><th>1. Der Kragen</th><td data-label="SCHUTZ">Weicher Ring um den Knopf (<a href="kapitel-15.html">Kapitel 15</a>). Kanten und Gurte drücken ihn schwerer, der Daumen trifft ihn trotzdem.</td></tr>
+        <tr><th>2. 3 Sekunden halten</th><td data-label="SCHUTZ">Ein kurzer Stoß reicht nicht. Der Chip brummt jede Sekunde, man merkt es.</td></tr>
+        <tr><th>3. 5 Sekunden Abbruch-Zeit</th><td data-label="SCHUTZ">Rot blinkt schnell. Wer es nicht wollte, drückt noch einmal.</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p>Drückt etwas den Knopf 8 Sekunden lang, zum Beispiel weil man sich auf den Chip setzt, geht der Notruf trotzdem hinaus. Ob der Kragen genug schützt, testen wir mit dem echten Knopf. <span class="stempel s-offen">Offen</span></p>
+    </div>
+    <details class="genauer">
+      <summary>Genauer: Warum nicht länger halten?</summary>
+      <p>Wer verletzt ist, soll nicht lange warten. 3 + 5 = 8 Sekunden sind ein Kompromiss. Ob es passt, sehen wir am Testtag (Kapitel 19). In der Firmware sind es zwei Zahlen (<code>HALTEN_MS</code>, <code>ABBRUCH_MS</code>). <span class="stempel s-geschaetzt">Geschätzt</span></p>
+    </details>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-woerter">
+    <header>
+      <span class="mono">NACHSCHLAGEN</span>
+      <h2 id="h-woerter">Wörter in diesem Kapitel</h2>
+    </header>
+    <div class="text"><p>Alle Fachwörter dieses Kapitels. Im Text kannst du auf ein orange gepunktetes Wort tippen, dann erscheint die Erklärung direkt dort.</p></div>
+    <dl class="woerter"><div><dt>Entprellen</dt><dd>Kurz warten, bis die Kontakte eines Knopfs nicht mehr hüpfen, und erst dann den Druck zählen.</dd></div><div><dt>Fehlalarm</dt><dd>Ein Notruf, den niemand wollte, zum Beispiel weil der Knopf aus Versehen gedrückt wurde.</dd></div><div><dt>Flash-Speicher</dt><dd>Speicher im Funkchip, der seinen Inhalt auch ohne Strom behält, wie ein Notizblock.</dd></div><div><dt>Pull-up</dt><dd>Ein Widerstand, der eine Leitung auf Plus hält, solange nichts anderes sie herunterzieht.</dd></div><div><dt>Taster</dt><dd>Ein Knopf, der nur verbindet, solange man drückt. Lässt man los, ist die Verbindung wieder weg.</dd></div></dl>
+  </section>
+
+  <section class="abschnitt" id="ergebnis" aria-labelledby="h-ergebnis">
+    <header>
+      <span class="mono">KURZFASSUNG</span>
+      <h2 id="h-ergebnis">Das Ergebnis</h2>
+    </header>
+    <div class="ergebnis">
+      <ul><li>Kurz drücken (bis 1 s) ruft die Gruppe. 3 s halten startet 5 s Abbruch-Zeit, danach geht der Notruf hinaus.</li><li>Abbrechen geht nur mit einem zweiten Druck in der Abbruch-Zeit, Loslassen reicht nicht.</li><li>Der Knopf verbindet PA4 mit GND. Ein Widerstand im Funkchip (etwa 40 kΩ) hält PA4 sonst auf 3,3 V.</li><li>Die Firmware wartet 30 ms, bis der Knopf nicht mehr prellt.</li><li>Nur die Bergbahn beendet einen Notruf, dann leuchtet der Chip 3 s grün.</li><li>Geht etwas schief, warnt der Chip (rot doppelt, 3-mal kurz vibrieren): selbst die Bergrettung rufen (in Österreich 140).</li><li>Drei Hürden gegen Fehlalarm: Kragen, 3 s halten, 5 s Abbruch-Zeit.</li></ul>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-offen">
+    <header>
+      <span class="mono">NOCH NICHT GEKLÄRT</span>
+      <h2 id="h-offen">Was noch offen ist</h2>
+    </header>
+    <ul class="offen-liste"><li><strong>Welcher Knopf.</strong> Das genaue Modell (25 mm, IP67, Taster) steht noch nicht fest. Danach Datenblatt prüfen: Dichtheit, Tiefe hinter dem Deckel, wie lange er prellt.</li><li><strong>Kragen testen.</strong> Mit dem echten Knopf prüfen, ob der Kragen in Jackentasche, beim Hinsetzen und unter dem Rucksack genug schützt.</li><li><strong>Kälte und Schnee.</strong> Prüfen, ob festgefrorener Schnee den Knopf drückt oder blockiert.</li><li><strong>3 und 5 Sekunden.</strong> Am Testtag prüfen, ob die Zeiten für Gäste passen.</li></ul>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-quellen">
+    <header>
+      <span class="mono">NACHWEISE</span>
+      <h2 id="h-quellen">Quellen</h2>
+    </header>
+    <ol class="quellen"><li><a href="https://www.st.com/resource/en/datasheet/stm32wle5cc.pdf">STM32WLE5CC Datenblatt</a> (DS13105 Rev 12), Tabelle 73: Pull-up-Widerstand 25 / 40 / 55 kΩ (kleinster / typisch / größter)</li><li>Chip-Software von Lukas Eder (Repository <code>skitag-software</code>, Ordner <code>chip/skitag_chip</code>): config.h (KURZ_MAX_MS 1000, HALTEN_MS 3000, ABBRUCH_MS 5000, ENTPRELLEN_MS 30), skitag_chip.ino (knopfTick: Abbruch nur durch erneuten Druck, kurzer Druck in der Ladebox ohne Wirkung), anzeige.h (LED und Vibration)</li><li>Chip-Software von Lukas Eder (Repository <code>skitag-software</code>, Ordner <code>chip/skitag_chip</code>): skitag_chip.ino (notrufTick: Warnung nach 90 s / 180 s; Senden klappt mehr als 3-mal nicht → sofort; befehl: ACK, HELP 1–3; notrufBeenden: 3 s grün; setup: Neustart setzt den Notruf fort), config.h (WARNUNG_OHNE_ACK_MS, WARNUNG_OHNE_HELP_MS, WARNUNG_WIEDERHOLEN_MS, WDH_*), proto.h (CMD_HELP)</li><li>Kapitel 4 (Notruf Schritt für Schritt), Kapitel 6 (Entscheidung Knopf), Kapitel 15 (Kragen)</li><li>Kapitel 3 (Pull-up), Kapitel 5 (Knopf), Kapitel 7 (PA4 an J5, Stift 4)</li></ol>
+  </section>
+
+  <nav class="blaettern" aria-label="Blättern">
+    <a href="kapitel-10.html"><span class="mono">ZURÜCK</span><strong>10 Laden</strong></a>
+    <div class="weiter"><span class="mono">WEITER · KOMMT NOCH</span><strong>12 LED und Vibration</strong></div>
+  </nav>
+
+  <footer class="fuss">
+    <span>SkiTag · Werkstattbuch · Blatt 11</span>
+    <span>2026</span>
+  </footer>
+</div>

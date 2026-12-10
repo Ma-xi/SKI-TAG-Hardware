@@ -17,7 +17,7 @@
       ["09", "Akku und Laufzeit bei Kälte", "kapitel-09.html"],
       ["10", "Laden", "kapitel-10.html"]]],
     ["Bedienung und Software", [
-      ["11", "Knopf und SOS"],
+      ["11", "Knopf und SOS", "kapitel-11.html"],
       ["12", "LED und Vibration"],
       ["13", "Firmware"],
       ["14", "Firmware aufspielen"]]],
