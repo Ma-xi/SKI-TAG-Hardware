@@ -164,7 +164,7 @@
           <dl class="chip-zeigt">
             <dt>BEI JONAS</dt><dd>LED blinkt rot, 2-mal lang vibrieren: Hilfe ist unterwegs</dd>
           </dl>
-          <p>Kommt der Notruf nicht an, merkt Jonas das auch: Nach 90 Sekunden ohne Bestätigung blinkt die LED doppelt rot, und der Chip vibriert jede Minute 3-mal kurz. Dann heißt es selbst die Bergrettung rufen, Notruf <strong>140</strong>, zum Beispiel mit dem Handy eines anderen Skifahrers.</p>
+          <p>Kommt der Notruf nicht an, merkt Jonas das auch: Nach 90 Sekunden ohne Bestätigung blinkt die LED doppelt rot, und der Chip vibriert jede Minute 3-mal kurz. Genauso warnt er, wenn der Notruf zwar angekommen ist, aber nach 3 Minuten noch niemand von der Bergbahn ihn übernommen hat. Dann heißt es selbst die Bergrettung rufen, Notruf <strong>140</strong>, zum Beispiel mit dem Handy eines anderen Skifahrers.</p>
         </div>
       </li>
       <li>
@@ -289,7 +289,7 @@
         <li>Kurz drücken ruft die eigene Gruppe. 3 Sekunden halten schickt einen Notruf mit Position an die Bergbahn, mit 5 Sekunden zum Abbrechen.</li>
         <li>Wer den Reichweiten-Alarm einschaltet, spürt eine Vibration, wenn sich jemand aus der Gruppe weiter entfernt als eingestellt.</li>
         <li>Der Chip braucht kein Handy und kein Handynetz. Er funkt über LoRa zu Empfängern am Berg.</li>
-        <li>Kommt ein Notruf nicht an, warnt der Chip nach 90 Sekunden. Dann selbst 140 rufen.</li>
+        <li>Kommt ein Notruf nicht an, warnt der Chip nach 90 Sekunden. Hat ihn nach 3 Minuten niemand übernommen, warnt er auch. Dann selbst 140 rufen.</li>
       </ul>
     </div>
   </section>
@@ -303,7 +303,6 @@
       <li><strong>Laufzeit bei Kälte.</strong> Wie lange der Akku bei Minusgraden hält, kommt in Kapitel 9.</li>
       <li><strong>Reichweite am Berg.</strong> Wie weit der Funk zwischen Bäumen und hinter Kuppen kommt, zeigt erst der Testtag.</li>
       <li><strong>Funk durch Schnee.</strong> Ob ein Chip unter Schnee noch empfangen wird, ist nicht getestet.</li>
-      <li><strong>Warnung, wenn die Bergbahn nichts sieht.</strong> Der Server bestätigt einen Notruf, sobald er ihn hat. Fällt danach beim Server das Internet aus, sieht die Bergbahn den Notruf nicht, und der Chip warnt trotzdem nicht. Vorschlag: Der Chip warnt auch, wenn nach etwa 3 Minuten niemand den Notruf angenommen hat. Noch nicht entschieden.</li>
     </ul>
   </section>
 
@@ -313,8 +312,8 @@
       <h2 id="h-quellen">Quellen</h2>
     </header>
     <ol class="quellen">
-      <li>Chip-Firmware, Dateien <code>config.h</code> und <code>skitag_chip.ino</code> im Projektordner <code>material/firmware/skitag_chip</code>: Zeiten (3 s, 5 s, 90 s, 20 s), Funkfrequenz, Verhalten von LED und Vibration.</li>
-      <li>Gehäusemodell <code>material/scad/chip_gehaeuse.scad</code>: Maße und Material.</li>
+      <li>Chip-Software von Lukas Eder (Repository <code>skitag-software</code>, Ordner <code>chip/skitag_chip</code>, Dateien <code>config.h</code> und <code>skitag_chip.ino</code>): Zeiten (3 s, 5 s, 90 s, 180 s, 20 s), Funkfrequenz, Verhalten von LED und Vibration.</li>
+      <li>Gehäuse: Druckdateien in <a href="kapitel-15.html">Kapitel 15</a> und die <a href="3d.html">3D-Seite</a>: Maße und Material.</li>
       <li>Tobias Strobl: <a href="https://tobiass3.github.io/SKI-TAG/">SkiTag Projekt-Buch</a>, für die App und den Reichweiten-Alarm.</li>
       <li>Lukas Eder: <a href="https://lukcoderc.github.io/SKI-TAG/">SkiTag Netzwerk-Buch</a>, für Empfänger, Server und die Bestätigung von Notrufen.</li>
       <li>Alpinnotruf 140 in Österreich: <a href="https://www.bergrettung.at/">Österreichischer Bergrettungsdienst</a>.</li>

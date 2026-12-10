@@ -476,8 +476,8 @@
       <h2 id="h-quellen">Quellen</h2>
     </header>
     <ol class="quellen">
-      <li>Bisheriger Test-Bauplan <code>material/test-bauplan.html</code>: Teileliste, Akku 1000 statt 500 mAh, Gehäuse-Material, Frequenz, Kosten.</li>
-      <li>Firmware <code>material/firmware/skitag_chip</code>: Akku-Stand und „bewegt sich“ in jeder Nachricht, Knopf 3 s und 5 s.</li>
+      <li>Früherer Test-Bauplan des Prototyps (alte Arbeitsdatei, nicht mehr vorhanden): Teileliste, Akku 1000 statt 500 mAh, Gehäuse-Material, Frequenz, Kosten.</li>
+      <li>Chip-Software von Lukas Eder (Repository <code>skitag-software</code>, Ordner <code>chip/skitag_chip</code>): Akku-Stand und „bewegt sich“ in jeder Nachricht, Knopf 3 s und 5 s.</li>
       <li><a href="https://docs.rakwireless.com/product-categories/wisduo/rak3172-module/datasheet/">RAK3172 Datenblatt</a> (Chip STM32WLE5CC mit Funk und Mikrocontroller, Temperatur je Ausführung), <a href="https://docs.rakwireless.com/product-categories/wisduo/rak3272s-breakout-board/datasheet/">RAK3272S Datenblatt</a> (Adapter-Platine)</li>
       <li>Firmware <code>proto.h</code>: Verschlüsselung mit SipHash-2-4 als Schlüsselstrom und Prüfsumme; <code>skitag_chip.ino</code>: „bewegt“ = Bewegung in den letzten 60 s.</li>
       <li>Frequenz-Regeln für 869,40–869,65 MHz (500 mW, 10 % Sendezeit): bisheriger Test-Bauplan und europäische Empfehlung ERC/REC 70-03 der CEPT (Geräte mit kurzer Reichweite). Sendezeit 0,23 s je Nachricht und Abstände 20 s bzw. 4–8 s beim Notruf: Firmware.</li>
