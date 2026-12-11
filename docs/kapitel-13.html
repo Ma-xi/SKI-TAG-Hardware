@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kapitel 13 · Firmware · SkiTag Werkstattbuch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="werkbank.css?v=20261207">
+<script src="thema.js"></script>
+<script src="kapitel-leiste.js" defer></script>
+<script src="sprung.js" defer></script>
+<script src="begriffe.js" defer></script>
+
+<style>
+  .karten-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; }
+  .teil-karte h3 { font-size: 18px; margin: 0 0 6px; }
+  .teil-karte p { margin: 0 0 6px; }
+  .teil-karte img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--linie); margin-bottom: 10px; }
+  .teil-karte .mono { font-size: 12px; color: var(--tinte-3); }
+  .bauschritt { background: var(--karte); border: 1.5px solid var(--tinte); border-left: 6px solid var(--signal); padding: 14px 18px; display: grid; gap: 10px; max-width: 52em; margin-bottom: 16px; }
+  .bauschritt h3 { font-size: 21px; margin: 0; }
+  .bauschritt .s-nr { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--signal-tinte); margin: 0; }
+  .bauschritt ol, .bauschritt ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; }
+  .kasten { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; border-top: 1px dashed var(--linie); padding-top: 10px; }
+  .kasten dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--tinte-3); padding-top: 3px; }
+  .kasten dd { margin: 0; }
+  .kasten dt.achtung { color: var(--signal-tinte); }
+  .bild-breit { display: block; width: 100%; max-width: 760px; height: auto; background: #fff; border: 1px solid var(--linie); }
+  .abhaken td:last-child, .abhaken th:last-child { width: 3em; text-align: center; }
+  .abhaken input { width: 20px; height: 20px; accent-color: var(--signal); }
+  .download a { font-weight: 600; }
+  @media (max-width: 560px) { .kasten { grid-template-columns: minmax(0, 1fr); gap: 2px; } .kasten dd { margin-bottom: 6px; } }
+</style>
+
+<div class="blatt">
+
+  <div class="kopf">
+    <div class="leiste">
+      <a class="marke mono" href="index.html">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="var(--signal)"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#fff" stroke-width="2"/></svg>
+        SkiTag · Hardware-Buch
+      </a>
+      <button class="thema mono" type="button" hidden></button>
+    </div>
+    <div class="schriftfeld" aria-label="Angaben zu diesem Blatt">
+      <div>Blatt</div><div>13 · Firmware</div>
+      <div>Bereich</div><div>Software</div>
+      <div>Stand</div><div>11.12.2026</div>
+    </div>
+  </div>
+
+  <div class="kap-titel">
+    <div>
+      <p class="kap-nr">KAP. 13 · SOFTWARE</p>
+      <h1>Firmware</h1>
+      <p class="einstieg">Die Firmware ist das Programm im Funkmodul. Sie liest Knopf, GPS und Sensoren, schickt Meldungen an die Bergbahn, hört auf Antworten und passt auf, dass der Chip nicht hängen bleibt. Hier steht, wie sie aufgebaut ist und was sie wann tut.</p>
+      <p class="lesezeit mono">Eilig? Die Kurzfassung steht unten unter <a href="#ergebnis">„Das Ergebnis“</a>.</p>
+    </div>
+    <figure class="zeichnung">
+      <svg viewBox="0 0 460 400" role="img" aria-labelledby="zt zd">
+        <title id="zt">Explosionszeichnung des Chips</title>
+        <desc id="zd">Die Schichten des Chips. Orange ist die Platine: Auf ihr steckt das Funkmodul, in dem die Firmware läuft.</desc>
+        <line class="z-hilfe" x1="150" y1="18" x2="150" y2="372"/>
+        <g class="z-blass">
+          <rect class="z-modul" x="122" y="26" width="56" height="10" rx="5"/>
+          <rect class="z-flaeche" x="136" y="14" width="28" height="16" rx="4"/>
+          <path class="z-linie" d="M178 22 H 300"/>
+          <text class="z-nr" x="306" y="18">KAP. 11</text>
+          <text class="z-text" x="306" y="31">Knopf und Kragen</text>
+        </g>
+        <g class="z-blass">
+          <path class="z-flaeche" d="M48 66 H252 a10 10 0 0 1 10 10 V82 H38 V76 a10 10 0 0 1 10 -10 Z"/>
+          <rect class="z-flaeche" x="134" y="58" width="16" height="10" rx="2"/>
+          <circle cx="210" cy="74" r="4" fill="var(--tinte-3)"/>
+          <path class="z-linie" d="M262 74 H 300"/>
+          <text class="z-nr" x="306" y="70">KAP. 12, 15</text>
+          <text class="z-text" x="306" y="83">Deckel mit LED</text>
+        </g>
+        <g>
+          <rect class="z-signal" x="56" y="118" width="188" height="8" rx="1"/>
+          <rect class="z-weich" x="66" y="104" width="54" height="14"/>
+          <rect class="z-weich" x="130" y="98" width="46" height="20"/>
+          <rect class="z-weich" x="186" y="108" width="22" height="10"/>
+          <rect class="z-weich" x="214" y="108" width="22" height="10"/>
+          <path class="z-linie" d="M244 116 H 300"/>
+          <text class="z-nr aktiv" x="306" y="112">KAP. 4–8</text>
+          <text class="z-text" x="306" y="125">Platine mit Modulen</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="70" y="160" width="40" height="12"/>
+          <rect class="z-flaeche" x="196" y="158" width="38" height="14" rx="7"/>
+          <path class="z-linie" d="M234 165 H 300"/>
+          <text class="z-nr" x="306" y="161">KAP. 10, 12</text>
+          <text class="z-text" x="306" y="174">Lade-Modul, Motor</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="62" y="204" width="176" height="18" rx="3"/>
+          <path class="z-linie" d="M238 213 H 300"/>
+          <text class="z-nr" x="306" y="209">KAP. 9</text>
+          <text class="z-text" x="306" y="222">Akku</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="78" y="254" width="144" height="10" rx="2"/>
+          <ellipse cx="150" cy="259" rx="44" ry="3" fill="none" stroke="var(--tinte-3)" stroke-width="1.2"/>
+          <path class="z-linie" d="M222 259 H 300"/>
+          <text class="z-nr" x="306" y="255">KAP. 10</text>
+          <text class="z-text" x="306" y="268">Qi-Empfänger</text>
+        </g>
+        <g class="z-blass">
+          <path class="z-flaeche" d="M38 296 H262 V330 a12 12 0 0 1 -12 12 H50 a12 12 0 0 1 -12 -12 Z"/>
+          <path class="z-linie" d="M262 318 H 300"/>
+          <text class="z-nr" x="306" y="314">KAP. 15</text>
+          <text class="z-text" x="306" y="327">Unterteil und Hülle</text>
+        </g>
+        <path class="z-hilfe" d="M38 372 H262"/>
+        <path class="z-linie" d="M38 366 V378 M262 366 V378"/>
+        <text class="z-klein" x="118" y="392">100 mm mit Hülle</text>
+      </svg>
+      <figcaption><span>Orange: hier läuft die Firmware</span><span>nicht maßstäblich</span></figcaption>
+    </figure>
+
+  </div>
+
+  <section class="abschnitt" aria-labelledby="h-minute">
+    <header>
+      <span class="mono">TEIL 1</span>
+      <h2 id="h-minute">Die Firmware in einer Minute</h2>
+    </header>
+    <div class="text">
+      <p>Die <strong><span class="wort" data-wort="Firmware" data-erklaerung="Das Programm, das fest im Funkmodul steckt und alles steuert.">Firmware</span></strong> ist das Programm, das im Funkmodul läuft. Ohne sie wäre der Chip nur ein Haufen Teile. Geschrieben hat sie Lukas Eder. Er hat dafür Arduino benutzt, eine Programmier-Umgebung, die viele Schulen kennen. <span class="stempel s-fest">Fest</span></p>
+      <p>Die Firmware ist auf <strong>9 Dateien</strong> aufgeteilt, wie Schubladen in einer Werkstatt: Jede ist für einen Bereich zuständig. Wer am Funk etwas ändert, muss nur die Funk-Schublade aufmachen. Die Namen der Dateien brauchst du dir nicht zu merken. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Datei</th><th>Aufgabe</th></tr></thead>
+      <tbody>
+        <tr><th>skitag_chip.ino</th><td data-label="AUFGABE">der Chef: die Runde, Knopf, Notruf, Senden</td></tr>
+        <tr><th>config.h</th><td data-label="AUFGABE">alle Zahlen an einem Ort (Pins, Zeiten, Grenzen)</td></tr>
+        <tr><th>funk.h</th><td data-label="AUFGABE">LoRa senden und empfangen</td></tr>
+        <tr><th>gps.h</th><td data-label="AUFGABE">Position und Uhrzeit vom GPS</td></tr>
+        <tr><th>sensoren.h</th><td data-label="AUFGABE">Akku-Messer, Bewegungssensor, Lade-Modul</td></tr>
+        <tr><th>anzeige.h</th><td data-label="AUFGABE">LED und Motor (<a href="kapitel-12.html">Kapitel 12</a>)</td></tr>
+        <tr><th>proto.h</th><td data-label="AUFGABE">Pakete bauen, verschlüsseln und lesen</td></tr>
+        <tr><th>speicher.h</th><td data-label="AUFGABE">Dinge merken, die ohne Strom bleiben müssen</td></tr>
+        <tr><th>wachhund.h</th><td data-label="AUFGABE">Neustart, wenn das Programm hängt</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p><strong>Die Runde.</strong> Das Programm läuft immer im Kreis, wie ein Koch mit zehn Töpfen: Er rührt kurz in jedem und geht zum nächsten. Bleibt er bei einem Topf stehen, brennen die anderen an. Genauso schaut die Firmware kurz bei jeder Aufgabe vorbei (Ist der Knopf gedrückt? Ist eine Antwort da?) und geht gleich weiter. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 560 350" role="img" aria-labelledby="rt rd"><title id="rt">Die Runde der Firmware</title><desc id="rd">Zehn Aufgaben im Kreis: Wachhund füttern, Kabel zum Computer?, GPS lesen, Sensoren lesen, Knopf gedrückt?, Antwort da?, Notruf: warnen?, Ereignisse senden, Position senden, LED und Motor. Pfeile zeigen im Uhrzeigersinn von einer zur nächsten. In der Mitte steht: eine Runde ist sehr kurz, dann beginnt sie von vorne.</desc><circle cx="280" cy="175" r="118" style="fill:none;stroke:var(--linie);stroke-width:2;stroke-dasharray:5 4"/><circle class="z-signal" cx="280.0" cy="57.0" r="9"/><text class="z-klein" x="280.0" y="61.0" text-anchor="middle" style="fill:#fff">1</text><text class="z-text" x="280.0" y="37.0" text-anchor="middle">Wachhund füttern</text><path d="M311.0 56.8 L316.5 62.8 L308.6 64.4" style="fill:none;stroke:var(--tinte);stroke-width:1.6"/><circle class="z-flaeche" cx="349.4" cy="79.5" r="9"/><text class="z-klein" x="349.4" y="83.5" text-anchor="middle">2</text><text class="z-text" x="359.9" y="69.0" text-anchor="start">Kabel zum Computer?</text><path d="M374.6 97.6 L375.5 105.6 L368.1 102.3" style="fill:none;stroke:var(--tinte);stroke-width:1.6"/><circle class="z-flaeche" cx="392.2" cy="138.5" r="9"/><text class="z-klein" x="392.2" y="142.5" text-anchor="middle">3</text><text class="z-text" x="409.3" y="137.0" text-anchor="start">GPS lesen</text><path d="M402.0 168.0 L398.0 175.0 L394.0 168.0" style="fill:none;stroke:var(--tinte);stroke-width:1.6"/><circle class="z-flaeche" cx="392.2" cy="211.5" r="9"/><text class="z-klein" x="392.2" y="215.5" text-anchor="middle">4</text><text class="z-text" x="409.3" y="221.0" text-anchor="start">Sensoren lesen</text><path d="M382.8 241.0 L375.5 244.4 L376.3 236.3" style="fill:none;stroke:var(--tinte);stroke-width:1.6"/><circle class="z-flaeche" cx="349.4" cy="270.5" r="9"/><text class="z-klein" x="349.4" y="274.5" text-anchor="middle">5</text><text class="z-text" x="359.9" y="289.0" text-anchor="start">Knopf gedrückt?</text><path d="M324.4 288.9 L316.5 287.2 L321.9 281.3" style="fill:none;stroke:var(--tinte);stroke-width:1.6"/><circle class="z-flaeche" cx="280.0" cy="293.0" r="9"/><text class="z-klein" x="280.0" y="297.0" text-anchor="middle">6</text><text class="z-text" x="280.0" y="325.0" text-anchor="middle">Antwort da?</text><path d="M249.0 293.2 L243.5 287.2 L251.4 285.6" style="fill:none;stroke:var(--tinte);stroke-width:1.6"/><circle class="z-flaeche" cx="210.6" cy="270.5" r="9"/><text class="z-klein" x="210.6" y="274.5" text-anchor="middle">7</text><text class="z-text" x="200.1" y="289.0" text-anchor="end">Notruf: warnen?</text><path d="M185.4 252.4 L184.5 244.4 L191.9 247.7" style="fill:none;stroke:var(--tinte);stroke-width:1.6"/><circle class="z-flaeche" cx="167.8" cy="211.5" r="9"/><text class="z-klein" x="167.8" y="215.5" text-anchor="middle">8</text><text class="z-text" x="150.7" y="221.0" text-anchor="end">Ereignisse senden</text><path d="M158.0 182.0 L162.0 175.0 L166.0 182.0" style="fill:none;stroke:var(--tinte);stroke-width:1.6"/><circle class="z-flaeche" cx="167.8" cy="138.5" r="9"/><text class="z-klein" x="167.8" y="142.5" text-anchor="middle">9</text><text class="z-text" x="150.7" y="137.0" text-anchor="end">Position senden</text><path d="M177.2 109.0 L184.5 105.6 L183.7 113.7" style="fill:none;stroke:var(--tinte);stroke-width:1.6"/><circle class="z-flaeche" cx="210.6" cy="79.5" r="9"/><text class="z-klein" x="210.6" y="83.5" text-anchor="middle">10</text><text class="z-text" x="200.1" y="69.0" text-anchor="end">LED und Motor</text><path d="M235.6 61.1 L243.5 62.8 L238.1 68.7" style="fill:none;stroke:var(--tinte);stroke-width:1.6"/><text class="z-text" x="280" y="169" text-anchor="middle" style="font-weight:600">eine Runde</text><text class="z-klein" x="280" y="187" text-anchor="middle">sehr kurz,</text><text class="z-klein" x="280" y="202" text-anchor="middle">dann von vorne</text></svg><figcaption>Eine Runde ist sehr kurz, am Ende jeder Runde wartet die Firmware nur 5 Millisekunden. So merkt der Chip fast sofort, wenn etwas passiert. Wie lange eine Runde genau dauert, messen wir am echten Chip.</figcaption></figure>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-melden">
+    <header>
+      <span class="mono">TEIL 2</span>
+      <h2 id="h-melden">Was der Chip meldet und wann</h2>
+    </header>
+    <div class="text">
+      <p><strong>Alle 20 Sekunden</strong> schickt der Chip eine kurze Meldung an die Empfänger am Berg. In der Ladebox nur alle 60 Sekunden, dort bewegt sich ja nichts. <span class="stempel s-fest">Fest</span></p>
+      <p>In jeder Meldung steht: wo der Chip ist, wie schnell er fährt und wie voll der Akku ist. Dazu ein paar Ja/Nein-Angaben, zum Beispiel „steht in der Ladebox“ oder „Notruf läuft“. Das alles ist sehr kurz, nur 27 Byte, etwa so lang wie dieser halbe Satz. Mehr dazu in Kapitel 20. <span class="stempel s-fest">Fest</span></p>
+      <p><strong>Jeder Chip hat sein eigenes <span class="wort" data-wort="Zeitfenster" data-erklaerung="Die Zeit, in der nur ein bestimmter Chip senden darf, damit sich die Chips nicht gegenseitig stören.">Zeitfenster</span>.</strong> Würden alle gleichzeitig funken, verstünde der Empfänger keinen, wie wenn alle in einer Klasse gleichzeitig reden. Darum sind die 20 Sekunden in 5 Fenster zu je 4 Sekunden geteilt. Chip 1 sendet im ersten Fenster, Chip 2 im zweiten und so weiter. Damit alle dieselbe Uhrzeit haben, nehmen sie die Uhr vom GPS. <span class="stempel s-entschieden">Entschieden</span></p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 560 230" role="img" aria-labelledby="ft fd"><title id="ft">Jeder Chip hat sein eigenes Zeitfenster</title><desc id="fd">Eine Zeitleiste über 20 Sekunden, geteilt in fünf Fenster zu je 4 Sekunden für Chip 1 und 6, Chip 2 und 7, Chip 3 und 8, Chip 4 und 9, Chip 5 und 10. Chip 3 sendet in seinem Fenster ein kurzes Paket von etwa 0,2 Sekunden und hört danach 3 Sekunden lang zu. Nach 20 Sekunden beginnt alles von vorne.</desc><rect class="z-flaeche" x="60.0" y="40" width="90.0" height="44"/><text class="z-klein" x="105.0" y="66" text-anchor="middle">Chip 1, 6</text><rect class="z-flaeche" x="150.0" y="40" width="90.0" height="44"/><text class="z-klein" x="195.0" y="66" text-anchor="middle">Chip 2, 7</text><rect class="z-weich" x="240.0" y="40" width="90.0" height="44"/><text class="z-klein" x="285.0" y="66" text-anchor="middle">Chip 3, 8</text><rect class="z-flaeche" x="330.0" y="40" width="90.0" height="44"/><text class="z-klein" x="375.0" y="66" text-anchor="middle">Chip 4, 9</text><rect class="z-flaeche" x="420.0" y="40" width="90.0" height="44"/><text class="z-klein" x="465.0" y="66" text-anchor="middle">Chip 5, 10</text><text class="z-text" x="60.0" y="28">5 Fenster zu je 4 s</text><rect class="z-signal" x="276.0" y="104" width="5.2" height="22"/><rect x="281.2" y="104" width="67.5" height="22" style="fill:none;stroke:var(--signal-tinte);stroke-width:1.6;stroke-dasharray:4 3"/><text class="z-klein" x="272.0" y="120" text-anchor="end">Chip 3 sendet</text><text class="z-klein" x="314.2" y="146" text-anchor="middle">hört 3 s zu</text><path class="z-linie" d="M60.0 176 H510.0"/><path class="z-linie" d="M60.0 172 V180"/><text class="z-klein" x="60.0" y="196" text-anchor="middle">0 s</text><path class="z-linie" d="M150.0 172 V180"/><text class="z-klein" x="150.0" y="196" text-anchor="middle">4 s</text><path class="z-linie" d="M240.0 172 V180"/><text class="z-klein" x="240.0" y="196" text-anchor="middle">8 s</text><path class="z-linie" d="M330.0 172 V180"/><text class="z-klein" x="330.0" y="196" text-anchor="middle">12 s</text><path class="z-linie" d="M420.0 172 V180"/><text class="z-klein" x="420.0" y="196" text-anchor="middle">16 s</text><path class="z-linie" d="M510.0 172 V180"/><text class="z-klein" x="510.0" y="196" text-anchor="middle">20 s</text><text class="z-klein" x="60.0" y="220">danach beginnt alles von vorne (nächste 20 s)</text></svg><figcaption>Chip 3 sendet in seinem Fenster und hört danach 3 Sekunden zu (Teil 3).</figcaption></figure>
+    <div class="text">
+      <p><strong>Wichtiges geht sofort raus.</strong> Ein Notruf, ein Gruppenruf oder ein Neustart wartet nicht auf das eigene Fenster. Der Chip schickt es gleich und wiederholt es, bis der Server „habe ich“ antwortet (<a href="kapitel-11.html#h-schief">Kapitel 11</a>). <span class="stempel s-fest">Fest</span></p>
+      <p><strong>Bewegung.</strong> Der Bewegungssensor merkt, ob der Chip gerade wackelt. Die Firmware schickt nur mit: „hat sich in der letzten Minute deutlich bewegt“ oder eben nicht. Eine Sturz-Erkennung gibt es absichtlich nicht: Sie wäre zu ungenau. Ein Sturz im Schnee und ein Sprung über eine Welle sehen für den Sensor fast gleich aus. <span class="stempel s-entschieden">Entschieden</span></p>
+    </div>
+    <details class="genauer">
+      <summary>Genauer: Zeiten und Sonderfälle</summary>
+      <ul>
+        <li>Fenster = (Chip-Nummer − 1) geteilt durch 5, der Rest. Im Fenster sendet der Chip zu einem zufälligen Zeitpunkt, mit 0,5 s Abstand zum Rand.</li>
+        <li>Ohne GPS-Uhr (noch kein Empfang): alle 20 s plus 0 bis 3 s Zufall, damit sich die Chips nicht dauernd treffen.</li>
+        <li>Ladebox: nur in jedem dritten Takt, also alle 60 s.</li>
+        <li>Bewegt heißt: Der Messwert hat sich in den letzten 60 s um mehr als 120 mg geändert (mg = tausendstel Erdanziehung).</li>
+      </ul>
+    </details>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-zuhoeren">
+    <header>
+      <span class="mono">TEIL 3</span>
+      <h2 id="h-zuhoeren">Zuhören</h2>
+    </header>
+    <div class="text">
+      <p>Der Chip hört nicht dauernd zu, sondern nur <strong>3 Sekunden nach seiner eigenen Meldung</strong>. Der Server weiß das und antwortet genau dann. Wie ein Funkgerät: Man spricht, lässt die Taste los und wartet kurz auf die Antwort. <span class="stempel s-entschieden">Entschieden</span></p>
+      <p>Das spart viel Strom. Beim Zuhören braucht das Funkmodul etwa 5,2 mA. Weil es nur 3 von 20 Sekunden zuhört, sind es im Schnitt nur etwa 0,8 mA (<a href="kapitel-09.html">Kapitel 9</a>). Der Preis: Eine Antwort kann bis zu etwa 20 Sekunden warten, bis der Chip das nächste Mal sendet. <span class="stempel s-entschieden">Entschieden</span></p>
+      <p>In einer Antwort können Nachrichten für mehrere Chips stecken, wie Briefe in einem Postsack. Jeder Chip nimmt nur die mit seiner Nummer. Es gibt drei Arten: <strong>„habe ich“</strong> (Bestätigung), <strong>„du wirst gerufen“</strong> und <strong>„Meldung zum Notruf“</strong> (übernommen, vor Ort, erledigt). Was der Chip dann zeigt, steht in <a href="kapitel-12.html">Kapitel 12</a>. <span class="stempel s-fest">Fest</span></p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-sicher">
+    <header>
+      <span class="mono">TEIL 4</span>
+      <h2 id="h-sicher">Sicherheit</h2>
+    </header>
+    <div class="text">
+      <p>Niemand soll einen falschen Notruf schicken können. Dafür ist jede Meldung dreifach geschützt: <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Schutz</th><th>Was er tut</th></tr></thead>
+      <tbody>
+        <tr><th>Verschlüsselt</th><td data-label="SCHUTZ">Ort, Akku, Notruf und alles andere sind verwürfelt. Wer mithört, sieht nur Zeichensalat. Offen stehen nur die Chip-Nummer und die Nummer der Meldung, damit der Server weiß, von wem sie kommt.</td></tr>
+        <tr><th>Prüfwert</th><td data-label="SCHUTZ">Am Ende hängt ein <span class="wort" data-wort="Prüfwert" data-erklaerung="Eine Zahl am Ende jeder Meldung, die nur mit dem richtigen Schlüssel stimmt. Wie eine Unterschrift.">Prüfwert</span>, wie eine Unterschrift. Nur wer den Schlüssel kennt, kann ihn richtig berechnen. Eine gefälschte Meldung fällt sofort auf.</td></tr>
+        <tr><th>Zähler</th><td data-label="SCHUTZ">Jede Meldung hat eine Nummer, die immer größer wird. Eine Meldung, die schon angekommen ist, kann niemand ein zweites Mal einschleusen: Der Server nimmt nur Nummern an, die größer sind als die letzte.</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p>Auch der Chip prüft jede Antwort so. Der <strong>Schlüssel</strong> ist wie ein Passwort. Er kommt beim Einrichten in den Chip (Kapitel 14) und steht nie in diesem Buch. Im Test teilen sich die 5 Chips einen Schlüssel. Lukas' Server kann auch für jeden Chip einen eigenen berechnen. Das ist sicherer und kommt spätestens im Verleih. Wie das Verfahren genau funktioniert und warum der Prototyp ein einfacheres nutzt als der fertige Chip, steht in <a href="kapitel-06.html">Kapitel 6</a> und im <a href="https://lukcoderc.github.io/SKI-TAG/">Netzwerk-Buch von Lukas</a>. <span class="stempel s-entschieden">Entschieden</span></p>
+      <p><strong>Eine Grenze:</strong> Das GPS-Signal aus dem Weltall ist nicht geschützt. Ein Störgerät in der Nähe könnte dem Chip einen falschen Ort vorgaukeln. Das ist bei allen GPS-Geräten so, auch beim Handy. <span class="stempel s-fest">Fest</span></p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-haengt">
+    <header>
+      <span class="mono">TEIL 5</span>
+      <h2 id="h-haengt">Wenn etwas hängt</h2>
+    </header>
+    <div class="text">
+      <p><strong>Der <span class="wort" data-wort="Wachhund" data-erklaerung="Eine Uhr im Funkchip, die den Chip neu startet, wenn das Programm hängt. Englisch: Watchdog.">Wachhund</span>.</strong> Im Funkchip sitzt eine kleine Uhr, der Wachhund. Die Firmware muss ihn in jeder Runde „füttern“, also kurz zurücksetzen. Hängt das Programm, bleibt das Futter aus. Nach etwa 16 Sekunden ohne Futter startet der Wachhund den Chip neu, wie wenn man ein hängendes Handy aus- und wieder einschaltet. Abschalten kann man ihn nicht, auch nicht aus Versehen. <span class="stempel s-fest">Fest</span></p>
+      <p><strong>Was ein Neustart übersteht.</strong> Manches merkt sich der Chip im <span class="wort" data-wort="Flash-Speicher" data-erklaerung="Speicher im Funkchip, der seinen Inhalt auch ohne Strom behält, wie ein USB-Stick.">Flash-Speicher</span>. Der vergisst nichts, auch ohne Strom, wie ein USB-Stick: <span class="stempel s-fest">Fest</span></p>
+      <ul>
+        <li>Chip-Nummer und Schlüssel,</li>
+        <li>bis wohin die Meldungen schon nummeriert sind (damit die Nummer nie zurückspringt),</li>
+        <li>die Nummer der letzten Antwort,</li>
+        <li>ein laufender Notruf (der Chip schickt ihn nach dem Neustart weiter, <a href="kapitel-11.html#h-schief">Kapitel 11</a>).</li>
+      </ul>
+      <p>Nach jedem Neustart meldet der Chip das dem Server. So sieht die Bergbahn, wenn ein Chip immer wieder neu startet. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <details class="genauer">
+      <summary>Genauer: Warum der Strom beim Speichern ausfallen darf</summary>
+      <p>Der Speicher hat zwei Plätze, A und B. Die Firmware schreibt abwechselnd in einen davon und liest danach zur Kontrolle zurück. Fällt mitten im Schreiben der Strom aus, ist nur dieser eine Platz kaputt, der andere hat noch den letzten guten Stand. Den Zähler reserviert sie in 1000er-Schritten: Nach einem Neustart springt er auf die nächste Tausendergrenze. So wird keine Nummer doppelt benutzt.</p>
+    </details>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-woerter">
+    <header>
+      <span class="mono">NACHSCHLAGEN</span>
+      <h2 id="h-woerter">Wörter in diesem Kapitel</h2>
+    </header>
+    <div class="text"><p>Alle Fachwörter dieses Kapitels. Im Text kannst du auf ein orange gepunktetes Wort tippen, dann erscheint die Erklärung direkt dort.</p></div>
+    <dl class="woerter"><div><dt>Firmware</dt><dd>Das Programm, das fest im Funkmodul steckt und alles steuert.</dd></div><div><dt>Flash-Speicher</dt><dd>Speicher im Funkchip, der seinen Inhalt auch ohne Strom behält, wie ein USB-Stick.</dd></div><div><dt>Prüfwert</dt><dd>Eine Zahl am Ende jeder Meldung, die nur mit dem richtigen Schlüssel stimmt. Wie eine Unterschrift.</dd></div><div><dt>Wachhund</dt><dd>Eine Uhr im Funkchip, die den Chip neu startet, wenn das Programm hängt. Englisch: Watchdog.</dd></div><div><dt>Zeitfenster</dt><dd>Die Zeit, in der nur ein bestimmter Chip senden darf, damit sich die Chips nicht gegenseitig stören.</dd></div></dl>
+  </section>
+
+  <section class="abschnitt" id="ergebnis" aria-labelledby="h-ergebnis">
+    <header>
+      <span class="mono">KURZFASSUNG</span>
+      <h2 id="h-ergebnis">Das Ergebnis</h2>
+    </header>
+    <div class="ergebnis">
+      <ul><li>Die Firmware ist auf 9 Dateien aufgeteilt, jede für einen Bereich, und läuft in einer schnellen Runde.</li><li>Alle 20 s eine Meldung (Ladebox 60 s) im eigenen Zeitfenster. Notruf, Gruppenruf und Neustart gehen sofort raus.</li><li>Der Chip hört nur 3 s nach seiner Meldung zu. Das spart Strom.</li><li>Verschlüsselt, mit Prüfwert und Zähler: Fälschen und Wiederholen fallen auf.</li><li>Hängt das Programm, startet der Wachhund nach etwa 16 s neu. Zähler, Schlüssel und Notruf bleiben gespeichert.</li><li>Keine Sturz-Erkennung, absichtlich: Sie wäre zu ungenau.</li></ul>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-offen">
+    <header>
+      <span class="mono">NOCH NICHT GEKLÄRT</span>
+      <h2 id="h-offen">Was noch offen ist</h2>
+    </header>
+    <ul class="offen-liste"><li><strong>Auf dem echten Chip testen.</strong> Die Firmware ist bisher nur am Computer getestet. Auf dem Funkmodul läuft sie erst mit den Prototypen im Jänner.</li><li><strong>Genauere Strecke.</strong> Für den Tagesbericht soll der Chip Zwischenpunkte alle 2 s mitschicken. Der Vorschlag liegt bei Lukas. Erst nach seiner Antwort kommt er in die Firmware.</li><li><strong>Lade-Fehler in der Ladebox.</strong> Läuft die Sicherheits-Uhr des Lade-Moduls ab, blinkt CHG schnell (<a href="kapitel-10.html">Kapitel 10</a>). Die Firmware erkennt das Blinken nicht als Fehler, die LED würde dann unruhig zwischen den Ladezeichen springen. Mit Lukas klären, ob die Firmware das Blinken erkennen soll.</li><li><strong>Eigener Schlüssel je Chip schon im Test?</strong> Lukas' Server kann es schon (Einstellung „perChip“), am Chip ändert sich nur der Schlüssel beim Einrichten. Mit Lukas klären, ob wir es schon für den Testtag einschalten.</li><li><strong>Mehr als 5 Fenster.</strong> 5 Fenster reichen für den Test mit 5 Chips. Für den Verleih mit vielen Chips braucht es eine andere Aufteilung (Kapitel 20).</li></ul>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-quellen">
+    <header>
+      <span class="mono">NACHWEISE</span>
+      <h2 id="h-quellen">Quellen</h2>
+    </header>
+    <ol class="quellen"><li>Chip-Software von Lukas Eder (Repository <code>skitag-software</code>, Ordner <code>chip/skitag_chip</code>): skitag_chip.ino (loop, positionSenden, ereignisseSenden, empfangen, befehl, setup), config.h (TAKT_MS 20000, TAKT_LADEBOX_MS 60000, FENSTER_MS 4000, FENSTER_ANZAHL 5, FENSTER_RAND_MS 500, ZUFALL_OHNE_GPS 3000, DOWNLINK_FENSTER_MS 3000, BEWEGT_MS 60000, BEWEGUNG_SCHWELLE 120), proto.h (27 Byte, Ereignisse, Befehle, Status-Bits, bis 8 Befehle je Antwort), speicher.h (Plätze A/B, Zähler in 1000er-Schritten), wachhund.h (etwa 16 s), gps.h (GPS-Position nicht geschützt), sensoren.h (10 Hz), loop endet mit delay(5)</li><li><a href="https://lukcoderc.github.io/SKI-TAG/">Netzwerk-Buch von Lukas</a>: Funkprotokoll und Verschlüsselung</li><li>Server von Lukas Eder (skitag-software, server/src/core.js): nimmt eine Meldung nur an, wenn ihr Zähler größer ist als der letzte (lastCtr); server/src/config.js: keyMode „shared“ (Standard, ein Schlüssel für alle) oder „perChip“; proto.h: Kennung, Chip-Nummer und Zähler offen, 17 Byte Inhalt verschlüsselt</li><li>Kapitel 6 (Verschlüsselung des Prototyps), Kapitel 9 (Strom fürs Zuhören), Kapitel 10 (CHG), Kapitel 11 (Notruf), Kapitel 12 (Anzeige)</li></ol>
+  </section>
+
+  <nav class="blaettern" aria-label="Blättern">
+    <a href="kapitel-12.html"><span class="mono">ZURÜCK</span><strong>12 LED und Vibration</strong></a>
+    <div class="weiter"><span class="mono">WEITER · KOMMT NOCH</span><strong>14 Firmware aufspielen</strong></div>
+  </nav>
+
+  <footer class="fuss">
+    <span>SkiTag · Werkstattbuch · Blatt 13</span>
+    <span>2026</span>
+  </footer>
+</div>

@@ -19,7 +19,7 @@
     ["Bedienung und Software", [
       ["11", "Knopf und SOS", "kapitel-11.html"],
       ["12", "LED und Vibration", "kapitel-12.html"],
-      ["13", "Firmware"],
+      ["13", "Firmware", "kapitel-13.html"],
       ["14", "Firmware aufspielen"]]],
     ["Gehäuse und Bauen", [
       ["15", "Gehäuse", "kapitel-15.html"],
