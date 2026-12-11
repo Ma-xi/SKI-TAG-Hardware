@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kapitel 12 · LED und Vibration · SkiTag Werkstattbuch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="werkbank.css?v=20261207">
+<script src="thema.js"></script>
+<script src="kapitel-leiste.js" defer></script>
+<script src="sprung.js" defer></script>
+<script src="begriffe.js" defer></script>
+
+<style>
+  .karten-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; }
+  .teil-karte h3 { font-size: 18px; margin: 0 0 6px; }
+  .teil-karte p { margin: 0 0 6px; }
+  .teil-karte img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--linie); margin-bottom: 10px; }
+  .teil-karte .mono { font-size: 12px; color: var(--tinte-3); }
+  .bauschritt { background: var(--karte); border: 1.5px solid var(--tinte); border-left: 6px solid var(--signal); padding: 14px 18px; display: grid; gap: 10px; max-width: 52em; margin-bottom: 16px; }
+  .bauschritt h3 { font-size: 21px; margin: 0; }
+  .bauschritt .s-nr { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--signal-tinte); margin: 0; }
+  .bauschritt ol, .bauschritt ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; }
+  .kasten { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; border-top: 1px dashed var(--linie); padding-top: 10px; }
+  .kasten dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--tinte-3); padding-top: 3px; }
+  .kasten dd { margin: 0; }
+  .kasten dt.achtung { color: var(--signal-tinte); }
+  .bild-breit { display: block; width: 100%; max-width: 760px; height: auto; background: #fff; border: 1px solid var(--linie); }
+  .abhaken td:last-child, .abhaken th:last-child { width: 3em; text-align: center; }
+  .abhaken input { width: 20px; height: 20px; accent-color: var(--signal); }
+  .download a { font-weight: 600; }
+  @media (max-width: 560px) { .kasten { grid-template-columns: minmax(0, 1fr); gap: 2px; } .kasten dd { margin-bottom: 6px; } }
+
+.led-legende { display:flex; gap:14px; flex-wrap:wrap; font-family:var(--mono); font-size:.8rem; margin:.4rem 0 0; }
+.led-legende span::before { content:""; display:inline-block; width:.8em; height:.8em; border-radius:50%; margin-right:.35em; vertical-align:-.1em; background:var(--f); }
+</style>
+
+<div class="blatt">
+
+  <div class="kopf">
+    <div class="leiste">
+      <a class="marke mono" href="index.html">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5" fill="var(--signal)"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#fff" stroke-width="2"/></svg>
+        SkiTag · Hardware-Buch
+      </a>
+      <button class="thema mono" type="button" hidden></button>
+    </div>
+    <div class="schriftfeld" aria-label="Angaben zu diesem Blatt">
+      <div>Blatt</div><div>12 · LED und Vibration</div>
+      <div>Bereich</div><div>Bedienung</div>
+      <div>Stand</div><div>11.12.2026</div>
+    </div>
+  </div>
+
+  <div class="kap-titel">
+    <div>
+      <p class="kap-nr">KAP. 12 · BEDIENUNG</p>
+      <h1>LED und Vibration</h1>
+      <p class="einstieg">Der Chip hat keinen Bildschirm. Er spricht nur mit einer LED, die rot, grün oder gelb leuchtet, und mit einem kleinen Motor, der brummt. Hier steht jedes Zeichen, was es bedeutet und welches gewinnt, wenn zwei Dinge gleichzeitig passieren.</p>
+      <p class="lesezeit mono">Eilig? Die Kurzfassung steht unten unter <a href="#ergebnis">„Das Ergebnis“</a>.</p>
+    </div>
+    <figure class="zeichnung">
+      <svg viewBox="0 0 460 400" role="img" aria-labelledby="zt zd">
+        <title id="zt">Explosionszeichnung des Chips</title>
+        <desc id="zd">Die Schichten des Chips. Orange sind der Deckel mit der LED und unten der Motor neben dem Lade-Modul.</desc>
+        <line class="z-hilfe" x1="150" y1="18" x2="150" y2="372"/>
+        <g class="z-blass">
+          <rect class="z-modul" x="122" y="26" width="56" height="10" rx="5"/>
+          <rect class="z-flaeche" x="136" y="14" width="28" height="16" rx="4"/>
+          <path class="z-linie" d="M178 22 H 300"/>
+          <text class="z-nr" x="306" y="18">KAP. 11</text>
+          <text class="z-text" x="306" y="31">Knopf und Kragen</text>
+        </g>
+        <g>
+          <path class="z-weich" d="M48 66 H252 a10 10 0 0 1 10 10 V82 H38 V76 a10 10 0 0 1 10 -10 Z"/>
+          <rect class="z-weich" x="134" y="58" width="16" height="10" rx="2"/>
+          <circle cx="210" cy="74" r="4" fill="var(--signal-tinte)"/>
+          <path class="z-linie" d="M262 74 H 300"/>
+          <text class="z-nr aktiv" x="306" y="70">KAP. 12, 15</text>
+          <text class="z-text" x="306" y="83">Deckel mit LED</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="56" y="118" width="188" height="8" rx="1"/>
+          <rect class="z-flaeche" x="66" y="104" width="54" height="14"/>
+          <rect class="z-flaeche" x="130" y="98" width="46" height="20"/>
+          <rect class="z-flaeche" x="186" y="108" width="22" height="10"/>
+          <rect class="z-flaeche" x="214" y="108" width="22" height="10"/>
+          <path class="z-linie" d="M244 116 H 300"/>
+          <text class="z-nr" x="306" y="112">KAP. 4–8</text>
+          <text class="z-text" x="306" y="125">Platine mit Modulen</text>
+        </g>
+        <g>
+          <rect class="z-weich" x="70" y="160" width="40" height="12"/>
+          <rect class="z-weich" x="196" y="158" width="38" height="14" rx="7"/>
+          <path class="z-linie" d="M234 165 H 300"/>
+          <text class="z-nr aktiv" x="306" y="161">KAP. 10, 12</text>
+          <text class="z-text" x="306" y="174">Lade-Modul, Motor</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="62" y="204" width="176" height="18" rx="3"/>
+          <path class="z-linie" d="M238 213 H 300"/>
+          <text class="z-nr" x="306" y="209">KAP. 9</text>
+          <text class="z-text" x="306" y="222">Akku</text>
+        </g>
+        <g class="z-blass">
+          <rect class="z-flaeche" x="78" y="254" width="144" height="10" rx="2"/>
+          <ellipse cx="150" cy="259" rx="44" ry="3" fill="none" stroke="var(--tinte-3)" stroke-width="1.2"/>
+          <path class="z-linie" d="M222 259 H 300"/>
+          <text class="z-nr" x="306" y="255">KAP. 10</text>
+          <text class="z-text" x="306" y="268">Qi-Empfänger</text>
+        </g>
+        <g class="z-blass">
+          <path class="z-flaeche" d="M38 296 H262 V330 a12 12 0 0 1 -12 12 H50 a12 12 0 0 1 -12 -12 Z"/>
+          <path class="z-linie" d="M262 318 H 300"/>
+          <text class="z-nr" x="306" y="314">KAP. 15</text>
+          <text class="z-text" x="306" y="327">Unterteil und Hülle</text>
+        </g>
+        <path class="z-hilfe" d="M38 372 H262"/>
+        <path class="z-linie" d="M38 366 V378 M262 366 V378"/>
+        <text class="z-klein" x="118" y="392">100 mm mit Hülle</text>
+      </svg>
+      <figcaption><span>Orange: darum geht es hier</span><span>nicht maßstäblich</span></figcaption>
+    </figure>
+
+  </div>
+
+  <section class="abschnitt" aria-labelledby="h-minute">
+    <header>
+      <span class="mono">TEIL 1</span>
+      <h2 id="h-minute">Die Zeichen in einer Minute</h2>
+    </header>
+    <div class="text">
+      <p>Der Chip zeigt alles mit <strong>einer LED</strong> und <strong>einem Motor</strong>. Die LED sieht man, das Brummen spürt man auch unter der Jacke und bei Lärm am Lift (<a href="kapitel-06.html#h-bedienung">Kapitel 6</a>). Wie LED und Motor gebaut und angeschlossen sind, steht in <a href="kapitel-05.html#h-bedienung">Kapitel 5</a>. <span class="stempel s-entschieden">Entschieden</span></p>
+      <p>Man muss sich nur eine Regel merken, wie bei einer Ampel:</p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Farbe</th><th>Heißt</th></tr></thead>
+      <tbody>
+        <tr><th><span style="color:#2f9a46">●</span> Grün</th><td data-label="HEISST">Alles gut, oder: Das hat geklappt.</td></tr>
+        <tr><th><span style="color:#e0a800">●</span> Gelb</th><td data-label="HEISST">Du wirst gerufen.</td></tr>
+        <tr><th><span style="color:#d23a2c">●</span> Rot</th><td data-label="HEISST">Notruf, Warnung oder Akku.</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p><strong>Gelb</strong> ist keine eigene Farbe. Die LED hat innen einen roten und einen grünen Leucht-Chip. Leuchten beide, sieht das Auge Gelb. <span class="stempel s-fest">Fest</span></p>
+      <p><strong>Brummen</strong> gibt es nur bei bestimmten Ereignissen: beim Drücken, wenn man gerufen wird, wenn Hilfe kommt und bei einer Warnung. Sonst ist der Motor still, das spart Strom. In der Ladebox brummt der Chip nie. <span class="stempel s-fest">Fest</span></p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-led">
+    <header>
+      <span class="mono">TEIL 2</span>
+      <h2 id="h-led">Alle LED-Zeichen</h2>
+    </header>
+    <div class="text">
+      <p>Meistens zeigt die LED ein <strong><span class="wort" data-wort="Blinkmuster" data-erklaerung="Wie die LED immer wieder an- und ausgeht, zum Beispiel „alle 4 Sekunden kurz grün“. Jedes Muster hat eine Bedeutung.">Blinkmuster</span></strong>, das sich immer wiederholt. Es sagt, wie es dem Chip gerade geht. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 440 302" role="img" aria-labelledby="lut lud"><title id="lut">Blinkmuster unterwegs und in der Ladebox</title><desc id="lud">Sieben Streifen über 4 Sekunden. Alles in Ordnung: ein kurzer grüner Blitz alle 4 Sekunden. Sucht GPS: zwei kurze grüne Blitze. Akku fast leer: ein kurzer roter Blitz alle 4 Sekunden. Akku leer: ein kurzer roter Blitz alle 2 Sekunden. Lädt: 1 Sekunde grün, 1 Sekunde aus. Voll: dauernd grün. Fehler: dauernd rot, auch wenn der Chip noch nicht eingerichtet ist.</desc><text class="z-text" x="118" y="39" text-anchor="end">alles ok</text><rect class="z-flaeche" x="128" y="26" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="27" width="4.3" height="16" style="fill:#2f9a46"/><text class="z-text" x="118" y="73" text-anchor="end">sucht GPS</text><rect class="z-flaeche" x="128" y="60" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="61" width="4.3" height="16" style="fill:#2f9a46"/><rect x="146.1" y="61" width="4.3" height="16" style="fill:#2f9a46"/><text class="z-text" x="118" y="107" text-anchor="end">Akku fast leer</text><rect class="z-flaeche" x="128" y="94" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="95" width="4.3" height="16" style="fill:#d23a2c"/><text class="z-text" x="118" y="141" text-anchor="end">Akku leer</text><rect class="z-flaeche" x="128" y="128" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="129" width="4.3" height="16" style="fill:#d23a2c"/><rect x="273.0" y="129" width="4.4" height="16" style="fill:#d23a2c"/><text class="z-text" x="118" y="175" text-anchor="end">lädt</text><rect class="z-flaeche" x="128" y="162" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="163" width="72.5" height="16" style="fill:#2f9a46"/><rect x="273.0" y="163" width="72.5" height="16" style="fill:#2f9a46"/><text class="z-text" x="118" y="209" text-anchor="end">voll</text><rect class="z-flaeche" x="128" y="196" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="197" width="290.0" height="16" style="fill:#2f9a46"/><text class="z-text" x="118" y="243" text-anchor="end">Fehler</text><rect class="z-flaeche" x="128" y="230" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="231" width="290.0" height="16" style="fill:#d23a2c"/><path class="z-linie" d="M128 264 H418"/><path class="z-linie" d="M128.0 260 V268"/><text class="z-klein" x="128.0" y="282" text-anchor="middle">0 s</text><path class="z-linie" d="M200.5 260 V268"/><text class="z-klein" x="200.5" y="282" text-anchor="middle">1 s</text><path class="z-linie" d="M273.0 260 V268"/><text class="z-klein" x="273.0" y="282" text-anchor="middle">2 s</text><path class="z-linie" d="M345.5 260 V268"/><text class="z-klein" x="345.5" y="282" text-anchor="middle">3 s</text><path class="z-linie" d="M418.0 260 V268"/><text class="z-klein" x="418.0" y="282" text-anchor="middle">4 s</text></svg><p class="led-legende"><span style="--f:#2f9a46">grün</span><span style="--f:#d23a2c">rot</span></p><figcaption>Oben unterwegs, unten (lädt, voll, Fehler) in der Ladebox. Unterwegs blitzt die LED nur ganz kurz, alle 4 Sekunden. Das spart Strom. In der Ladebox leuchtet sie länger. Dauernd rot zeigt auch ein Chip, der noch nicht eingerichtet ist (<a href="kapitel-17.html">Kapitel 17</a>).</figcaption></figure>
+    <figure class="bild"><svg viewBox="0 0 440 200" role="img" aria-labelledby="lnt lnd"><title id="lnt">Blinkmuster beim Notruf</title><desc id="lnd">Vier rote Streifen über 4 Sekunden. Abbruch-Zeit: schnelles Blinken, 0,2 Sekunden an, 0,2 aus. Notruf gesendet: dauernd rot. Hilfe kommt: langsames Blinken, 0,5 Sekunden an, 0,5 aus. Warnung: zweimal kurz rot, dann Pause, alle 1,5 Sekunden.</desc><text class="z-text" x="118" y="39" text-anchor="end">Abbruch-Zeit</text><rect class="z-flaeche" x="128" y="26" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="27" width="14.5" height="16" style="fill:#d23a2c"/><rect x="157.0" y="27" width="14.5" height="16" style="fill:#d23a2c"/><rect x="186.0" y="27" width="14.5" height="16" style="fill:#d23a2c"/><rect x="215.0" y="27" width="14.5" height="16" style="fill:#d23a2c"/><rect x="244.0" y="27" width="14.5" height="16" style="fill:#d23a2c"/><rect x="273.0" y="27" width="14.5" height="16" style="fill:#d23a2c"/><rect x="302.0" y="27" width="14.5" height="16" style="fill:#d23a2c"/><rect x="331.0" y="27" width="14.5" height="16" style="fill:#d23a2c"/><rect x="360.0" y="27" width="14.5" height="16" style="fill:#d23a2c"/><rect x="389.0" y="27" width="14.5" height="16" style="fill:#d23a2c"/><text class="z-text" x="118" y="73" text-anchor="end">Notruf</text><rect class="z-flaeche" x="128" y="60" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="61" width="290.0" height="16" style="fill:#d23a2c"/><text class="z-text" x="118" y="107" text-anchor="end">Hilfe kommt</text><rect class="z-flaeche" x="128" y="94" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="95" width="36.2" height="16" style="fill:#d23a2c"/><rect x="200.5" y="95" width="36.2" height="16" style="fill:#d23a2c"/><rect x="273.0" y="95" width="36.2" height="16" style="fill:#d23a2c"/><rect x="345.5" y="95" width="36.2" height="16" style="fill:#d23a2c"/><text class="z-text" x="118" y="141" text-anchor="end">Warnung</text><rect class="z-flaeche" x="128" y="128" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="129" width="10.9" height="16" style="fill:#d23a2c"/><rect x="149.8" y="129" width="10.9" height="16" style="fill:#d23a2c"/><rect x="236.8" y="129" width="10.9" height="16" style="fill:#d23a2c"/><rect x="258.5" y="129" width="10.9" height="16" style="fill:#d23a2c"/><rect x="345.5" y="129" width="10.9" height="16" style="fill:#d23a2c"/><rect x="367.2" y="129" width="10.9" height="16" style="fill:#d23a2c"/><path class="z-linie" d="M128 162 H418"/><path class="z-linie" d="M128.0 158 V166"/><text class="z-klein" x="128.0" y="180" text-anchor="middle">0 s</text><path class="z-linie" d="M200.5 158 V166"/><text class="z-klein" x="200.5" y="180" text-anchor="middle">1 s</text><path class="z-linie" d="M273.0 158 V166"/><text class="z-klein" x="273.0" y="180" text-anchor="middle">2 s</text><path class="z-linie" d="M345.5 158 V166"/><text class="z-klein" x="345.5" y="180" text-anchor="middle">3 s</text><path class="z-linie" d="M418.0 158 V166"/><text class="z-klein" x="418.0" y="180" text-anchor="middle">4 s</text></svg><figcaption>Beim Notruf ist die LED rot. Am Muster sieht man, wie weit der Notruf ist.</figcaption></figure>
+    <div class="text">
+      <p>Dazu kommen <strong>kurze Zeichen</strong>, die nur ein paar Sekunden dauern. Danach kommt wieder das Blinkmuster. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Kurzes Zeichen</th><th>Heißt</th></tr></thead>
+      <tbody>
+        <tr><th>3 s grün</th><td data-label="HEISST">Gruppenruf ist losgeschickt, oder: Die Bergbahn hat den Notruf abgeschlossen.</td></tr>
+        <tr><th>1 s grün</th><td data-label="HEISST">Notruf abgebrochen, es wurde nichts gesendet.</td></tr>
+        <tr><th>5 s gelb</th><td data-label="HEISST">Du wirst gerufen.</td></tr>
+      </tbody>
+    </table>
+    <details class="genauer">
+      <summary>Genauer: die Zeiten aus der Firmware</summary>
+      <ul>
+        <li>Unterwegs: Blitz 60 ms, alle 4 s. „Sucht GPS“: zweiter Blitz 250 ms nach dem ersten. „Akku leer“: alle 2 s.</li>
+        <li>„Akku fast leer“ unter 3,45 V, „Akku leer“ unter 3,30 V (<a href="kapitel-09.html">Kapitel 9</a>). Der Chip schaltet dabei nicht ab, er zeigt es nur.</li>
+        <li>Ladebox: lädt = 1 s an, 1 s aus. Voll = ab 95 %. Dauernd rot = Strom da, aber lädt nicht und ist nicht voll (<a href="kapitel-10.html">Kapitel 10</a>).</li>
+        <li>Abbruch-Zeit 200 ms an, 200 ms aus. Hilfe kommt 500 / 500 ms. Warnung: 150 ms an, 150 aus, 150 an, dann Pause bis 1,5 s.</li>
+      </ul>
+    </details>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-vibration">
+    <header>
+      <span class="mono">TEIL 3</span>
+      <h2 id="h-vibration">Alle Vibrations-Zeichen</h2>
+    </header>
+    <div class="text">
+      <p>Der Motor kennt fünf Muster. Lang heißt: Jemand meldet sich bei dir. Kurz gehört zum Drücken, oder es ist eine Warnung. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <figure class="bild"><svg viewBox="0 0 440 234" role="img" aria-labelledby="vbt vbd"><title id="vbt">Die fünf Vibrations-Muster</title><desc id="vbd">Fünf Streifen über 2,5 Sekunden, jeder Balken ist eine Zeit, in der der Motor brummt. Kurzes Brummen: 0,12 Sekunden. Abbruch-Zeit: 0,3 Sekunden, jede Sekunde wieder. Du wirst gerufen: dreimal 0,6 Sekunden. Hilfe kommt: zweimal 0,8 Sekunden. Warnung: dreimal 0,15 Sekunden, jede Minute wieder.</desc><text class="z-text" x="118" y="39" text-anchor="end">kurz</text><rect class="z-flaeche" x="128" y="26" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="27" width="13.9" height="16" style="fill:var(--signal)"/><text class="z-text" x="118" y="73" text-anchor="end">Abbruch-Zeit</text><rect class="z-flaeche" x="128" y="60" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="61" width="34.8" height="16" style="fill:var(--signal)"/><text class="z-text" x="118" y="107" text-anchor="end">gerufen</text><rect class="z-flaeche" x="128" y="94" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="95" width="69.6" height="16" style="fill:var(--signal)"/><rect x="232.4" y="95" width="69.6" height="16" style="fill:var(--signal)"/><rect x="336.8" y="95" width="69.6" height="16" style="fill:var(--signal)"/><text class="z-text" x="118" y="141" text-anchor="end">Hilfe kommt</text><rect class="z-flaeche" x="128" y="128" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="129" width="92.8" height="16" style="fill:var(--signal)"/><rect x="267.2" y="129" width="92.8" height="16" style="fill:var(--signal)"/><text class="z-text" x="118" y="175" text-anchor="end">Warnung</text><rect class="z-flaeche" x="128" y="162" width="290" height="18" style="stroke-width:1"/><rect x="128.0" y="163" width="17.4" height="16" style="fill:var(--signal)"/><rect x="162.8" y="163" width="17.4" height="16" style="fill:var(--signal)"/><rect x="197.6" y="163" width="17.4" height="16" style="fill:var(--signal)"/><path class="z-linie" d="M128 196 H418"/><path class="z-linie" d="M128.0 192 V200"/><text class="z-klein" x="128.0" y="214" text-anchor="middle">0 s</text><path class="z-linie" d="M186.0 192 V200"/><text class="z-klein" x="186.0" y="214" text-anchor="middle">0,5 s</text><path class="z-linie" d="M244.0 192 V200"/><text class="z-klein" x="244.0" y="214" text-anchor="middle">1 s</text><path class="z-linie" d="M302.0 192 V200"/><text class="z-klein" x="302.0" y="214" text-anchor="middle">1,5 s</text><path class="z-linie" d="M360.0 192 V200"/><text class="z-klein" x="360.0" y="214" text-anchor="middle">2 s</text><path class="z-linie" d="M418.0 192 V200"/><text class="z-klein" x="418.0" y="214" text-anchor="middle">2,5 s</text></svg><figcaption>Jeder Balken ist eine Zeit, in der der Motor brummt.</figcaption></figure>
+    <table class="tabelle">
+      <thead><tr><th>Muster</th><th>Wann</th></tr></thead>
+      <tbody>
+        <tr><th>1 kurzes Brummen</th><td data-label="WANN">Gruppenruf losgeschickt. Und jede Sekunde, während man den Knopf hält.</td></tr>
+        <tr><th>1 mittleres Brummen</th><td data-label="WANN">Einmal am Anfang der Abbruch-Zeit, dann jede Sekunde.</td></tr>
+        <tr><th>3-mal lang</th><td data-label="WANN">Du wirst gerufen (mit 5 s gelb).</td></tr>
+        <tr><th>2-mal lang</th><td data-label="WANN">Hilfe kommt: Die Bergbahn hat übernommen, und noch einmal, wenn die Helfer vor Ort sind.</td></tr>
+        <tr><th>3-mal kurz</th><td data-label="WANN">Warnung: selbst die Bergrettung rufen (in Österreich 140). Jede Minute wieder.</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p><strong>In der Ladebox brummt der Chip nie</strong>, auch nicht bei einem Notruf. Wer in der Ladebox liegt, ist nicht am Hang. Die LED zeigt den Notruf trotzdem. <span class="stempel s-fest">Fest</span></p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-vorrang">
+    <header>
+      <span class="mono">TEIL 4</span>
+      <h2 id="h-vorrang">Wenn zwei Dinge gleichzeitig passieren</h2>
+    </header>
+    <div class="text">
+      <p>Die LED kann immer nur ein Zeichen zeigen. Ist der Akku fast leer <em>und</em> sucht der Chip GPS, muss er sich entscheiden. Dafür gibt es eine feste Reihenfolge, den <strong><span class="wort" data-wort="Vorrang" data-erklaerung="Welches Zeichen zuerst gezeigt wird, wenn mehrere gleichzeitig dran wären.">Vorrang</span></strong>. Wie in einer Schlange: Wer weiter vorne steht, kommt zuerst dran. <span class="stempel s-fest">Fest</span></p>
+    </div>
+    <table class="tabelle">
+      <thead><tr><th>Platz</th><th>Was die LED zeigt</th></tr></thead>
+      <tbody>
+        <tr><th>0. Kurze Zeichen</th><td data-label="LED">3 s grün, 1 s grün, 5 s gelb gehen für ein paar Sekunden über alles.</td></tr>
+        <tr><th>1. Nicht eingerichtet</th><td data-label="LED">dauernd rot</td></tr>
+        <tr><th>2. Notruf und Abbruch-Zeit</th><td data-label="LED">rot (Muster wie in Teil 2)</td></tr>
+        <tr><th>3. Ladebox</th><td data-label="LED">lädt, voll oder Fehler</td></tr>
+        <tr><th>4. Akku leer</th><td data-label="LED">alle 2 s rot</td></tr>
+        <tr><th>5. Akku fast leer</th><td data-label="LED">alle 4 s rot</td></tr>
+        <tr><th>6. Sucht GPS</th><td data-label="LED">alle 4 s 2-mal grün</td></tr>
+        <tr><th>7. Alles in Ordnung</th><td data-label="LED">alle 4 s grün</td></tr>
+      </tbody>
+    </table>
+    <div class="text">
+      <p>Warum diese Reihenfolge? Was gefährlicher ist, steht weiter vorne. Ein Notruf ist wichtiger als der Akku. Und ein leerer Akku ist wichtiger als GPS, denn ohne Strom hilft auch GPS nicht. <span class="stempel s-entschieden">Entschieden</span></p>
+      <p>Der Motor hat keine Schlange. Er spielt immer das neueste Muster. Kommt ein neues, bricht das alte ab. <span class="stempel s-fest">Fest</span></p>
+    </div>
+
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-woerter">
+    <header>
+      <span class="mono">NACHSCHLAGEN</span>
+      <h2 id="h-woerter">Wörter in diesem Kapitel</h2>
+    </header>
+    <div class="text"><p>Alle Fachwörter dieses Kapitels. Im Text kannst du auf ein orange gepunktetes Wort tippen, dann erscheint die Erklärung direkt dort.</p></div>
+    <dl class="woerter"><div><dt>Blinkmuster</dt><dd>Wie die LED immer wieder an- und ausgeht, zum Beispiel „alle 4 Sekunden kurz grün“. Jedes Muster hat eine Bedeutung.</dd></div><div><dt>Vorrang</dt><dd>Welches Zeichen zuerst gezeigt wird, wenn mehrere gleichzeitig dran wären.</dd></div></dl>
+  </section>
+
+  <section class="abschnitt" id="ergebnis" aria-labelledby="h-ergebnis">
+    <header>
+      <span class="mono">KURZFASSUNG</span>
+      <h2 id="h-ergebnis">Das Ergebnis</h2>
+    </header>
+    <div class="ergebnis">
+      <ul><li>Grün = gut oder geklappt, Gelb = du wirst gerufen, Rot = Notruf, Warnung oder Akku.</li><li>Unterwegs blitzt die LED nur alle 4 s ganz kurz. Beim Notruf ist sie rot, das Muster zeigt, wie weit er ist.</li><li>Fünf Vibrations-Muster. In der Ladebox brummt der Chip nie.</li><li>Eine feste Reihenfolge entscheidet, welches Zeichen die LED zeigt: Notruf vor Ladebox vor Akku vor GPS.</li></ul>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-offen">
+    <header>
+      <span class="mono">NOCH NICHT GEKLÄRT</span>
+      <h2 id="h-offen">Was noch offen ist</h2>
+    </header>
+    <ul class="offen-liste"><li><strong>Sieht man das kurze Blitzen in der Sonne?</strong> 60 ms ist sehr kurz, und Schnee blendet. Am Testtag draußen prüfen.</li><li><strong>Farbenblind.</strong> „Alles in Ordnung“ und „Akku fast leer“ blitzen gleich, nur in einer anderen Farbe. Wer Rot und Grün nicht gut unterscheiden kann, sieht keinen Unterschied. Für den fertigen Chip ein anderes Muster überlegen.</li><li><strong>LED-Datenblatt.</strong> Modell (laut Bauplan Kingbright L-59EGW) und welches Bein welche Farbe ist, nach dem Kauf prüfen (<a href="kapitel-05.html#h-bedienung">Kapitel 5</a>).</li><li><strong>Motor.</strong> Wie stark er bei bis zu 4,2 V brummt und wie viel Strom er braucht, am echten Motor messen.</li><li><strong>Karte für den Verleih.</strong> Eine kleine Karte mit allen Zeichen kommt später (Kapitel 23, Nächste Schritte).</li></ul>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="h-quellen">
+    <header>
+      <span class="mono">NACHWEISE</span>
+      <h2 id="h-quellen">Quellen</h2>
+    </header>
+    <ol class="quellen"><li>Chip-Software von Lukas Eder (Repository <code>skitag-software</code>, Ordner <code>chip/skitag_chip</code>): anzeige.h (alle Blink- und Vibrations-Muster: LED_OK 60 ms / 4 s, LED_SUCHT_GPS, LED_AKKU_FAST, LED_AKKU_LEER 2 s, LED_LADEN 1 s / 1 s, LED_HILFE 500 ms, LED_WARNUNG, LED_ABBRUCH 200 ms; VIB_BRUMMEN_KURZ 120 ms, VIB_ABBRUCH 300 ms, VIB_GERUFEN 3 × 600 ms, VIB_HILFE 2 × 800 ms, VIB_WARNUNG 3 × 150 ms; in der Ladebox nie vibrieren)</li><li>Chip-Software von Lukas Eder (Repository <code>skitag-software</code>, Ordner <code>chip/skitag_chip</code>): skitag_chip.ino (anzeigeTick: Reihenfolge der Anzeigen; kurz(): 3 s / 1 s grün, 5 s gelb), config.h (AKKU_FAST_LEER_MV 3450, AKKU_LEER_MV 3300)</li><li>Kapitel 5 (LED und Motor als Bauteile), Kapitel 6 (Entscheidung LED und Vibration), Kapitel 9 (Akku-Grenzen), Kapitel 10 (LED in der Ladebox), Kapitel 11 (Knopf)</li></ol>
+  </section>
+
+  <nav class="blaettern" aria-label="Blättern">
+    <a href="kapitel-11.html"><span class="mono">ZURÜCK</span><strong>11 Knopf und SOS</strong></a>
+    <div class="weiter"><span class="mono">WEITER · KOMMT NOCH</span><strong>13 Firmware</strong></div>
+  </nav>
+
+  <footer class="fuss">
+    <span>SkiTag · Werkstattbuch · Blatt 12</span>
+    <span>2026</span>
+  </footer>
+</div>

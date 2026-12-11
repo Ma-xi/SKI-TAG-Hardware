@@ -18,7 +18,7 @@
       ["10", "Laden", "kapitel-10.html"]]],
     ["Bedienung und Software", [
       ["11", "Knopf und SOS", "kapitel-11.html"],
-      ["12", "LED und Vibration"],
+      ["12", "LED und Vibration", "kapitel-12.html"],
       ["13", "Firmware"],
       ["14", "Firmware aufspielen"]]],
     ["Gehäuse und Bauen", [
